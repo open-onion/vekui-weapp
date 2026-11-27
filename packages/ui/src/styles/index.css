@@ -83,7 +83,6 @@
   --radius: 16rpx;
 }
 
-}
 .theme-learning {
   --background: 204 33% 97%;
   --foreground: 218 39% 11%;
@@ -166,8 +165,6 @@
   --color-input: hsl(32 40% 82%);
   --color-ring: hsl(18 88% 56%);
   --radius: 16rpx;
-}
-
 }
 .dark,
 .theme-dark {
