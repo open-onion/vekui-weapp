@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
-import { configPath, defaultConfig, readConfig, writeConfig } from "./config.js"
+import { configPath, defaultConfig, readConfig, writeConfig, type VekuiTarget } from "./config.js"
 import { exists, readJsonFile, writeJsonFile, writeTextFile } from "./fs.js"
 import { listRegistryItems, resolveRegistryItems } from "./registry.js"
 
@@ -61,6 +61,45 @@ function isDryRun(flags: Map<string, string | boolean>) {
   return flags.get("dry-run") === true
 }
 
+export async function detectProjectTarget(
+  cwd: string,
+  flags: Map<string, string | boolean>
+): Promise<VekuiTarget> {
+  const flagTarget = flags.get("target")
+  if (flagTarget === "vpt" || flagTarget === "taro") {
+    return flagTarget
+  }
+
+  const packageJson = await readJsonFile<PackageJson>(path.join(cwd, "package.json"), {})
+  const allDeps = { ...packageJson.dependencies, ...packageJson.devDependencies }
+  if (allDeps["vite-plugin-taro"]) {
+    return "vpt"
+  }
+
+  return "taro"
+}
+
+export function adaptContentForTarget(filePath: string, content: string, target: VekuiTarget) {
+  if (target !== "vpt") {
+    return content
+  }
+
+  let next = content
+    .replaceAll('from "@tarojs/components"', 'from "virtual:taro/components"')
+    .replaceAll("from '@tarojs/components'", "from 'virtual:taro/components'")
+    .replaceAll('from "@tarojs/taro"', 'from "virtual:taro/api"')
+    .replaceAll("from '@tarojs/taro'", "from 'virtual:taro/api'")
+
+  if (filePath === "styles/vekui.css" || filePath.endsWith("/vekui.css")) {
+    next = next.replace(
+      '@import "tailwindcss";',
+      '@import "tailwindcss/theme.css";\n@import "tailwindcss/utilities.css";'
+    )
+  }
+
+  return next
+}
+
 function targetPath(cwd: string, registryPath: string, config = defaultConfig) {
   if (registryPath.startsWith("components/ui/")) {
     return path.join(
@@ -111,12 +150,18 @@ export async function initCommand(argv: string[]): Promise<CommandResult> {
     return ok(plannedFiles.map((file) => `create ${path.relative(cwd, file)}`))
   }
 
-  await writeConfig(cwd, defaultConfig)
+  const target = await detectProjectTarget(cwd, flags)
+  const config = { ...defaultConfig, target }
+  await writeConfig(cwd, config)
   const items = await resolveRegistryItems(["utils"])
 
   for (const item of items) {
     for (const file of item.files) {
-      await writeTextFile(targetPath(cwd, file.path), file.content, force)
+      await writeTextFile(
+        targetPath(cwd, file.path, config),
+        adaptContentForTarget(file.path, file.content, target),
+        force
+      )
     }
   }
 
@@ -140,6 +185,10 @@ export async function addCommand(argv: string[]): Promise<CommandResult> {
   }
 
   const config = await readConfig(cwd)
+  const target: VekuiTarget =
+    flags.get("target") === "vpt" || flags.get("target") === "taro"
+      ? (flags.get("target") as VekuiTarget)
+      : (config.target ?? (await detectProjectTarget(cwd, flags)))
   const items = await resolveRegistryItems(rest)
   const dependencies: Record<string, string> = {}
   const planned: string[] = []
@@ -150,7 +199,7 @@ export async function addCommand(argv: string[]): Promise<CommandResult> {
       const output = targetPath(cwd, file.path, config)
       planned.push(path.relative(cwd, output))
       if (!dryRun) {
-        await writeTextFile(output, file.content, force)
+        await writeTextFile(output, adaptContentForTarget(file.path, file.content, target), force)
       }
     }
   }
@@ -243,7 +292,11 @@ export async function doctorCommand(argv: string[]): Promise<CommandResult> {
 
   const packageJson = await readJsonFile<PackageJson>(path.join(cwd, "package.json"), {})
   const allDeps = { ...packageJson.dependencies, ...packageJson.devDependencies }
-  for (const dependency of ["@tarojs/components", "@tarojs/taro", "react"]) {
+  const requiredDeps =
+    config.target === "vpt"
+      ? ["vite-plugin-taro", "react"]
+      : ["@tarojs/components", "@tarojs/taro", "react"]
+  for (const dependency of requiredDeps) {
     if (!allDeps[dependency]) {
       problems.push(`Missing dependency: ${dependency}`)
     }

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Text as TaroText } from "@tarojs/components"
+import { Text as TaroText } from "./taro"
 
 export type TextProps = React.ComponentProps<typeof TaroText>
 

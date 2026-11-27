@@ -7,7 +7,9 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles/index.css"
+    "./styles.css": "./src/styles/index.css",
+    "./styles/vpt.css": "./src/styles/vpt.css",
+    "./taro": "./src/primitives/taro.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -16,7 +18,7 @@
   "peerDependencies": {
     "@tarojs/components": "4.2.0",
     "@tarojs/taro": "4.2.0",
-    "react": "18.3.1"
+    "react": ">=18.3.1 || ^19.0.0"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

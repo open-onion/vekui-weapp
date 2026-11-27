@@ -156,7 +156,7 @@ const dependencyOverrides: Record<string, string[]> = {
   "action-sheet": ["layer", "state"],
   "activity-indicator": ["spinner", "primitives", "state"],
   "alert-dialog": ["button", "layer", "state", "primitives"],
-  button: ["utils"],
+  button: ["primitives", "utils"],
   checkbox: ["icon", "primitives", "state"],
   combobox: ["primitives", "state"],
   command: ["primitives"],
@@ -168,7 +168,7 @@ const dependencyOverrides: Record<string, string[]> = {
   "context-menu": ["primitives", "state"],
   "dropdown-menu": ["primitives", "state"],
   drawer: ["sheet"],
-  icon: ["utils"],
+  icon: ["primitives", "utils"],
   image: ["icon", "primitives", "state"],
   "input-number": ["icon", "primitives", "state"],
   kbd: ["primitives"],
@@ -331,6 +331,11 @@ export const registryItems: RegistryItem[] = [
       {
         path: "components/ui/primitives/text.tsx",
         source: "packages/ui/src/primitives/text.tsx",
+        type: "registry:component"
+      },
+      {
+        path: "components/ui/primitives/taro.ts",
+        source: "packages/ui/src/primitives/taro.ts",
         type: "registry:component"
       },
       {

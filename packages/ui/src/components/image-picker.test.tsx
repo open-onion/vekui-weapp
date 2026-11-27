@@ -31,7 +31,7 @@ describe("ImagePicker", () => {
     expect(findAllByHostType(tree.root, "Image")[0]?.props.mode).toBe("aspectFill")
     act(() => item.props.onClick())
     expect(onRemove).toHaveBeenCalledWith(file)
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expectMiniProgramSafeSource(source)
   })
 })

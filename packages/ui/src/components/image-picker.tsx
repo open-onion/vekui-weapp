@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Image as TaroImage } from "@tarojs/components"
+import { Image as TaroImage } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 import { Box, Pressable, Text, type BoxProps } from "../primitives"

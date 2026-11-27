@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Slider as TaroSlider } from "@tarojs/components"
+import { Slider as TaroSlider } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 import { Box, Text, type BoxProps } from "../primitives"

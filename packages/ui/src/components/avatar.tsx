@@ -1,4 +1,4 @@
-import { Image as TaroImage } from "@tarojs/components"
+import { Image as TaroImage } from "../primitives/taro"
 import * as React from "react"
 
 import { cn } from "../lib/cn"

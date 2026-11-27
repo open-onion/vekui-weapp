@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Input as TaroInput, Textarea as TaroTextarea } from "@tarojs/components"
+import { Input as TaroInput, Textarea as TaroTextarea } from "./taro"
 
 export type InputBaseProps = React.ComponentProps<typeof TaroInput>
 export type TextareaBaseProps = React.ComponentProps<typeof TaroTextarea>

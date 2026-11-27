@@ -254,4 +254,49 @@ describe("vekui CLI", () => {
       "Dangling local import ./missing.css in src/styles/bad.css"
     )
   })
+
+  it("supports --target vpt and auto-detects vite-plugin-taro projects", async () => {
+    const cwd = await mkdtemp(path.join(os.tmpdir(), "vekui-cli-vpt-"))
+    const registryDir = await mkdtemp(path.join(os.tmpdir(), "vekui-registry-vpt-"))
+    await buildRegistry(registryDir)
+    process.env.VEKUI_REGISTRY_DIR = registryDir
+    await writeFile(
+      path.join(cwd, "package.json"),
+      `${JSON.stringify(
+        {
+          name: "vpt-fixture",
+          dependencies: {
+            react: "^19.0.0"
+          },
+          devDependencies: {
+            "vite-plugin-taro": "0.8.11"
+          }
+        },
+        null,
+        2
+      )}\n`
+    )
+
+    const initCode = await runCli(["init", "--cwd", cwd, "--yes"], { stdout: () => undefined })
+    expect(initCode).toBe(0)
+    expect(await readFile(path.join(cwd, "vekui.json"), "utf8")).toContain('"target": "vpt"')
+    const css = await readFile(path.join(cwd, "src/styles/vekui.css"), "utf8")
+    expect(css).toContain('@import "tailwindcss/theme.css";')
+    expect(css).toContain('@import "tailwindcss/utilities.css";')
+    expect(css).not.toContain('@import "tailwindcss";')
+
+    const addCode = await runCli(["add", "button", "--cwd", cwd, "--yes"], {
+      stdout: () => undefined
+    })
+    expect(addCode).toBe(0)
+    const taroAdapter = await readFile(path.join(cwd, "src/components/ui/primitives/taro.ts"), "utf8")
+    expect(taroAdapter).toContain('from "virtual:taro/components"')
+    expect(taroAdapter).not.toContain("@tarojs/components")
+
+    const doctorCode = await runCli(["doctor", "--cwd", cwd], {
+      stdout: () => undefined,
+      stderr: () => undefined
+    })
+    expect(doctorCode).toBe(0)
+  })
 })

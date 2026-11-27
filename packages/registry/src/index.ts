@@ -22,6 +22,7 @@ function transformContent(filePath: string, content: string) {
       .replaceAll("../lib/compose-event-handlers", "../../lib/compose-event-handlers")
       .replaceAll("../primitives/layer", "./primitives/layer")
       .replaceAll("../primitives/input-base", "./primitives/input-base")
+      .replaceAll("../primitives/taro", "./primitives/taro")
       .replaceAll("../primitives", "./primitives")
 
     if (filePath.startsWith("components/ui/primitives/")) {

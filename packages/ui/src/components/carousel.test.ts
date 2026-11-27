@@ -11,6 +11,6 @@ describe("Carousel", () => {
     expect(Carousel.Root({}).props.className).toContain("bg-muted")
     expect(Carousel.Item({}).props["data-state"]).toBe("default")
     expect(Carousel.Item({}).props.className).toContain("h-full")
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
   })
 })

@@ -1,6 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 
+export type VekuiTarget = "taro" | "vpt"
+
 export type VekuiConfig = {
   aliases: {
     components: string
@@ -12,12 +14,14 @@ export type VekuiConfig = {
   tailwind: {
     css: string
   }
+  target?: VekuiTarget
   tsx: boolean
 }
 
 export const defaultConfig: VekuiConfig = {
   schema: "https://vekui.github.io/weapp/r/schema.json",
   style: "default",
+  target: "taro",
   tsx: true,
   tailwind: {
     css: "src/styles/vekui.css"

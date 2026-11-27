@@ -62,7 +62,7 @@ describe("registry builder", () => {
   it("resolves registry dependencies before requested items", () => {
     const names = resolveRegistryDependencies(["dialog"]).map((item) => item.name)
 
-    expect(names).toEqual(["styles", "utils", "button", "primitives", "layer", "state", "dialog"])
+    expect(names).toEqual(["styles", "utils", "primitives", "button", "layer", "state", "dialog"])
   })
 
   it("resolves sibling component dependencies for source installs", () => {

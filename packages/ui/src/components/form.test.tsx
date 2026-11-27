@@ -27,7 +27,7 @@ describe("Form", () => {
   })
 
   it("uses Taro Form and mini-program-safe source", () => {
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expect(source).toContain("data-invalid")
     expectMiniProgramSafeSource(source)
   })

@@ -44,7 +44,7 @@ describe("DatePicker", () => {
     expect(getClassName(DatePickerTrigger({ disabled: true, invalid: true }))).toContain("bg-muted")
     expect(DatePickerTrigger({ disabled: true }).props["data-disabled"]).toBe("true")
     expect(getClassName(DatePickerTrigger({}))).toContain("border-input")
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expectMiniProgramSafeSource(source)
   })
 })

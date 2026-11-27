@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Picker as TaroPicker } from "@tarojs/components"
+import { Picker as TaroPicker } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 import { useControllableState } from "../lib/use-controllable-state"

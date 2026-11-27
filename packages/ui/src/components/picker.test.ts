@@ -23,7 +23,7 @@ describe("Picker", () => {
   it("uses tokenized trigger and Taro Picker safely", () => {
     expect(getClassName(PickerTrigger({}))).toContain("border-input")
     expect(getClassName(PickerTrigger({}))).toContain("bg-background")
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expectMiniProgramSafeSource(source)
   })
 })

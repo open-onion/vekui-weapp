@@ -1,4 +1,4 @@
-import { ScrollView } from "@tarojs/components"
+import { ScrollView } from "../primitives/taro"
 import * as React from "react"
 
 import { cn } from "../lib/cn"

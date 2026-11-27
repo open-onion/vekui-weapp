@@ -1,4 +1,4 @@
-import { Slider as TaroSlider } from "@tarojs/components"
+import { Slider as TaroSlider } from "../primitives/taro"
 import * as React from "react"
 
 import { cn } from "../lib/cn"

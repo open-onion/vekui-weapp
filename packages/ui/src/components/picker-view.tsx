@@ -1,5 +1,5 @@
 import * as React from "react"
-import { PickerView as TaroPickerView, PickerViewColumn } from "@tarojs/components"
+import { PickerView as TaroPickerView, PickerViewColumn } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 import { Box, Text, type BoxProps } from "../primitives"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Form as TaroForm } from "@tarojs/components"
+import { Form as TaroForm } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 import { Box, type BoxProps } from "../primitives"

@@ -152,4 +152,21 @@ describe("VekUI design tokens", () => {
     expect(source).toContain("--color-foreground")
     expect(source).toContain("--color-primary-foreground")
   })
+
+  it("defines dark mode tokens and Layer entrance animation classes", () => {
+    const darkBlock = getThemeBlock("theme-dark")
+    expect(darkBlock).toContain("--color-background: hsl(222 47% 8%)")
+    expect(darkBlock).toContain("--color-primary: hsl(217 91% 60%)")
+
+    for (const cls of [
+      ".vekui-layer-backdrop",
+      ".vekui-layer-center",
+      ".vekui-layer-bottom",
+      ".vekui-layer-top",
+      ".vekui-layer-left",
+      ".vekui-layer-right"
+    ]) {
+      expect(source).toContain(cls)
+    }
+  })
 })

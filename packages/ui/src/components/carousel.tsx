@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Swiper, SwiperItem } from "@tarojs/components"
+import { Swiper, SwiperItem } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 

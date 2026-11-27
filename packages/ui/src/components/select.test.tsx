@@ -42,7 +42,7 @@ describe("Select", () => {
     expect(getClassName(SelectTrigger({ disabled: true, invalid: true }))).toContain("bg-muted")
     expect(SelectTrigger({ disabled: true }).props["data-disabled"]).toBe("true")
     expect(getClassName(SelectTrigger({}))).toContain("border-input")
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expectMiniProgramSafeSource(source)
   })
 })

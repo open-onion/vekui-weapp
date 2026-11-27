@@ -1,9 +1,46 @@
+import * as React from "react"
 import { cn } from "../lib/cn"
 import { Box, type BoxProps } from "./box"
 import { Pressable, type PressableProps } from "./pressable"
 
 export type LayerState = "open" | "closed"
 export type LayerSide = "center" | "bottom" | "top" | "left" | "right"
+
+const BASE_LAYER_Z_INDEX = 900
+const LAYER_Z_STEP = 20
+let activeLayerStack: number[] = []
+
+export function acquireLayerZIndex(base = BASE_LAYER_Z_INDEX): number {
+  const top =
+    activeLayerStack.length > 0
+      ? Math.max(...activeLayerStack) + LAYER_Z_STEP
+      : base
+  activeLayerStack.push(top)
+  return top
+}
+
+export function releaseLayerZIndex(zIndex: number): void {
+  activeLayerStack = activeLayerStack.filter((item) => item !== zIndex)
+}
+
+export function resetLayerStack(): void {
+  activeLayerStack = []
+}
+
+export function useLayerZIndex(open: boolean, base = BASE_LAYER_Z_INDEX): number {
+  const [zIndex, setZIndex] = React.useState(base)
+
+  React.useEffect(() => {
+    if (!open) return
+    const next = acquireLayerZIndex(base)
+    setZIndex(next)
+    return () => {
+      releaseLayerZIndex(next)
+    }
+  }, [open, base])
+
+  return zIndex
+}
 
 export function getLayerState(open: boolean): LayerState {
   return open ? "open" : "closed"
@@ -20,56 +57,131 @@ export function getLayerSideClass(side: LayerSide) {
   return classes[side]
 }
 
-export type LayerRootProps = BoxProps & {
-  open?: boolean
-  side?: LayerSide
+export function getLayerAnimationClass(side: LayerSide, animated = true) {
+  if (!animated) return undefined
+  const classes: Record<LayerSide, string> = {
+    center: "vekui-layer-center",
+    bottom: "vekui-layer-bottom",
+    top: "vekui-layer-top",
+    left: "vekui-layer-left",
+    right: "vekui-layer-right"
+  }
+  return classes[side]
 }
 
-function LayerRoot({ className, open = true, side = "center", ...props }: LayerRootProps) {
+export type LayerRootProps = BoxProps & {
+  animated?: boolean
+  open?: boolean
+  side?: LayerSide
+  zIndex?: number
+}
+
+function LayerRoot({
+  animated = true,
+  className,
+  open = true,
+  side = "center",
+  style,
+  zIndex,
+  ...props
+}: LayerRootProps) {
   if (!open) return null
+  const mergedStyle =
+    zIndex !== undefined ? { zIndex, ...(typeof style === "object" ? style : {}) } : style
+
   return (
     <Box
       className={cn("fixed inset-0 z-[900] flex", getLayerSideClass(side), className)}
       catchMove={true}
+      data-animated={animated ? "true" : "false"}
       data-side={side}
       data-state={getLayerState(open)}
+      style={mergedStyle}
       {...props}
     />
   )
 }
 
-export type LayerBackdropProps = PressableProps
+export type LayerBackdropProps = PressableProps & {
+  animated?: boolean
+  dismissible?: boolean
+  onDismiss?: () => void
+}
 
-function LayerBackdrop({ className, ...props }: LayerBackdropProps) {
+function LayerBackdrop({
+  animated = true,
+  className,
+  dismissible = true,
+  onClick,
+  onDismiss,
+  ...props
+}: LayerBackdropProps) {
   return (
     <Pressable
-      className={cn("absolute inset-0 bg-foreground/40", className)}
+      className={cn(
+        "absolute inset-0 bg-foreground/45 backdrop-blur-[2px]",
+        animated && "vekui-layer-backdrop",
+        className
+      )}
       catchMove={true}
+      data-dismissible={dismissible ? "true" : "false"}
       data-slot="layer-backdrop"
+      onClick={(event) => {
+        onClick?.(event)
+        if (dismissible) {
+          onDismiss?.()
+        }
+      }}
       {...props}
     />
   )
 }
 
 export type LayerContentProps = BoxProps & {
+  animated?: boolean
+  safeArea?: boolean
   side?: LayerSide
+  zIndex?: number
 }
 
-function LayerContent({ className, side = "center", ...props }: LayerContentProps) {
+function LayerContent({
+  animated = true,
+  className,
+  safeArea = true,
+  side = "center",
+  style,
+  zIndex,
+  ...props
+}: LayerContentProps) {
+  const mergedStyle =
+    zIndex !== undefined ? { zIndex, ...(typeof style === "object" ? style : {}) } : style
+
   return (
     <Box
       className={cn(
-        "relative z-[910] max-w-full bg-popover text-popover-foreground",
-        side === "center" && "w-full rounded-lg border border-border",
+        "relative z-[910] max-w-full bg-popover text-popover-foreground shadow-lg",
+        getLayerAnimationClass(side, animated),
+        side === "center" && "w-full rounded-xl border border-border",
         side === "bottom" &&
-          "w-full rounded-t-lg border-t border-border pb-[env(safe-area-inset-bottom)]",
-        side === "top" && "w-full rounded-b-lg border-b border-border",
+          cn(
+            "w-full rounded-t-2xl border-t border-border",
+            safeArea && "pb-[env(safe-area-inset-bottom)]"
+          ),
+        side === "top" &&
+          cn(
+            "w-full rounded-b-2xl border-b border-border",
+            safeArea && "pt-[env(safe-area-inset-top)]"
+          ),
         side === "left" && "h-full w-[80vw] border-r border-border",
         side === "right" && "h-full w-[80vw] border-l border-border",
         className
       )}
+      catchMove={true}
+      data-animated={animated ? "true" : "false"}
+      data-safe-area={safeArea ? "true" : "false"}
       data-side={side}
       data-slot="layer-content"
+      style={mergedStyle}
       {...props}
     />
   )

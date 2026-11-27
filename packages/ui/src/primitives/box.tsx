@@ -1,5 +1,5 @@
 import * as React from "react"
-import { View } from "@tarojs/components"
+import { View } from "./taro"
 
 export type BoxProps = React.ComponentProps<typeof View>
 

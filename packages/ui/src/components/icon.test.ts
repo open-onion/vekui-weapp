@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest"
 
 import source from "./icon.tsx?raw"
-import { Icon, getLucideIconDataUri, resetIconToneColors, setIconToneColor } from "./icon"
+import {
+  Icon,
+  getLucideIconDataUri,
+  getRegisteredIconNames,
+  hasIcon,
+  registerIcon,
+  resetIconToneColors,
+  setIconToneColor
+} from "./icon"
 import { expectMiniProgramSafeSource, getClassName, getProps } from "../test/component-test-utils"
 
 describe("Icon", () => {
@@ -14,7 +22,21 @@ describe("Icon", () => {
     expect(getProps(icon)["data-icon"]).toBe("plus")
     expect(getProps(icon)["data-size"]).toBe("lg")
     expect(getProps(icon).mode).toBe("aspectFit")
-    expect(getClassName(icon)).toContain("h-[64rpx]")
+    expect(getClassName(icon)).toContain("h-6")
+  })
+
+  it("supports numeric sizes and expanded built-in icons", () => {
+    const icon = Icon({ name: "search", size: 22 })
+    expect(getProps(icon)["data-size"]).toBe("22")
+    expect(getProps(icon).style).toMatchObject({ width: "22px", height: "22px" })
+    expect(getRegisteredIconNames().length).toBeGreaterThanOrEqual(45)
+  })
+
+  it("supports runtime custom icon registration", () => {
+    registerIcon("custom-diamond", '<polygon points="12 2 22 12 12 22 2 12"/>')
+    expect(hasIcon("custom-diamond")).toBe(true)
+    const uri = getLucideIconDataUri("custom-diamond")
+    expect(decodeURIComponent(uri)).toContain("polygon")
   })
 
   it("allows explicit token colors for themed demo surfaces", () => {
@@ -37,9 +59,9 @@ describe("Icon", () => {
     }
   })
 
-  it("keeps icons local to Taro Image without lucide-react", () => {
+  it("keeps icons local to Taro Image via primitives/taro without lucide-react", () => {
     expect(source).toContain("lucideIconPaths")
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expect(source).not.toContain("children")
     expectMiniProgramSafeSource(source)
   })

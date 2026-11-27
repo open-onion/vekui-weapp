@@ -16,7 +16,7 @@ describe("ScrollArea", () => {
 
   it("allows API override and avoids browser APIs", () => {
     expect(getProps(ScrollArea({ scrollY: false })).scrollY).toBe(false)
-    expect(source).toContain("@tarojs/components")
+    expect(source).toContain("../primitives/taro")
     expectMiniProgramSafeSource(source)
   })
 })

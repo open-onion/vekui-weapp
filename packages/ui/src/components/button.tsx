@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Button as TaroButton, View as TaroView } from "@tarojs/components"
+import { Button as TaroButton, View as TaroView } from "../primitives/taro"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../lib/cn"
