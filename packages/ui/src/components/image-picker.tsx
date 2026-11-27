@@ -1,5 +1,3 @@
-import * as React from "react"
-
 import { cn } from "../lib/cn"
 import { Box, Pressable, Text, type BoxProps } from "../primitives"
 import { Image as TaroImage } from "../primitives/taro"

@@ -1,5 +1,3 @@
-import * as React from "react"
-
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
 import { useControllableState } from "../lib/use-controllable-state"

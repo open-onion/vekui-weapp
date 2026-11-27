@@ -1,6 +1,4 @@
-import * as React from "react"
 import { Slider as TaroSlider } from "../primitives/taro"
-
 import { cn } from "../lib/cn"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Text, type BoxProps } from "../primitives"

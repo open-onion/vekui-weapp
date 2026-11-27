@@ -1,6 +1,6 @@
 import { cn } from "../lib/cn"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from "../primitives"
+import { Pressable, Text, type BoxProps, type PressableProps, type TextProps } from "../primitives"
 import { Layer } from "../primitives/layer"
 
 export type CurtainProps = BoxProps & {

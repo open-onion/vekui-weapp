@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "../lib/cn"
-import { Box, type BoxProps } from "../primitives"
+import { type BoxProps } from "../primitives"
 import { Table } from "./table"
 
 export type DataTableColumn = {
