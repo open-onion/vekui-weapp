@@ -1,9 +1,9 @@
 import * as React from "react"
-import { create, type ReactTestInstance } from "react-test-renderer"
-import { describe, expect, it } from "vitest"
+import { act, create, type ReactTestInstance } from "react-test-renderer"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import source from "./sonner.tsx?raw"
-import { Sonner, getSonnerToneClass } from "."
+import { Sonner, getSonnerToneClass, sonner } from "."
 import { expectMiniProgramSafeSource, findAllByHostType } from "../test/component-test-utils"
 
 function collectClassNames(root: ReactTestInstance): string[] {
@@ -51,5 +51,25 @@ describe("Sonner", () => {
         expect.stringContaining("border-primary")
       ])
     )
+  })
+
+  it("supports imperative sonner queue and auto-dismiss", () => {
+    vi.useFakeTimers()
+    let tree!: ReturnType<typeof create>
+    act(() => {
+      tree = create(React.createElement(Sonner.Toaster))
+    })
+
+    act(() => {
+      sonner.success("操作成功", "已更新", 1000)
+    })
+    expect(tree.root.findByProps({ "data-count": 1 })).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(tree.root.findByProps({ "data-count": 0 })).toBeTruthy()
+    sonner.clear()
+    vi.useRealTimers()
   })
 })

@@ -26,4 +26,30 @@ describe("Calendar", () => {
     expect(onValueChange).toHaveBeenCalledWith("2026-05-02")
     expect(source).not.toContain("window")
   })
+
+  it("supports month navigation, range selection, and disabled dates", () => {
+    const onRangeChange = vi.fn()
+    const tree = create(
+      <Calendar
+        defaultMonth="2026-05"
+        locale="zh"
+        minDate="2026-05-05"
+        mode="range"
+        onRangeChange={onRangeChange}
+        today="2026-05-10"
+      />
+    )
+    expect(tree.root.findByProps({ "data-role": "calendar-title" }).props.children).toBe("2026年5月")
+
+    act(() => tree.root.findByProps({ "data-role": "calendar-next-month" }).props.onClick())
+    expect(tree.root.findByProps({ "data-month": "2026-06" })).toBeTruthy()
+
+    act(() => tree.root.findByProps({ "data-role": "calendar-prev-month" }).props.onClick())
+    act(() => tree.root.findByProps({ "data-date": "2026-05-02" }).props.onClick())
+    expect(onRangeChange).not.toHaveBeenCalled()
+
+    act(() => tree.root.findByProps({ "data-date": "2026-05-08" }).props.onClick())
+    act(() => tree.root.findByProps({ "data-date": "2026-05-12" }).props.onClick())
+    expect(onRangeChange).toHaveBeenLastCalledWith({ start: "2026-05-08", end: "2026-05-12" })
+  })
 })

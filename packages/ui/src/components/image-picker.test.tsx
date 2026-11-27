@@ -20,16 +20,26 @@ describe("ImagePicker", () => {
     expect(onAdd).toHaveBeenCalled()
   })
 
-  it("renders full file state and emits remove action", () => {
-    const file = { id: "a", url: "a.png" }
+  it("separates preview from dedicated delete button and renders upload/error states", () => {
+    const file = { id: "a", url: "a.png", status: "uploading" as const, progress: 65 }
+    const onPreview = vi.fn()
     const onRemove = vi.fn()
-    const tree = create(<ImagePicker files={[file]} maxCount={1} onRemove={onRemove} />)
+    const tree = create(
+      <ImagePicker files={[file]} maxCount={1} onPreview={onPreview} onRemove={onRemove} />
+    )
     const root = findAllByHostType(tree.root, "View")[0]
     const item = tree.root.findByProps({ "data-state": "file" })
+    const removeBtn = tree.root.findByProps({ "data-role": "image-picker-remove" })
 
     expect(root?.props["data-state"]).toBe("full")
     expect(findAllByHostType(tree.root, "Image")[0]?.props.mode).toBe("aspectFill")
+    expect(tree.root.findByProps({ "data-role": "image-picker-uploading" })).toBeTruthy()
+
     act(() => item.props.onClick())
+    expect(onPreview).toHaveBeenCalledWith(file, 0)
+    expect(onRemove).not.toHaveBeenCalled()
+
+    act(() => removeBtn.props.onClick({ stopPropagation: vi.fn() }))
     expect(onRemove).toHaveBeenCalledWith(file)
     expect(source).toContain("../primitives/taro")
     expectMiniProgramSafeSource(source)

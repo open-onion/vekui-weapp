@@ -20,4 +20,20 @@ describe("Rate", () => {
     expect(onValueChange).toHaveBeenCalledWith(4)
     expect(allByType(tree.root, "View")[0]?.props["data-value"]).toBe(4)
   })
+
+  it("supports readonly, allowHalf, and allowClear", () => {
+    const onReadonly = vi.fn()
+    const roTree = create(<Rate defaultValue={3} onValueChange={onReadonly} readonly />)
+    expect(allByType(roTree.root, "View")[0]?.props["data-readonly"]).toBe("true")
+    expect(allByType(roTree.root, "View")[1]?.props.onClick).toBeUndefined()
+    expect(onReadonly).not.toHaveBeenCalled()
+
+    const onHalf = vi.fn()
+    const halfTree = create(<Rate allowClear allowHalf defaultValue={0} onValueChange={onHalf} />)
+    const halfTarget = halfTree.root.findByProps({ "data-half-value": 2.5 })
+    act(() => halfTarget.props.onClick())
+    expect(onHalf).toHaveBeenCalledWith(2.5)
+    act(() => halfTree.root.findByProps({ "data-half-value": 2.5 }).props.onClick())
+    expect(onHalf).toHaveBeenLastCalledWith(0)
+  })
 })

@@ -1,22 +1,47 @@
-import { describe, expect, it } from "vitest"
+import * as React from "react"
+import { act, create } from "react-test-renderer"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import source from "./message.tsx?raw"
-import { Message } from "./message"
-import { expectMiniProgramSafeSource, getClassName, getProps } from "../test/component-test-utils"
+import { Message, MessageHost, message } from "./message"
+import { expectMiniProgramSafeSource, findAllByHostType } from "../test/component-test-utils"
 
 describe("Message", () => {
-  it("maps variants to data-state and semantic token classes", () => {
-    const element = Message({ variant: "success", title: "Saved", description: "Done" })
-
-    expect(getProps(element)["data-state"]).toBe("success")
-    expect(getClassName(element)).toContain("border-primary")
-    expect(getClassName(element)).toContain("bg-secondary")
-    expect(String(getProps(element).children)).toContain("[object Object]")
+  afterEach(() => {
+    message.clear()
+    vi.useRealTimers()
   })
 
-  it("keeps feedback source mini-program safe", () => {
-    expect(getClassName(Message({ variant: "error" }))).toContain("text-destructive")
+  it("maps variants to data-state and semantic token classes", () => {
+    const tree = create(
+      React.createElement(Message, { variant: "success", title: "Saved", description: "Done" })
+    )
+    const root = findAllByHostType(tree.root, "View")[0]
+
+    expect(root?.props["data-state"]).toBe("success")
+    expect(String(root?.props.className)).toContain("border-primary")
+    expect(String(root?.props.className)).toContain("bg-secondary")
+  })
+
+  it("keeps feedback source mini-program safe and supports imperative host", () => {
+    vi.useFakeTimers()
+    const errTree = create(React.createElement(Message, { variant: "error" }))
+    const errRoot = findAllByHostType(errTree.root, "View")[0]
+    expect(String(errRoot?.props.className)).toContain("text-destructive")
     expect(source).toContain("data-state={variant}")
     expectMiniProgramSafeSource(source)
+
+    let host!: ReturnType<typeof create>
+    act(() => {
+      host = create(React.createElement(MessageHost))
+    })
+    act(() => {
+      message.info("提示", "内容", 1200)
+    })
+    expect(findAllByHostType(host.root, "View").length).toBeGreaterThan(0)
+    act(() => {
+      vi.advanceTimersByTime(1200)
+    })
+    expect(host.toJSON()).toBeNull()
   })
 })

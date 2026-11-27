@@ -109,7 +109,7 @@ describe("next production wave components", () => {
     expect(getClassName(ActivityIndicator({ text: "Loading" }))).toContain("text-muted-foreground")
     expect(getLoadMoreText("done")).toBe("No more")
     expect(getProps(LoadMore({ status: "loading" }))["data-state"]).toBe("loading")
-    expect(getProps(Message({ variant: "success" }))["data-state"]).toBe("success")
+    expect(getRenderedProps(React.createElement(Message, { variant: "success" }), "View")["data-state"]).toBe("success")
     expect(getProps(NoticeBar({ variant: "warning" }))["data-state"]).toBe("warning")
     expect(formatCountdown(3661)).toBe("01:01:01")
     expect(getProps(Countdown({ seconds: 90 }))["data-seconds"]).toBe(90)
@@ -117,10 +117,10 @@ describe("next production wave components", () => {
 
   it("keeps form and choice components touch-friendly", () => {
     expect(clampInputNumber(12, { min: 0, max: 10 })).toBe(10)
-    expect(getProps(InputNumber({ value: 3 }))["data-value"]).toBe(3)
+    expect(getRenderedProps(React.createElement(InputNumber, { value: 3 }), "View")["data-value"]).toBe(3)
     expect(getOtpSlotState("12", 1)).toBe("filled")
-    expect(getProps(InputOTP({ value: "12", length: 4 }))["data-length"]).toBe(4)
-    expect(getProps(Slider({ value: 50 }))["data-value"]).toBe(50)
+    expect(getRenderedProps(React.createElement(InputOTP, { value: "12", length: 4 }), "View")["data-length"]).toBe(4)
+    expect(getRenderedProps(React.createElement(Slider, { value: 50 }), "View")["data-value"]).toBe(50)
     expect(sliderSource).not.toContain('activeColor="var(')
     expect(sliderSource).not.toContain('backgroundColor="var(')
     expect(getRateItemState(3, 4)).toBe("selected")

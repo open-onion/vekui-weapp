@@ -4,29 +4,36 @@ import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, Text, type BoxProps, type PressableProps, type TextProps } from "../primitives"
 
 export type HoverCardState = "open" | "closed"
+export type HoverCardPlacement = "top" | "bottom" | "left" | "right"
 
 export function getHoverCardState(open: boolean): HoverCardState {
   return open ? "open" : "closed"
 }
 
 type HoverCardContextValue = {
+  closeOnOutsideClick: boolean
   open: boolean
+  placement: HoverCardPlacement
   setOpen: (open: boolean) => void
 }
 
 const [HoverCardProvider, useHoverCardContext] = createStrictContext<HoverCardContextValue>("HoverCard")
 
 export type HoverCardRootProps = BoxProps & {
-  open?: boolean
+  closeOnOutsideClick?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
+  open?: boolean
+  placement?: HoverCardPlacement
 }
 
 function HoverCardRoot({
   className,
-  open,
+  closeOnOutsideClick = true,
   defaultOpen = false,
   onOpenChange,
+  open,
+  placement = "bottom",
   ...props
 }: HoverCardRootProps) {
   const [currentOpen, setOpen] = useControllableState({
@@ -36,8 +43,13 @@ function HoverCardRoot({
   })
 
   return (
-    <HoverCardProvider value={{ open: currentOpen, setOpen }}>
-      <Box className={cn("relative", className)} data-state={getHoverCardState(currentOpen)} {...props} />
+    <HoverCardProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>
+      <Box
+        className={cn("relative", className)}
+        data-placement={placement}
+        data-state={getHoverCardState(currentOpen)}
+        {...props}
+      />
     </HoverCardProvider>
   )
 }
@@ -67,14 +79,25 @@ function HoverCardContent({ className, ...props }: HoverCardContentProps) {
   if (!context.open) return null
 
   return (
-    <Box
-      className={cn(
-        "mt-2 rounded-md border border-border bg-background p-4 text-foreground",
-        className
-      )}
-      data-state={getHoverCardState(context.open)}
-      {...props}
-    />
+    <>
+      {context.closeOnOutsideClick ? (
+        <Pressable
+          className="fixed inset-0 z-[800]"
+          data-role="hover-card-backdrop"
+          onClick={() => context.setOpen(false)}
+        />
+      ) : null}
+      <Box
+        className={cn(
+          "relative z-[810] rounded-lg border border-border bg-background p-4 text-foreground shadow-md vekui-layer-center",
+          context.placement === "top" ? "mb-2" : "mt-2",
+          className
+        )}
+        data-placement={context.placement}
+        data-state={getHoverCardState(context.open)}
+        {...props}
+      />
+    </>
   )
 }
 

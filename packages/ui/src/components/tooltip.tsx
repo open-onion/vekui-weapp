@@ -4,29 +4,36 @@ import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
 
 export type TooltipState = "open" | "closed"
+export type TooltipPlacement = "top" | "bottom" | "left" | "right"
 
 export function getTooltipState(open: boolean): TooltipState {
   return open ? "open" : "closed"
 }
 
 type TooltipContextValue = {
+  closeOnOutsideClick: boolean
   open: boolean
+  placement: TooltipPlacement
   setOpen: (open: boolean) => void
 }
 
 const [TooltipProvider, useTooltipContext] = createStrictContext<TooltipContextValue>("Tooltip")
 
 export type TooltipRootProps = BoxProps & {
-  open?: boolean
+  closeOnOutsideClick?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
+  open?: boolean
+  placement?: TooltipPlacement
 }
 
 function TooltipRoot({
   className,
-  open,
+  closeOnOutsideClick = true,
   defaultOpen = false,
   onOpenChange,
+  open,
+  placement = "bottom",
   ...props
 }: TooltipRootProps) {
   const [currentOpen, setOpen] = useControllableState({
@@ -36,8 +43,13 @@ function TooltipRoot({
   })
 
   return (
-    <TooltipProvider value={{ open: currentOpen, setOpen }}>
-      <Box className={cn("relative", className)} data-state={getTooltipState(currentOpen)} {...props} />
+    <TooltipProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>
+      <Box
+        className={cn("relative", className)}
+        data-placement={placement}
+        data-state={getTooltipState(currentOpen)}
+        {...props}
+      />
     </TooltipProvider>
   )
 }
@@ -67,14 +79,25 @@ function TooltipContent({ className, ...props }: TooltipContentProps) {
   if (!context.open) return null
 
   return (
-    <Box
-      className={cn(
-        "mt-2 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground",
-        className
-      )}
-      data-state={getTooltipState(context.open)}
-      {...props}
-    />
+    <>
+      {context.closeOnOutsideClick ? (
+        <Pressable
+          className="fixed inset-0 z-[800]"
+          data-role="tooltip-backdrop"
+          onClick={() => context.setOpen(false)}
+        />
+      ) : null}
+      <Box
+        className={cn(
+          "relative z-[810] rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-md vekui-layer-center",
+          context.placement === "top" ? "mb-2" : "mt-2",
+          className
+        )}
+        data-placement={context.placement}
+        data-state={getTooltipState(context.open)}
+        {...props}
+      />
+    </>
   )
 }
 

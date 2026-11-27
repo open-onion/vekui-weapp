@@ -2,33 +2,49 @@ import { Slider as TaroSlider } from "../primitives/taro"
 import * as React from "react"
 
 import { cn } from "../lib/cn"
-import { Box } from "../primitives"
+import { useControllableState } from "../lib/use-controllable-state"
+import { Box, Text } from "../primitives"
 
-export type SliderProps = React.ComponentProps<typeof TaroSlider> & {
+export type SliderProps = Omit<React.ComponentProps<typeof TaroSlider>, "defaultValue"> & {
+  defaultValue?: number
   label?: string
   onValueChange?: (value: number) => void
+  showValue?: boolean
 }
 
 export function Slider({
   className,
+  defaultValue = 0,
   label,
   onChange,
   onValueChange,
-  value = 0,
+  showValue = false,
+  value,
   ...props
 }: SliderProps) {
+  const [currentValue, setValue] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange
+  })
+
   return (
     <Box
       className={cn("flex min-h-[88rpx] flex-col justify-center gap-2 text-foreground", className)}
-      data-value={value}
+      data-value={currentValue}
     >
-      {label ? <Box className="text-sm text-muted-foreground">{label}</Box> : null}
+      {label || showValue ? (
+        <Box className="flex flex-row items-center justify-between text-sm text-muted-foreground">
+          {label ? <Text>{label}</Text> : <Box />}
+          {showValue ? <Text>{currentValue}</Text> : null}
+        </Box>
+      ) : null}
       <TaroSlider
         onChange={(event) => {
           onChange?.(event)
-          onValueChange?.(event.detail.value)
+          setValue(event.detail.value)
         }}
-        value={value}
+        value={currentValue}
         {...props}
       />
     </Box>

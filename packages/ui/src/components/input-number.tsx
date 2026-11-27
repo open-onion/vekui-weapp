@@ -1,65 +1,116 @@
 import { cn } from "../lib/cn"
+import { useControllableState } from "../lib/use-controllable-state"
 import { Box, InputBase, Pressable, type BoxProps, type InputBaseProps } from "../primitives"
 import { Icon } from "./icon"
 
 export type ClampInputNumberOptions = {
-  min?: number
   max?: number
+  min?: number
+  precision?: number
 }
 
-export function clampInputNumber(value: number, { min, max }: ClampInputNumberOptions = {}) {
-  if (min !== undefined && value < min) return min
-  if (max !== undefined && value > max) return max
-  return value
+export function clampInputNumber(
+  value: number,
+  { min, max, precision }: ClampInputNumberOptions = {}
+) {
+  let next = value
+  if (min !== undefined && next < min) next = min
+  if (max !== undefined && next > max) next = max
+  if (precision !== undefined && precision >= 0) {
+    const factor = 10 ** precision
+    next = Math.round(next * factor) / factor
+  }
+  return next
 }
 
 export type InputNumberProps = BoxProps & {
-  value?: number
-  min?: number
+  defaultValue?: number
+  disabled?: boolean
   max?: number
-  step?: number
+  min?: number
   onValueChange?: (value: number) => void
+  precision?: number
+  size?: "sm" | "default" | "lg"
+  step?: number
+  value?: number
+}
+
+const sizeHeights: Record<NonNullable<InputNumberProps["size"]>, string> = {
+  sm: "min-h-8",
+  default: "min-h-10",
+  lg: "min-h-12"
 }
 
 export function InputNumber({
   className,
-  value = 0,
-  min,
+  defaultValue = 0,
+  disabled = false,
   max,
-  step = 1,
+  min,
   onValueChange,
+  precision,
+  size = "default",
+  step = 1,
+  value,
   ...props
 }: InputNumberProps) {
-  const currentValue = clampInputNumber(value, { min, max })
-  const atMin = min !== undefined && currentValue <= min
-  const atMax = max !== undefined && currentValue >= max
-  const changeBy = (delta: number) => onValueChange?.(clampInputNumber(currentValue + delta, { min, max }))
+  const [rawValue, setRawValue] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange
+  })
+  const currentValue = clampInputNumber(rawValue, { min, max, precision })
+  const atMin = disabled || (min !== undefined && currentValue <= min)
+  const atMax = disabled || (max !== undefined && currentValue >= max)
+  const changeBy = (delta: number) => {
+    if (disabled) return
+    setRawValue(clampInputNumber(currentValue + delta, { min, max, precision }))
+  }
   const handleInput: NonNullable<InputBaseProps["onInput"]> = (event) => {
+    if (disabled) return
     const nextValue = Number(event.detail.value)
-    if (!Number.isNaN(nextValue)) onValueChange?.(clampInputNumber(nextValue, { min, max }))
+    if (!Number.isNaN(nextValue)) {
+      setRawValue(clampInputNumber(nextValue, { min, max, precision }))
+    }
   }
 
   return (
     <Box
-      className={cn("inline-flex min-h-[80rpx] self-start flex-row items-center overflow-hidden rounded-md border border-input bg-background", className)}
+      className={cn(
+        "inline-flex flex-row items-center self-start overflow-hidden rounded-lg border border-input bg-background",
+        sizeHeights[size],
+        disabled && "opacity-60",
+        className
+      )}
+      data-disabled={disabled ? "true" : undefined}
+      data-size={size}
       data-value={currentValue}
       {...props}
     >
       <Pressable
-        className="flex min-h-[80rpx] min-w-[80rpx] items-center justify-center bg-secondary"
+        className={cn(
+          "flex min-w-[80rpx] items-center justify-center bg-secondary active:opacity-80",
+          sizeHeights[size],
+          atMin && "opacity-40"
+        )}
         disabled={atMin}
         onClick={() => changeBy(-step)}
       >
         <Icon name="minus" size="sm" />
       </Pressable>
       <InputBase
-        className="min-h-[80rpx] w-[96rpx] text-center text-base text-foreground"
+        className={cn("w-14 text-center text-sm font-medium text-foreground", sizeHeights[size])}
+        disabled={disabled}
         onInput={handleInput}
         type="number"
         value={String(currentValue)}
       />
       <Pressable
-        className="flex min-h-[80rpx] min-w-[80rpx] items-center justify-center bg-secondary"
+        className={cn(
+          "flex min-w-[80rpx] items-center justify-center bg-secondary active:opacity-80",
+          sizeHeights[size],
+          atMax && "opacity-40"
+        )}
         disabled={atMax}
         onClick={() => changeBy(step)}
       >

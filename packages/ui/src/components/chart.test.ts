@@ -40,4 +40,26 @@ describe("Chart", () => {
       ])
     )
   })
+
+  it("renders distinct line, area, and progress chart renderers", () => {
+    const data = [
+      { label: "Mon", value: 20 },
+      { label: "Tue", value: 60 },
+      { label: "Wed", value: 45 }
+    ]
+
+    const lineTree = create(React.createElement(Chart, { data, type: "line" }))
+    expect(lineTree.root.findByProps({ "data-renderer": "line-svg" })).toBeTruthy()
+    const lineImg = lineTree.root.findByProps({ "data-role": "chart-svg" })
+    expect(decodeURIComponent(String(lineImg.props.src))).toContain("<polyline")
+    expect(decodeURIComponent(String(lineImg.props.src))).not.toContain("<polygon")
+
+    const areaTree = create(React.createElement(Chart, { data, type: "area" }))
+    expect(areaTree.root.findByProps({ "data-renderer": "area-svg" })).toBeTruthy()
+    const areaImg = areaTree.root.findByProps({ "data-role": "chart-svg" })
+    expect(decodeURIComponent(String(areaImg.props.src))).toContain("<polygon")
+
+    const progTree = create(React.createElement(Chart, { data, type: "progress" }))
+    expect(progTree.root.findByProps({ "data-renderer": "progress" })).toBeTruthy()
+  })
 })

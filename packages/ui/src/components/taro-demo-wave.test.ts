@@ -1,4 +1,5 @@
 import * as React from "react"
+import { create } from "react-test-renderer"
 import { describe, expect, it } from "vitest"
 
 import articleSource from "./article.tsx?raw"
@@ -66,7 +67,11 @@ describe("Taro-style demo wave components", () => {
     expect(getClassName(Flex({ align: "center", justify: "between" }))).toContain("justify-between")
     expect(getClassName(FlexItem({ grow: true }))).toContain("flex-1")
     expect(getPickerLabel([{ label: "Alpha", value: "a" }], "a")).toBe("Alpha")
-    expect(getProps(Picker({ options: [{ label: "Alpha", value: "a" }], value: "a" }))["data-state"]).toBe("selected")
+    expect(
+      create(React.createElement(Picker, { options: [{ label: "Alpha", value: "a" }], value: "a" }))
+        .root.findByType("Picker" as React.ElementType)
+        .props["data-state"]
+    ).toBe("selected")
     expect(getProps(Indexes({ sections: [{ key: "A", title: "A", items: [] }] }))["data-count"]).toBe(1)
     expect(getClassName(Indexes({ sections: [{ key: "A", title: "A", items: [] }] }))).toContain("overflow-hidden")
   })
@@ -79,7 +84,11 @@ describe("Taro-style demo wave components", () => {
     expect(getProps(Carousel.Root({ children: null }))["data-state"]).toBe("ready")
     expect(getProps(Carousel.Item({ children: "Slide" }))["data-state"]).toBe("default")
     expect(normalizeRange([90, 10], 0, 100)).toEqual([10, 90])
-    expect(getProps(Range({ value: [10, 30] }))["data-value"]).toBe("10-30")
+    expect(
+      create(React.createElement(Range, { value: [10, 30] }))
+        .root.findAllByType("View" as React.ElementType)[0]
+        ?.props["data-value"]
+    ).toBe("10-30")
     expect(getProps(ImagePicker({ files: [{ id: "a", url: "a.png" }], maxCount: 1 }))["data-state"]).toBe("full")
   })
 
@@ -89,7 +98,11 @@ describe("Taro-style demo wave components", () => {
     expect(Modal.Root).toBeTypeOf("function")
     expect(Drawer.Root).toBeTypeOf("function")
     expect(swipeActionSource).toContain("data-state={currentOpen ? \"open\" : \"closed\"}")
-    expect(getProps(Toast({ open: true, variant: "success" }))["data-state"]).toBe("success")
+    expect(
+      create(React.createElement(Toast, { open: true, variant: "success" }))
+        .root.findAllByType("View" as React.ElementType)[0]
+        ?.props["data-state"]
+    ).toBe("success")
   })
 
   it("keeps native form and picker-view wrappers mini-program compatible", () => {

@@ -1,8 +1,10 @@
+import * as React from "react"
+import { create } from "react-test-renderer"
 import { describe, expect, it } from "vitest"
 
 import source from "./picker.tsx?raw"
 import { Picker, PickerTrigger, getPickerLabel } from "./picker"
-import { expectMiniProgramSafeSource, getClassName, getProps } from "../test/component-test-utils"
+import { expectMiniProgramSafeSource, findByHostType, getClassName } from "../test/component-test-utils"
 
 describe("Picker", () => {
   it("maps selected value to native selector state and range", () => {
@@ -10,14 +12,15 @@ describe("Picker", () => {
       { label: "Alpha", value: "a" },
       { label: "Beta", value: "b" }
     ]
-    const element = Picker({ options, value: "b" })
+    const tree = create(React.createElement(Picker, { options, value: "b" }))
+    const picker = findByHostType(tree.root, "Picker")
 
     expect(getPickerLabel(options, "b")).toBe("Beta")
     expect(getPickerLabel(options, undefined, "Choose")).toBe("Choose")
-    expect(getProps(element)["data-state"]).toBe("selected")
-    expect(getProps(element).mode).toBe("selector")
-    expect(getProps(element).range).toEqual(["Alpha", "Beta"])
-    expect(getProps(element).value).toBe(1)
+    expect(picker.props["data-state"]).toBe("selected")
+    expect(picker.props.mode).toBe("selector")
+    expect(picker.props.range).toEqual(["Alpha", "Beta"])
+    expect(picker.props.value).toBe(1)
   })
 
   it("uses tokenized trigger and Taro Picker safely", () => {

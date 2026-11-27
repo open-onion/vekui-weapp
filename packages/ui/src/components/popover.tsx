@@ -4,29 +4,36 @@ import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
 
 export type PopoverState = "open" | "closed"
+export type PopoverPlacement = "top" | "bottom" | "left" | "right"
 
 export function getPopoverState(open: boolean): PopoverState {
   return open ? "open" : "closed"
 }
 
 type PopoverContextValue = {
+  closeOnOutsideClick: boolean
   open: boolean
+  placement: PopoverPlacement
   setOpen: (open: boolean) => void
 }
 
 const [PopoverProvider, usePopoverContext] = createStrictContext<PopoverContextValue>("Popover")
 
 export type PopoverRootProps = BoxProps & {
-  open?: boolean
+  closeOnOutsideClick?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
+  open?: boolean
+  placement?: PopoverPlacement
 }
 
 function PopoverRoot({
   className,
-  open,
+  closeOnOutsideClick = true,
   defaultOpen = false,
   onOpenChange,
+  open,
+  placement = "bottom",
   ...props
 }: PopoverRootProps) {
   const [currentOpen, setOpen] = useControllableState({
@@ -36,8 +43,13 @@ function PopoverRoot({
   })
 
   return (
-    <PopoverProvider value={{ open: currentOpen, setOpen }}>
-      <Box className={cn("relative", className)} data-state={getPopoverState(currentOpen)} {...props} />
+    <PopoverProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>
+      <Box
+        className={cn("relative", className)}
+        data-placement={placement}
+        data-state={getPopoverState(currentOpen)}
+        {...props}
+      />
     </PopoverProvider>
   )
 }
@@ -66,14 +78,25 @@ function PopoverContent({ className, ...props }: PopoverContentProps) {
   if (!context.open) return null
 
   return (
-    <Box
-      className={cn(
-        "mt-2 rounded-md border border-border bg-background p-3 text-foreground",
-        className
-      )}
-      data-state={getPopoverState(context.open)}
-      {...props}
-    />
+    <>
+      {context.closeOnOutsideClick ? (
+        <Pressable
+          className="fixed inset-0 z-[800]"
+          data-role="popover-backdrop"
+          onClick={() => context.setOpen(false)}
+        />
+      ) : null}
+      <Box
+        className={cn(
+          "relative z-[810] rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-md vekui-layer-center",
+          context.placement === "top" ? "mb-2" : "mt-2",
+          className
+        )}
+        data-placement={context.placement}
+        data-state={getPopoverState(context.open)}
+        {...props}
+      />
+    </>
   )
 }
 

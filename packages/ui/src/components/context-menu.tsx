@@ -6,30 +6,41 @@ import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 
 export type ContextMenuState = "open" | "closed"
+export type ContextMenuPlacement = "top" | "bottom" | "left" | "right"
+export type ContextMenuTriggerMode = "longpress" | "click" | "both"
 
 export function getContextMenuState(open: boolean): ContextMenuState {
   return open ? "open" : "closed"
 }
 
 type ContextMenuContextValue = {
+  closeOnOutsideClick: boolean
   open: boolean
+  placement: ContextMenuPlacement
   setOpen: (open: boolean) => void
+  triggerMode: ContextMenuTriggerMode
 }
 
 const [ContextMenuProvider, useContextMenuContext] =
   createStrictContext<ContextMenuContextValue>("ContextMenu")
 
 export type ContextMenuRootProps = BoxProps & {
+  closeOnOutsideClick?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   open?: boolean
+  placement?: ContextMenuPlacement
+  triggerMode?: ContextMenuTriggerMode
 }
 
 function ContextMenuRoot({
   className,
+  closeOnOutsideClick = true,
   defaultOpen = false,
   onOpenChange,
   open,
+  placement = "bottom",
+  triggerMode = "both",
   ...props
 }: ContextMenuRootProps) {
   const [currentOpen, setOpen] = useControllableState({
@@ -39,9 +50,12 @@ function ContextMenuRoot({
   })
 
   return (
-    <ContextMenuProvider value={{ open: currentOpen, setOpen }}>
+    <ContextMenuProvider
+      value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen, triggerMode }}
+    >
       <Box
         className={cn("relative", className)}
+        data-placement={placement}
         data-state={getContextMenuState(currentOpen)}
         {...props}
       />
@@ -51,16 +65,25 @@ function ContextMenuRoot({
 
 export type ContextMenuTriggerProps = PressableProps
 
-function ContextMenuTrigger({ className, onClick, ...props }: ContextMenuTriggerProps) {
+function ContextMenuTrigger({ className, onClick, onLongPress, ...props }: ContextMenuTriggerProps) {
   const context = useContextMenuContext()
 
   return (
     <Pressable
       className={cn("flex min-h-[88rpx] flex-row items-center", className)}
       data-state={getContextMenuState(context.open)}
+      data-trigger-mode={context.triggerMode}
       onClick={(event) => {
         onClick?.(event)
-        context.setOpen(!context.open)
+        if (context.triggerMode === "click" || context.triggerMode === "both") {
+          context.setOpen(!context.open)
+        }
+      }}
+      onLongPress={(event) => {
+        onLongPress?.(event)
+        if (context.triggerMode === "longpress" || context.triggerMode === "both") {
+          context.setOpen(true)
+        }
       }}
       {...props}
     />
@@ -74,14 +97,25 @@ function ContextMenuContent({ className, ...props }: ContextMenuContentProps) {
   if (!context.open) return null
 
   return (
-    <Box
-      className={cn(
-        "mt-2 overflow-hidden rounded-md border border-border bg-background text-foreground",
-        className
-      )}
-      data-state={getContextMenuState(context.open)}
-      {...props}
-    />
+    <>
+      {context.closeOnOutsideClick ? (
+        <Pressable
+          className="fixed inset-0 z-[800]"
+          data-role="context-menu-backdrop"
+          onClick={() => context.setOpen(false)}
+        />
+      ) : null}
+      <Box
+        className={cn(
+          "relative z-[810] overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-md vekui-layer-center",
+          context.placement === "top" ? "mb-2" : "mt-2",
+          className
+        )}
+        data-placement={context.placement}
+        data-state={getContextMenuState(context.open)}
+        {...props}
+      />
+    </>
   )
 }
 
@@ -106,9 +140,9 @@ function ContextMenuItem({
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center px-3",
+        "flex min-h-[88rpx] flex-row items-center px-3 active:bg-muted",
         destructive ? "text-destructive" : "text-foreground",
-        disabled && "text-muted-foreground",
+        disabled && "text-muted-foreground opacity-70",
         className
       )}
       data-destructive={destructive ? "" : undefined}

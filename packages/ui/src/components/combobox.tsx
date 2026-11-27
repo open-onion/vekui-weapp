@@ -2,12 +2,13 @@ import * as React from "react"
 
 import { cn } from "../lib/cn"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Pressable, Text, type BoxProps } from "../primitives"
+import { Box, InputBase, Pressable, Text, type BoxProps } from "../primitives"
+import { Icon } from "./icon"
 
 export type ComboboxOption = {
+  disabled?: boolean
   label: string
   value: string
-  disabled?: boolean
 }
 
 export type ComboboxState = "selected" | "placeholder"
@@ -21,29 +22,37 @@ function getComboboxLabel(options: ComboboxOption[], value?: string, placeholder
 }
 
 export type ComboboxProps = Omit<BoxProps, "onChange"> & {
+  clearable?: boolean
   defaultOpen?: boolean
   defaultValue?: string
   disabled?: boolean
+  emptyText?: string
   invalid?: boolean
   onOpenChange?: (open: boolean) => void
   onValueChange?: (value: string) => void
   open?: boolean
   options?: ComboboxOption[]
   placeholder?: string
+  searchable?: boolean
+  searchPlaceholder?: string
   value?: string
 }
 
 export function Combobox({
   className,
+  clearable = false,
   defaultOpen = false,
   defaultValue = "",
   disabled,
+  emptyText = "暂无匹配项",
   invalid,
   onOpenChange,
   onValueChange,
   open,
   options = [],
   placeholder,
+  searchable = true,
+  searchPlaceholder = "搜索选项...",
   value,
   ...props
 }: ComboboxProps) {
@@ -57,15 +66,26 @@ export function Combobox({
     defaultValue: defaultOpen,
     onChange: onOpenChange
   })
+  const [query, setQuery] = React.useState("")
   const state = getComboboxState(currentValue)
+
+  const filteredOptions = React.useMemo(() => {
+    const keyword = query.trim().toLowerCase()
+    if (!keyword) return options
+    return options.filter(
+      (option) =>
+        option.label.toLowerCase().includes(keyword) ||
+        option.value.toLowerCase().includes(keyword)
+    )
+  }, [options, query])
 
   return (
     <Box className={cn("relative", className)} data-state={state} {...props}>
       <Pressable
         className={cn(
-          "flex min-h-[88rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-3",
+          "flex min-h-[88rpx] flex-row items-center justify-between rounded-lg border border-input bg-background px-3",
           invalid && "border-destructive",
-          disabled && "bg-muted text-muted-foreground"
+          disabled && "bg-muted text-muted-foreground opacity-60"
         )}
         data-disabled={disabled ? "true" : undefined}
         data-invalid={invalid ? "true" : undefined}
@@ -80,32 +100,79 @@ export function Combobox({
         <Text className={cn("text-sm", currentValue ? "text-foreground" : "text-muted-foreground")}>
           {getComboboxLabel(options, currentValue, placeholder)}
         </Text>
+        <Box className="flex flex-row items-center gap-1">
+          {clearable && currentValue && !disabled ? (
+            <Pressable
+              className="p-1"
+              data-role="combobox-clear"
+              onClick={(event) => {
+                event?.stopPropagation?.()
+                setValue("")
+              }}
+            >
+              <Icon name="x" size="xs" tone="muted" />
+            </Pressable>
+          ) : null}
+          <Icon name={currentOpen ? "chevron-up" : "chevron-down"} size="sm" tone="muted" />
+        </Box>
       </Pressable>
 
       {currentOpen ? (
-        <Box className="mt-2 overflow-hidden rounded-md border border-border bg-background text-foreground" data-state="open">
-          {options.map((option) => (
-            <Pressable
-              className={cn(
-                "flex min-h-[88rpx] flex-row items-center px-3",
-                option.disabled && "text-muted-foreground"
-              )}
-              data-disabled={option.disabled ? "true" : undefined}
-              data-state={option.value === currentValue ? "selected" : "default"}
-              data-value={option.value}
-              disabled={option.disabled}
-              key={option.value}
-              onClick={() => {
-                if (option.disabled) return
-                setValue(option.value)
-                setOpen(false)
-              }}
-            >
-              <Text className={cn("text-sm", option.disabled ? "text-muted-foreground" : "text-foreground")}>
-                {option.label}
-              </Text>
-            </Pressable>
-          ))}
+        <Box
+          className="relative z-[810] mt-2 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-md"
+          data-state="open"
+        >
+          {searchable ? (
+            <Box className="flex flex-row items-center gap-2 border-b border-border px-3 py-2">
+              <Icon name="search" size="xs" tone="muted" />
+              <InputBase
+                className="flex-1 text-sm text-foreground"
+                data-role="combobox-search"
+                onInput={(event) => setQuery(event.detail.value)}
+                placeholder={searchPlaceholder}
+                value={query}
+              />
+            </Box>
+          ) : null}
+
+          {filteredOptions.length === 0 ? (
+            <Box className="px-3 py-4 text-center" data-role="combobox-empty">
+              <Text className="text-xs text-muted-foreground">{emptyText}</Text>
+            </Box>
+          ) : (
+            filteredOptions.map((option) => {
+              const selected = option.value === currentValue
+              return (
+                <Pressable
+                  className={cn(
+                    "flex min-h-[88rpx] flex-row items-center justify-between px-3 active:bg-muted",
+                    option.disabled && "text-muted-foreground opacity-70"
+                  )}
+                  data-disabled={option.disabled ? "true" : undefined}
+                  data-state={selected ? "selected" : "default"}
+                  data-value={option.value}
+                  disabled={option.disabled}
+                  key={option.value}
+                  onClick={() => {
+                    if (option.disabled) return
+                    setValue(option.value)
+                    setQuery("")
+                    setOpen(false)
+                  }}
+                >
+                  <Text
+                    className={cn(
+                      "text-sm",
+                      option.disabled ? "text-muted-foreground" : selected ? "font-medium text-primary" : "text-foreground"
+                    )}
+                  >
+                    {option.label}
+                  </Text>
+                  {selected ? <Icon name="check" size="xs" tone="primary" /> : null}
+                </Pressable>
+              )
+            })
+          )}
         </Box>
       ) : null}
     </Box>
