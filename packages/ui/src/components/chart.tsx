@@ -147,20 +147,25 @@ export function Chart({
           </Box>
         </Box>
       ) : (
-        <Box className="flex min-h-[160rpx] flex-row items-end gap-2">
-          {data.map((item) => (
-            <Box className="flex flex-1 flex-col items-center gap-1.5" key={item.label}>
-              {showValues ? (
-                <Text className="text-xs font-medium text-muted-foreground">{item.value}</Text>
-              ) : null}
-              <Box
-                className={cn("w-full rounded-t-md", getChartToneClass(tone))}
-                data-value={item.value}
-                style={{ height: `${Math.max(8, Math.round((item.value / maxValue) * 120))}rpx` }}
-              />
-              <Text className="text-xs text-muted-foreground">{item.label}</Text>
-            </Box>
-          ))}
+        <Box className="flex h-36 flex-row items-end gap-2">
+          {data.map((item) => {
+            const barPct = Math.max(8, Math.round((item.value / maxValue) * 100))
+            return (
+              <Box className="flex h-full flex-1 flex-col items-center justify-end gap-1.5" key={item.label}>
+                {showValues ? (
+                  <Text className="text-xs font-medium text-muted-foreground">{item.value}</Text>
+                ) : null}
+                <Box className="flex h-24 w-full items-end justify-center">
+                  <Box
+                    className={cn("w-full max-w-8 rounded-t-md", getChartToneClass(tone))}
+                    data-value={item.value}
+                    style={{ height: `${barPct}%` }}
+                  />
+                </Box>
+                <Text className="text-xs text-muted-foreground">{item.label}</Text>
+              </Box>
+            )
+          })}
         </Box>
       )}
     </Box>
