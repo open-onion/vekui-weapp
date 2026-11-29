@@ -53,10 +53,5 @@ export type FlexItemProps = BoxProps & {
 }
 
 export function FlexItem({ className, grow, ...props }: FlexItemProps) {
-  return (
-    <Box
-      className={cn("flex min-h-[88rpx] items-center justify-center rounded-md bg-secondary p-3", grow && "flex-1", className)}
-      {...props}
-    />
-  )
+  return <Box className={cn("min-w-0", grow && "flex-1", className)} {...props} />
 }
