@@ -56,7 +56,7 @@ export function InputOTP({
       {...props}
     >
       <InputBase
-        className="pointer-events-none absolute -left-[9999rpx] h-0 w-0 opacity-0"
+        className="pointer-events-none absolute -left-[9998rpx] h-0 w-0 opacity-0"
         data-role="otp-input"
         disabled={disabled}
         focus={focused}
