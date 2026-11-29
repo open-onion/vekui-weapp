@@ -10,6 +10,73 @@ const BASE_LAYER_Z_INDEX = 900
 const LAYER_Z_STEP = 20
 let activeLayerStack: number[] = []
 
+type LayerPortalEntry = { id: string; node: React.ReactNode }
+type LayerPortalListener = (entries: LayerPortalEntry[]) => void
+
+let layerHostCount = 0
+let layerPortalEntries: LayerPortalEntry[] = []
+const layerPortalListeners = new Set<LayerPortalListener>()
+
+function emitLayerPortals() {
+  for (const listener of layerPortalListeners) {
+    listener([...layerPortalEntries])
+  }
+}
+
+function upsertLayerPortal(id: string, node: React.ReactNode) {
+  const idx = layerPortalEntries.findIndex((entry) => entry.id === id)
+  if (idx >= 0) {
+    layerPortalEntries[idx] = { id, node }
+  } else {
+    layerPortalEntries.push({ id, node })
+  }
+  emitLayerPortals()
+}
+
+function removeLayerPortal(id: string) {
+  if (!layerPortalEntries.some((entry) => entry.id === id)) return
+  layerPortalEntries = layerPortalEntries.filter((entry) => entry.id !== id)
+  emitLayerPortals()
+}
+
+function LayerPortalBridge({ node }: { node: React.ReactNode }) {
+  const id = React.useId()
+
+  React.useEffect(() => {
+    upsertLayerPortal(id, node)
+  })
+
+  React.useEffect(() => {
+    return () => removeLayerPortal(id)
+  }, [id])
+
+  return null
+}
+
+export function LayerHost() {
+  const [entries, setEntries] = React.useState<LayerPortalEntry[]>(() => [...layerPortalEntries])
+
+  React.useEffect(() => {
+    layerHostCount += 1
+    layerPortalListeners.add(setEntries)
+    setEntries([...layerPortalEntries])
+    return () => {
+      layerHostCount = Math.max(0, layerHostCount - 1)
+      layerPortalListeners.delete(setEntries)
+    }
+  }, [])
+
+  if (entries.length === 0) return null
+
+  return (
+    <>
+      {entries.map((entry) => (
+        <React.Fragment key={entry.id}>{entry.node}</React.Fragment>
+      ))}
+    </>
+  )
+}
+
 export function acquireLayerZIndex(base = BASE_LAYER_Z_INDEX): number {
   const top =
     activeLayerStack.length > 0
@@ -89,7 +156,7 @@ function LayerRoot({
   const mergedStyle =
     zIndex !== undefined ? { zIndex, ...(typeof style === "object" ? style : {}) } : style
 
-  return (
+  const element = (
     <Box
       className={cn("fixed inset-0 z-[900] flex h-screen w-screen", getLayerSideClass(side), className)}
       catchMove={true}
@@ -100,6 +167,12 @@ function LayerRoot({
       {...props}
     />
   )
+
+  if (layerHostCount > 0) {
+    return <LayerPortalBridge node={element} />
+  }
+
+  return element
 }
 
 export type LayerBackdropProps = PressableProps & {

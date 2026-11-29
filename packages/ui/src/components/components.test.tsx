@@ -191,6 +191,6 @@ describe("v0 component contracts", () => {
     const toast = tree.root.findByProps({ "data-tone": "success" })
 
     expect(toast.props["data-state"]).toBe("open")
-    expect(classNameOf(toast)).toContain("border-primary")
+    expect(classNameOf(toast)).toContain("vekui-toast-success")
   })
 })

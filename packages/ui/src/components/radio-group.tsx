@@ -57,14 +57,14 @@ export type RadioGroupItemProps = PressableProps & {
   value: string
 }
 
-function RadioGroupItem({ className, disabled, value, onClick, ...props }: RadioGroupItemProps) {
+function RadioGroupItem({ children, className, disabled, value, onClick, ...props }: RadioGroupItemProps) {
   const context = useRadioGroupContext()
   const state = getRadioState(value, context.value)
 
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center gap-2 rounded-md border border-border px-3",
+        "flex min-h-[60rpx] flex-row items-center gap-2 rounded-md border border-border px-2.5 py-1.5 text-xs",
         state === "checked" && "border-primary bg-secondary",
         className
       )}
@@ -76,7 +76,17 @@ function RadioGroupItem({ className, disabled, value, onClick, ...props }: Radio
         context.setValue(value)
       }}
       {...props}
-    />
+    >
+      <Box
+        className={cn(
+          "flex size-[30rpx] shrink-0 items-center justify-center rounded-full border",
+          state === "checked" ? "border-primary" : "border-input"
+        )}
+      >
+        {state === "checked" ? <Box className="size-[16rpx] rounded-full bg-primary" /> : null}
+      </Box>
+      <Box className="min-w-0 flex-1 text-xs">{children}</Box>
+    </Pressable>
   )
 }
 

@@ -13,7 +13,7 @@ describe("SearchBar", () => {
     expect(clear.props.className).toContain("shrink-0")
     expect(clear.props.className).toContain("items-center")
     expect(clear.props.className).toContain("justify-center")
-    expect(clear.props.className).toContain("px-2")
+    expect(clear.props.className).toContain("px-1.5")
   })
 
   it("marks empty values for styling hooks", () => {

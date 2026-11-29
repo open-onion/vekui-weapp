@@ -14,10 +14,10 @@ const toastIcons: Record<ToastVariant, BuiltinIconName> = {
 }
 
 const toastVariants: Record<ToastVariant, string> = {
-  default: "bg-foreground text-background",
-  success: "bg-primary text-primary-foreground",
-  warning: "bg-secondary text-secondary-foreground",
-  destructive: "bg-destructive text-destructive-foreground"
+  default: "vekui-toast-default",
+  success: "vekui-toast-success",
+  warning: "vekui-toast-warning",
+  destructive: "vekui-toast-destructive"
 }
 
 export type ToastItem = {
@@ -150,12 +150,8 @@ export function Toast({
   return (
     <Box
       className={cn(
-        "fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] rounded-lg px-4 py-3 shadow-md vekui-layer-top",
-        isStructuredToast
-          ? "border border-border bg-card text-card-foreground"
-          : toastVariants[visualVariant],
-        visualVariant === "success" && isStructuredToast ? "border-primary" : "",
-        visualVariant === "destructive" && isStructuredToast ? "border-destructive text-destructive" : "",
+        "fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] rounded-xl border px-3 py-2 vekui-shadow vekui-layer-top",
+        toastVariants[visualVariant],
         className
       )}
       data-state={isStructuredToast ? "open" : visualVariant}
@@ -167,19 +163,26 @@ export function Toast({
         <Box className="flex flex-row items-start justify-between gap-2">
           <Icon
             className="mt-0.5"
+            color={
+              visualVariant === "success"
+                ? "#059669"
+                : visualVariant === "warning"
+                  ? "#d97706"
+                  : visualVariant === "destructive"
+                    ? "#ef4444"
+                    : undefined
+            }
             name={toastIcons[visualVariant]}
             size="sm"
             tone={visualVariant === "destructive" ? "destructive" : visualVariant === "success" ? "primary" : "foreground"}
           />
           <Box className="min-w-0 flex-1">
-            {title ? <ToastTitle className="text-foreground">{title}</ToastTitle> : null}
-            {description ? (
-              <ToastDescription className="text-muted-foreground">{description}</ToastDescription>
-            ) : null}
+            {title ? <ToastTitle>{title}</ToastTitle> : null}
+            {description ? <ToastDescription>{description}</ToastDescription> : null}
           </Box>
           {closable ? (
             <Pressable
-              className="px-1 text-xs text-muted-foreground"
+              className="px-1 text-xs opacity-70"
               data-role="toast-close"
               onClick={() => onOpenChange?.(false)}
             >
@@ -197,13 +200,13 @@ export function Toast({
 export type ToastTitleProps = TextProps
 
 export function ToastTitle({ className, ...props }: ToastTitleProps) {
-  return <Text className={cn("block text-sm font-medium", className)} {...props} />
+  return <Text className={cn("block text-xs font-semibold", className)} {...props} />
 }
 
 export type ToastDescriptionProps = TextProps
 
 export function ToastDescription({ className, ...props }: ToastDescriptionProps) {
-  return <Text className={cn("mt-1 block text-xs opacity-80", className)} {...props} />
+  return <Text className={cn("mt-0.5 block text-[22rpx] opacity-85", className)} {...props} />
 }
 
 export type ToastViewportProps = BoxProps & {

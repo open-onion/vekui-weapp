@@ -40,39 +40,26 @@ export function NavBar({
     <Box
       className={cn(
         "border-b border-border bg-card text-card-foreground",
-        !fixed && "flex min-h-[88rpx] flex-row items-center justify-between px-4",
         fixed && "fixed left-0 right-0 top-0 z-40",
         className
       )}
       style={Object.keys(outerStyle).length > 0 ? outerStyle : undefined}
       {...props}
     >
-      {fixed ? (
-        <Box
-          className="flex min-h-[88rpx] flex-row items-center justify-between px-4"
-          style={Object.keys(innerStyle).length > 0 ? innerStyle : undefined}
-        >
-          {children ?? (
-            <>
-              <Box className="flex min-w-[88rpx] flex-row items-center">{left}</Box>
-              <Text className="min-w-0 flex-1 truncate text-center text-base font-semibold text-foreground">
-                {title}
-              </Text>
-              <Box className="flex min-w-[88rpx] flex-row items-center justify-end">{right}</Box>
-            </>
-          )}
-        </Box>
-      ) : (
-        children ?? (
+      <Box
+        className="flex min-h-[72rpx] flex-row items-center justify-between px-3"
+        style={Object.keys(innerStyle).length > 0 ? innerStyle : undefined}
+      >
+        {children ?? (
           <>
-            <Box className="flex min-w-[88rpx] flex-row items-center">{left}</Box>
-            <Text className="min-w-0 flex-1 truncate text-center text-base font-semibold text-foreground">
+            <Box className="flex min-w-[72rpx] flex-row items-center">{left}</Box>
+            <Text className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-foreground">
               {title}
             </Text>
-            <Box className="flex min-w-[88rpx] flex-row items-center justify-end">{right}</Box>
+            <Box className="flex min-w-[72rpx] flex-row items-center justify-end">{right}</Box>
           </>
-        )
-      )}
+        )}
+      </Box>
     </Box>
   )
 

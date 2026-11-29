@@ -14,7 +14,7 @@ describe("InputNumber", () => {
     const tree = create(<InputNumber value={12} min={0} max={10} />)
     const root = findAllByHostType(tree.root, "View")[0]
     const controls = findAllByHostType(tree.root, "View").filter((node) =>
-      String(node.props.className ?? "").includes("min-w-[80rpx]")
+      String(node.props.className ?? "").includes("w-[56rpx]")
     )
 
     expect(root?.props["data-value"]).toBe(10)

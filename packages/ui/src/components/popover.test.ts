@@ -14,6 +14,6 @@ describe("Popover", () => {
   })
 
   it("uses a flex trigger so trigger text is vertically centered", () => {
-    expect(source).toContain("flex min-h-[88rpx] flex-row items-center")
+    expect(source).toContain("flex min-h-[64rpx] flex-row items-center")
   })
 })

@@ -36,9 +36,9 @@ export type InputNumberProps = BoxProps & {
 }
 
 const sizeHeights: Record<NonNullable<InputNumberProps["size"]>, string> = {
-  sm: "min-h-8",
-  default: "min-h-10",
-  lg: "min-h-12"
+  sm: "h-[48rpx]",
+  default: "h-[56rpx]",
+  lg: "h-[64rpx]"
 }
 
 export function InputNumber({
@@ -89,17 +89,17 @@ export function InputNumber({
     >
       <Pressable
         className={cn(
-          "flex min-w-[80rpx] items-center justify-center bg-secondary active:opacity-80",
+          "flex w-[56rpx] items-center justify-center bg-secondary active:opacity-80",
           sizeHeights[size],
           atMin && "opacity-40"
         )}
         disabled={atMin}
         onClick={() => changeBy(-step)}
       >
-        <Icon name="minus" size="sm" />
+        <Icon name="minus" size="xs" />
       </Pressable>
       <InputBase
-        className={cn("w-14 text-center text-sm font-medium text-foreground", sizeHeights[size])}
+        className={cn("w-[72rpx] text-center text-xs font-medium text-foreground", sizeHeights[size])}
         disabled={disabled}
         onInput={handleInput}
         type="number"
@@ -107,14 +107,14 @@ export function InputNumber({
       />
       <Pressable
         className={cn(
-          "flex min-w-[80rpx] items-center justify-center bg-secondary active:opacity-80",
+          "flex w-[56rpx] items-center justify-center bg-secondary active:opacity-80",
           sizeHeights[size],
           atMax && "opacity-40"
         )}
         disabled={atMax}
         onClick={() => changeBy(step)}
       >
-        <Icon name="plus" size="sm" />
+        <Icon name="plus" size="xs" />
       </Pressable>
     </Box>
   )

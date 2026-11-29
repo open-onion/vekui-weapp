@@ -36,7 +36,7 @@ function PopoverRoot({
   onOpenChange,
   open,
   placement = "bottom",
-  showBackdrop = true,
+  showBackdrop = false,
   ...props
 }: PopoverRootProps) {
   const [currentOpen, setOpen] = useControllableState({
@@ -48,7 +48,7 @@ function PopoverRoot({
   return (
     <PopoverProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen, showBackdrop }}>
       <Box
-        className={cn("relative", className)}
+        className={cn("relative", currentOpen && "z-[805]", className)}
         data-placement={placement}
         data-state={getPopoverState(currentOpen)}
         {...props}
@@ -63,7 +63,7 @@ function PopoverTrigger({ className, onClick, ...props }: PopoverTriggerProps) {
   const context = usePopoverContext()
   return (
     <Pressable
-      className={cn("flex min-h-[88rpx] flex-row items-center", className)}
+      className={cn("flex min-h-[64rpx] flex-row items-center", className)}
       data-state={getPopoverState(context.open)}
       onClick={(event) => {
         onClick?.(event)
@@ -75,6 +75,13 @@ function PopoverTrigger({ className, onClick, ...props }: PopoverTriggerProps) {
 }
 
 export type PopoverContentProps = BoxProps
+
+const popoverPlacementClasses: Record<PopoverPlacement, string> = {
+  bottom: "left-0 top-full mt-1.5",
+  top: "left-0 bottom-full mb-1.5",
+  right: "left-full top-0 ml-1.5",
+  left: "right-full top-0 mr-1.5"
+}
 
 function PopoverContent({ className, ...props }: PopoverContentProps) {
   const context = usePopoverContext()
@@ -91,8 +98,8 @@ function PopoverContent({ className, ...props }: PopoverContentProps) {
       ) : null}
       <Box
         className={cn(
-          "relative z-[810] rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-md vekui-layer-center",
-          context.placement === "top" ? "mb-2" : "mt-2",
+          "absolute z-[810] min-w-[240rpx] rounded-lg border border-border bg-popover p-2.5 text-popover-foreground vekui-shadow vekui-layer-center",
+          popoverPlacementClasses[context.placement],
           className
         )}
         data-placement={context.placement}

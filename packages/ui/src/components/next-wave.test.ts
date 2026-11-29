@@ -98,7 +98,7 @@ describe("next production wave components", () => {
     expect(getClassName(AvatarFallback({ children: "A" }))).toContain("bg-muted")
     expect(getRenderedProps(React.createElement(Image, { src: "image.png", mode: "aspectFill" }), "Image").className).toContain("bg-muted")
     expect(getRenderedProps(React.createElement(Image, { src: "" }), "View").className).toContain("border-border")
-    expect(getClassName(Fab({ children: "+" }))).toContain("fixed")
+    expect(getRenderedProps(React.createElement(Fab, { children: "+" }), "View").className).toContain("fixed")
 
     for (const source of [avatarSource, imageSource]) {
       expectMiniProgramSafeSource(source)
@@ -139,7 +139,7 @@ describe("next production wave components", () => {
     expect(getClassName(Breadcrumb({}))).toContain("flex-row")
     expect(getClassName(BreadcrumbItem({ children: "Home" }))).toContain("text-foreground")
     expect(getClassName(BreadcrumbSeparator({ children: "/" }))).toContain("text-muted-foreground")
-    expect(getClassName(NavBar({ title: "Title" }))).toContain("min-h-[88rpx]")
+    expect(getRenderedProps(React.createElement(NavBar, { title: "Title" }), "View").className).toContain("bg-card")
     expect(getPaginationState(1, 3)).toBe("first")
     expect(getProps(Pagination({ page: 1, pageCount: 3 }))["data-state"]).toBe("first")
     expect(getTabBarItemState("home", "home")).toBe("active")

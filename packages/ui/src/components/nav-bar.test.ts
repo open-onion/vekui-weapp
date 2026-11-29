@@ -8,11 +8,12 @@ import { expectMiniProgramSafeSource, findAllByHostType, getClassName } from "..
 
 describe("NavBar", () => {
   it("renders tokenized navigation shell and title slot", () => {
-    const element = NavBar({ title: "Home" })
+    const tree = create(React.createElement(NavBar, { title: "Home" }))
+    const views = findAllByHostType(tree.root, "View")
 
-    expect(getClassName(element)).toContain("min-h-[88rpx]")
-    expect(getClassName(element)).toContain("border-border")
-    expect(getClassName(element)).toContain("bg-card")
+    expect(String(views[1]?.props.className)).toContain("min-h-[72rpx]")
+    expect(String(views[0]?.props.className)).toContain("border-border")
+    expect(String(views[0]?.props.className)).toContain("bg-card")
     expect(String(NavBarTitle({}).props.className)).toContain("text-foreground")
   })
 
@@ -38,7 +39,7 @@ describe("NavBar", () => {
   })
 
   it("keeps source mini-program safe", () => {
-    expect(source).toContain("min-w-[88rpx]")
+    expect(source).toContain("min-w-[72rpx]")
     expectMiniProgramSafeSource(source)
   })
 })

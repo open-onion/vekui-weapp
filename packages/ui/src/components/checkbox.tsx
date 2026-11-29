@@ -33,8 +33,8 @@ export function Checkbox({
     <Pressable
       className={cn(
         label
-          ? "flex min-h-[88rpx] flex-row items-center gap-2 py-2"
-          : "flex size-[48rpx] items-center justify-center rounded border border-input",
+          ? "flex min-h-[56rpx] flex-row items-center gap-2 py-1"
+          : "flex size-[32rpx] items-center justify-center rounded border border-input",
         !label && currentChecked && "border-primary bg-primary",
         invalid && "border-destructive",
         className
@@ -50,18 +50,18 @@ export function Checkbox({
         <>
           <Box
             className={cn(
-              "flex size-[48rpx] items-center justify-center rounded border border-input",
+              "flex size-[32rpx] shrink-0 items-center justify-center rounded border border-input",
               currentChecked && "border-primary bg-primary",
               invalid && "border-destructive"
             )}
             data-state={currentChecked ? "checked" : "unchecked"}
           >
-            {currentChecked ? <Icon name="check" size="sm" tone="primary-foreground" /> : null}
+            {currentChecked ? <Icon name="check" size="xs" tone="primary-foreground" /> : null}
           </Box>
-          <Text className={cn("text-base", disabled ? "text-muted-foreground" : "text-foreground")}>{label}</Text>
+          <Text className={cn("text-xs", disabled ? "text-muted-foreground" : "text-foreground")}>{label}</Text>
         </>
       ) : currentChecked ? (
-        <Icon name="check" size="sm" tone="primary-foreground" />
+        <Icon name="check" size="xs" tone="primary-foreground" />
       ) : null}
     </Pressable>
   )

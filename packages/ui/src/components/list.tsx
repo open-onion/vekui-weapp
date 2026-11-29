@@ -39,7 +39,7 @@ export function ListItem({ className, selected, disabled, ...props }: ListItemPr
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center justify-between gap-3 border-b border-border px-3 py-2 text-foreground last:border-b-0",
+        "flex min-h-[64rpx] flex-row items-center justify-between gap-2 border-b border-border px-2.5 py-1.5 text-xs text-foreground last:border-b-0",
         state === "selected" && "bg-secondary",
         className
       )}

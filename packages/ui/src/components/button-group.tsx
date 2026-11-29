@@ -16,7 +16,7 @@ export function ButtonGroup({ className, children, ...props }: ButtonGroupProps)
   return (
     <Box
       className={cn(
-        "inline-flex min-h-[88rpx] self-start flex-row items-stretch overflow-hidden rounded-md border border-border bg-background",
+        "inline-flex self-start flex-row items-center overflow-hidden rounded-full border border-border bg-background",
         className
       )}
       {...props}
@@ -26,7 +26,7 @@ export function ButtonGroup({ className, children, ...props }: ButtonGroupProps)
 
         return React.cloneElement(child, {
           className: cn(
-            "min-h-[88rpx] rounded-none border-0",
+            "rounded-none border-0",
             index < items.length - 1 && "border-r border-border",
             child.props.className
           ),

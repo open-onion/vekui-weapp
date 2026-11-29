@@ -16,7 +16,7 @@ describe("List", () => {
     expect(List).toBeTypeOf("function")
     expect(ListItem).toBeTypeOf("function")
 
-    expect(source).toContain("min-h-[88rpx]")
+    expect(source).toContain("min-h-[64rpx]")
     expect(source).toContain("border-border")
     expect(source).toContain("bg-card")
     expect(source).toContain("bg-secondary")

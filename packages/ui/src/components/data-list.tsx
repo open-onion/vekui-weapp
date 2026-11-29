@@ -22,7 +22,7 @@ function DataListItem({ className, label, value, state = "default", children, ..
   return (
     <Box
       className={cn(
-        "flex min-h-[72rpx] flex-row items-start justify-between gap-3 border-b border-border px-3 py-2 last:border-b-0",
+        "flex min-h-[56rpx] flex-row items-start justify-between gap-2 border-b border-border px-2.5 py-1.5 last:border-b-0",
         state === "muted" && "bg-muted",
         className
       )}
@@ -31,8 +31,8 @@ function DataListItem({ className, label, value, state = "default", children, ..
     >
       {children ?? (
         <>
-          <Text className="text-sm text-muted-foreground">{label}</Text>
-          <Text className="text-sm font-medium text-foreground">{value}</Text>
+          <Text className="text-xs text-muted-foreground">{label}</Text>
+          <Text className="text-xs font-medium text-foreground">{value}</Text>
         </>
       )}
     </Box>
@@ -42,13 +42,13 @@ function DataListItem({ className, label, value, state = "default", children, ..
 export type DataListLabelProps = TextProps
 
 function DataListLabel({ className, ...props }: DataListLabelProps) {
-  return <Text className={cn("text-sm text-muted-foreground", className)} {...props} />
+  return <Text className={cn("text-xs text-muted-foreground", className)} {...props} />
 }
 
 export type DataListValueProps = TextProps
 
 function DataListValue({ className, ...props }: DataListValueProps) {
-  return <Text className={cn("text-sm font-medium text-foreground", className)} {...props} />
+  return <Text className={cn("text-xs font-medium text-foreground", className)} {...props} />
 }
 
 export const DataList = {

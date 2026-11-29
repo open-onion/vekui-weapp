@@ -18,7 +18,7 @@ describe("Toast", () => {
 
     expect(root?.props["data-state"]).toBe("success")
     expect(root?.props["data-tone"]).toBe("success")
-    expect(String(root?.props.className)).toContain("bg-primary")
+    expect(String(root?.props.className)).toContain("vekui-toast-success")
     expect(String(root?.props.className)).toContain("fixed")
   })
 
@@ -30,9 +30,9 @@ describe("Toast", () => {
 
     expect(root?.props["data-state"]).toBe("open")
     expect(root?.props["data-tone"]).toBe("destructive")
-    expect(String(root?.props.className)).toContain("border-destructive")
-    expect(String(ToastTitle({}).props.className)).toContain("font-medium")
-    expect(String(ToastDescription({}).props.className)).toContain("opacity-80")
+    expect(String(root?.props.className)).toContain("vekui-toast-destructive")
+    expect(String(ToastTitle({}).props.className)).toContain("font-semibold")
+    expect(String(ToastDescription({}).props.className)).toContain("opacity-85")
     expect(source).toContain("z-[950]")
     expectMiniProgramSafeSource(source)
   })

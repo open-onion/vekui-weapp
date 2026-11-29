@@ -3,7 +3,8 @@ import path from "node:path"
 
 const root = process.cwd()
 const uiRoot = path.join(root, "packages/ui/src")
-const forbiddenUtilities = ["space-x-", "space-y-", "translate-"]
+const forbiddenUtilities = ["space-x-", "space-y-", "translate-", "backdrop-blur"]
+const forbiddenTailwindPatterns = [/(?:^|[\s"'`])grid-cols-/]
 const rawHexPattern = /className={[^}]*#[0-9a-fA-F]{3,8}|className="[^"]*#[0-9a-fA-F]{3,8}/
 
 async function collectFiles(dir) {
@@ -29,6 +30,11 @@ for (const file of await collectFiles(uiRoot)) {
   for (const utility of forbiddenUtilities) {
     if (content.includes(utility)) {
       problems.push(`${path.relative(root, file)} contains unsafe Tailwind utility: ${utility}`)
+    }
+  }
+  for (const pattern of forbiddenTailwindPatterns) {
+    if (pattern.test(content)) {
+      problems.push(`${path.relative(root, file)} contains unsafe Tailwind utility matching: ${pattern}`)
     }
   }
   if (rawHexPattern.test(content)) {

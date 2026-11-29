@@ -9,13 +9,15 @@ function CarouselRoot({
   className,
   indicatorDots = true,
   circular = true,
+  disableTouch = false,
   ...props
 }: CarouselProps) {
   return (
     <Swiper
-      className={cn("h-[320rpx] overflow-hidden rounded-md bg-muted", className)}
+      className={cn("h-[300rpx] overflow-hidden rounded-md bg-muted", className)}
       circular={circular}
       data-state="ready"
+      disableTouch={disableTouch}
       indicatorDots={indicatorDots}
       {...props}
     />

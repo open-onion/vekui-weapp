@@ -29,15 +29,15 @@ export function SearchBar({
   return (
     <Box
       className={cn(
-        "flex min-h-[72rpx] flex-row items-center gap-2 rounded-md border border-input bg-background px-2.5",
+        "flex h-[68rpx] flex-row items-center gap-2 rounded-md border border-input bg-background px-2.5",
         className
       )}
       data-empty={empty ? "" : undefined}
       {...props}
     >
-      {prefix ? <Text className="text-muted-foreground">{prefix}</Text> : null}
+      {prefix ? <Text className="shrink-0 whitespace-nowrap text-xs text-muted-foreground">{prefix}</Text> : null}
       <InputBase
-        className={cn("min-h-[72rpx] min-w-0 flex-1 text-sm text-foreground", inputClassName)}
+        className={cn("h-[68rpx] min-w-0 flex-1 text-sm text-foreground", inputClassName)}
         confirmType="search"
         placeholder={placeholder}
         value={value}
@@ -45,10 +45,10 @@ export function SearchBar({
       />
       {empty || !onClear ? null : (
         <Pressable
-          className="flex min-h-[60rpx] min-w-[60rpx] shrink-0 items-center justify-center px-2"
+          className="flex h-[56rpx] shrink-0 items-center justify-center whitespace-nowrap px-1.5"
           onClick={onClear}
         >
-          <Text className="text-muted-foreground">{clearText}</Text>
+          <Text className="text-xs text-muted-foreground">{clearText}</Text>
         </Pressable>
       )}
     </Box>
