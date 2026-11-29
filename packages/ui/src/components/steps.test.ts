@@ -26,7 +26,7 @@ describe("Steps", () => {
     expect(source).toContain("data-slot=\"steps-line\"")
     expect(source).toContain("data-last")
     expect(source).toContain("text-muted-foreground")
-    expect(source).toContain("min-h-[88rpx]")
+    expect(source).toContain("min-h-[72rpx]")
     expect(source).not.toContain("flex flex-col gap-3")
 
     for (const pattern of forbiddenPatterns) {

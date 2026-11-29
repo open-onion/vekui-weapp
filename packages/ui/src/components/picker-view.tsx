@@ -6,11 +6,12 @@ import { Box, Text, type BoxProps } from "../primitives"
 
 export type PickerViewProps = React.ComponentProps<typeof TaroPickerView>
 
-function PickerViewRoot({ className, ...props }: PickerViewProps) {
+function PickerViewRoot({ className, indicatorStyle = "height: 36px;", ...props }: PickerViewProps) {
   return (
     <TaroPickerView
-      className={cn("h-[360rpx] rounded-md border border-border bg-card", className)}
+      className={cn("h-[320rpx] rounded-md border border-border bg-card", className)}
       data-state="default"
+      indicatorStyle={indicatorStyle}
       {...props}
     />
   )
@@ -26,8 +27,12 @@ export type PickerViewOptionProps = BoxProps
 
 function PickerViewOption({ className, children, ...props }: PickerViewOptionProps) {
   return (
-    <Box className={cn("flex h-[88rpx] items-center justify-center", className)} data-state="option" {...props}>
-      <Text className="text-sm text-foreground">{children}</Text>
+    <Box
+      className={cn("flex h-[72rpx] items-center justify-center leading-[72rpx]", className)}
+      data-state="option"
+      {...props}
+    >
+      <Text className="text-xs leading-[72rpx] text-foreground">{children}</Text>
     </Box>
   )
 }

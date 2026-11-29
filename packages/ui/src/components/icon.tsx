@@ -62,6 +62,7 @@ export type BuiltinIconName =
   | "sliders"
   | "sparkles"
   | "star"
+  | "star-half"
   | "sun"
   | "tag"
   | "trash"
@@ -89,11 +90,11 @@ const iconSizeClasses: Record<Exclude<IconSize, number>, string> = {
 }
 
 const iconToneColors: Record<IconTone, string> = {
-  foreground: "hsl(222 47% 11%)",
-  muted: "hsl(215 16% 47%)",
-  primary: "hsl(221 83% 53%)",
-  "primary-foreground": "hsl(0 0% 100%)",
-  destructive: "hsl(0 84% 60%)"
+  foreground: "#0f172a",
+  muted: "#64748b",
+  primary: "#2563eb",
+  "primary-foreground": "#ffffff",
+  destructive: "#ef4444"
 }
 const runtimeIconToneColors: Partial<Record<IconTone, string>> = {}
 
@@ -169,6 +170,7 @@ export const lucideIconPaths: Record<BuiltinIconName, string> = {
   sliders: '<line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>',
   sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
   star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+  "star-half": '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77V2z" fill="none"/><path d="M12 2L8.91 8.26 2 9.27l5 4.87-1.18 6.88L12 17.77V2z" fill="currentColor"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
@@ -208,10 +210,11 @@ export function getLucideIconDataUri(
 ) {
   const color = colorOverride ?? runtimeIconToneColors[tone] ?? iconToneColors[tone]
   const fill = filled ? color : "none"
-  const paths =
+  const paths = (
     customIconRegistry[name] ??
     lucideIconPaths[name as BuiltinIconName] ??
     lucideIconPaths["help-circle"]
+  ).replace(/currentColor/g, color)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="${fill}" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }

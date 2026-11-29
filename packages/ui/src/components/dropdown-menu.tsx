@@ -12,6 +12,7 @@ export function getDropdownMenuState(open: boolean): DropdownMenuState {
 
 type DropdownMenuContextValue = {
   closeOnOutsideClick: boolean
+  floating: boolean
   open: boolean
   placement: DropdownMenuPlacement
   setOpen: (open: boolean) => void
@@ -23,6 +24,7 @@ const [DropdownMenuProvider, useDropdownMenuContext] =
 export type DropdownMenuRootProps = BoxProps & {
   closeOnOutsideClick?: boolean
   defaultOpen?: boolean
+  floating?: boolean
   onOpenChange?: (open: boolean) => void
   open?: boolean
   placement?: DropdownMenuPlacement
@@ -32,6 +34,7 @@ function DropdownMenuRoot({
   className,
   closeOnOutsideClick = true,
   defaultOpen = false,
+  floating = true,
   onOpenChange,
   open,
   placement = "bottom",
@@ -44,7 +47,7 @@ function DropdownMenuRoot({
   })
 
   return (
-    <DropdownMenuProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>
+    <DropdownMenuProvider value={{ closeOnOutsideClick, floating, open: currentOpen, placement, setOpen }}>
       <Box
         className={cn("relative", className)}
         data-placement={placement}
@@ -62,7 +65,7 @@ function DropdownMenuTrigger({ className, onClick, ...props }: DropdownMenuTrigg
 
   return (
     <Pressable
-      className={cn("flex min-h-[88rpx] flex-row items-center", className)}
+      className={cn("flex min-h-[68rpx] flex-row items-center", className)}
       data-state={getDropdownMenuState(context.open)}
       onClick={(event) => {
         onClick?.(event)
@@ -90,8 +93,10 @@ function DropdownMenuContent({ className, ...props }: DropdownMenuContentProps) 
       ) : null}
       <Box
         className={cn(
-          "relative z-[810] overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-md vekui-layer-center",
-          context.placement === "top" ? "mb-2" : "mt-2",
+          "z-[810] overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-md vekui-layer-center",
+          context.floating
+            ? cn("absolute left-0 min-w-[260rpx]", context.placement === "top" ? "bottom-full mb-1.5" : "top-full mt-1.5")
+            : cn("relative", context.placement === "top" ? "mb-1.5" : "mt-1.5"),
           className
         )}
         data-placement={context.placement}

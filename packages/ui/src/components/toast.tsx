@@ -2,8 +2,16 @@ import * as React from "react"
 
 import { cn } from "../lib/cn"
 import { Box, Pressable, Text, type BoxProps, type TextProps } from "../primitives"
+import { Icon, type BuiltinIconName } from "./icon"
 
 export type ToastVariant = "default" | "success" | "warning" | "destructive"
+
+const toastIcons: Record<ToastVariant, BuiltinIconName> = {
+  default: "info",
+  success: "check-circle",
+  warning: "alert-triangle",
+  destructive: "x-circle"
+}
 
 const toastVariants: Record<ToastVariant, string> = {
   default: "bg-foreground text-background",
@@ -157,6 +165,12 @@ export function Toast({
     >
       {isStructuredToast ? (
         <Box className="flex flex-row items-start justify-between gap-2">
+          <Icon
+            className="mt-0.5"
+            name={toastIcons[visualVariant]}
+            size="sm"
+            tone={visualVariant === "destructive" ? "destructive" : visualVariant === "success" ? "primary" : "foreground"}
+          />
           <Box className="min-w-0 flex-1">
             {title ? <ToastTitle className="text-foreground">{title}</ToastTitle> : null}
             {description ? (

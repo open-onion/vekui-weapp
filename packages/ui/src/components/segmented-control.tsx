@@ -40,7 +40,7 @@ function SegmentedControlRoot({
     <SegmentedControlProvider value={{ value: currentValue, setValue }}>
       <Box
         className={cn(
-          "flex min-h-[80rpx] self-start flex-row overflow-hidden rounded-[var(--radius)] border border-border bg-muted p-[6rpx]",
+          "flex min-h-[64rpx] self-start flex-row overflow-hidden rounded-[var(--radius)] border border-border bg-muted p-[4rpx]",
           className
         )}
         data-value={currentValue}
@@ -65,7 +65,7 @@ function SegmentedControlItem({
   return (
     <Pressable
       className={cn(
-        "flex min-h-[68rpx] min-w-[112rpx] items-center justify-center rounded-[calc(var(--radius)-6rpx)] px-3 text-center text-sm text-muted-foreground",
+        "flex min-h-[56rpx] min-w-[96rpx] items-center justify-center rounded-[calc(var(--radius)-4rpx)] px-2.5 text-center text-xs text-muted-foreground",
         state === "active" && "bg-background text-foreground",
         className
       )}

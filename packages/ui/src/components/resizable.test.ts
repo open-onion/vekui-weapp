@@ -41,7 +41,7 @@ describe("Resizable", () => {
     expect(classNames).toEqual(
       expect.arrayContaining([
         expect.stringContaining("border-border"),
-        expect.stringContaining("bg-border")
+        expect.stringContaining("bg-secondary")
       ])
     )
   })

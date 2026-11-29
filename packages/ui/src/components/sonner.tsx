@@ -2,8 +2,16 @@ import * as React from "react"
 
 import { cn } from "../lib/cn"
 import { Box, Pressable, Text, type BoxProps, type TextProps } from "../primitives"
+import { Icon, type BuiltinIconName } from "./icon"
 
 export type SonnerTone = "default" | "success" | "warning" | "destructive"
+
+const sonnerIcons: Record<SonnerTone, BuiltinIconName> = {
+  default: "bell",
+  success: "check-circle",
+  warning: "alert-triangle",
+  destructive: "x-circle"
+}
 export type SonnerPosition = "top" | "bottom"
 
 export function getSonnerToneClass(tone: SonnerTone = "default") {
@@ -190,6 +198,12 @@ function SonnerToast({
       {...props}
     >
       <Box className="flex flex-row items-start justify-between gap-2">
+        <Icon
+          className="mt-0.5"
+          name={sonnerIcons[tone]}
+          size="sm"
+          tone={tone === "destructive" ? "destructive" : tone === "success" ? "primary" : "foreground"}
+        />
         <Box className="min-w-0 flex-1">
           {title ? <SonnerTitle>{title}</SonnerTitle> : null}
           {description ? <SonnerDescription>{description}</SonnerDescription> : null}

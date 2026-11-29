@@ -10,7 +10,7 @@ export function Label({ className, required, disabled, ...props }: LabelProps) {
   return (
     <Text
       className={cn(
-        "text-sm font-medium leading-[40rpx] text-foreground",
+        "text-xs font-medium leading-[32rpx] text-foreground",
         disabled && "text-muted-foreground",
         className
       )}

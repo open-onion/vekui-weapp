@@ -91,7 +91,7 @@ function LayerRoot({
 
   return (
     <Box
-      className={cn("fixed inset-0 z-[900] flex", getLayerSideClass(side), className)}
+      className={cn("fixed inset-0 z-[900] flex h-screen w-screen", getLayerSideClass(side), className)}
       catchMove={true}
       data-animated={animated ? "true" : "false"}
       data-side={side}
@@ -119,7 +119,7 @@ function LayerBackdrop({
   return (
     <Pressable
       className={cn(
-        "absolute inset-0 bg-foreground/50",
+        "absolute inset-0 vekui-backdrop",
         animated && "vekui-layer-backdrop",
         className
       )}

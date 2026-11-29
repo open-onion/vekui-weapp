@@ -10,7 +10,7 @@ describe("PickerView", () => {
     expect(getClassName(PickerView.Root({ value: [0] }))).toContain("bg-card")
     expect(getClassName(PickerView.Column({}))).toContain("text-foreground")
     expect(getProps(PickerView.Option({ children: "One" }))["data-state"]).toBe("option")
-    expect(getClassName(PickerView.Option({ children: "One" }))).toContain("h-[88rpx]")
+    expect(getClassName(PickerView.Option({ children: "One" }))).toContain("h-[72rpx]")
   })
 
   it("keeps source tied to Taro picker view primitives", () => {

@@ -43,7 +43,7 @@ function TabsList({ className, ...props }: BoxProps) {
   return (
     <Box
       className={cn(
-        "flex min-h-[80rpx] flex-row items-center gap-1 overflow-hidden rounded-[var(--radius)] bg-muted p-[6rpx]",
+        "flex min-h-[64rpx] flex-row items-center gap-1 overflow-hidden rounded-[var(--radius)] bg-muted p-[4rpx]",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ function TabsTrigger({ className, value, onClick, ...props }: TabsTriggerProps) 
   return (
     <Pressable
       className={cn(
-        "flex min-h-[68rpx] flex-1 items-center justify-center rounded-[calc(var(--radius)-6rpx)] px-3 text-center text-sm leading-[40rpx]",
+        "flex min-h-[56rpx] flex-1 items-center justify-center rounded-[calc(var(--radius)-4rpx)] px-2.5 text-center text-xs leading-[32rpx]",
         state === "active" ? "bg-background text-foreground" : "text-muted-foreground",
         className
       )}
@@ -86,7 +86,7 @@ function TabsContent({ className, value, ...props }: TabsContentProps) {
   if (state !== "active") return null
   return (
     <Box
-      className={cn("text-sm leading-[44rpx] text-foreground", className)}
+      className={cn("text-xs leading-[36rpx] text-foreground", className)}
       data-state={state}
       {...props}
     />

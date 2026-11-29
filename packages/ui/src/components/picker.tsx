@@ -104,7 +104,7 @@ export function Picker({
 
       <Layer.Root open={currentOpen} side="bottom" zIndex={zIndex}>
         <Layer.Backdrop onDismiss={() => setOpen(false)} />
-        <Layer.Content className="overflow-hidden bg-popover" safeArea side="bottom" zIndex={zIndex + 10}>
+        <Layer.Content className="box-border w-full overflow-hidden bg-card" safeArea side="bottom" zIndex={zIndex + 10}>
           <Box className="flex flex-row items-center justify-between border-b border-border px-3 py-2.5">
             <Pressable className="px-1 py-0.5" data-role="picker-cancel" onClick={() => setOpen(false)}>
               <Text className="text-xs text-muted-foreground">取消</Text>
@@ -114,7 +114,7 @@ export function Picker({
               <Text className="text-xs font-medium text-primary">确定</Text>
             </Pressable>
           </Box>
-          <ScrollView className="max-h-[56vh] px-2.5 py-1.5" scrollY>
+          <ScrollView className="box-border h-[420rpx] w-full px-2.5 py-1.5" scrollY type="list">
             <Box className="flex flex-col gap-1">
               {options.map((option) => {
                 const selected = draftValue === option.value

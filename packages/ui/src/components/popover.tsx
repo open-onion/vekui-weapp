@@ -15,6 +15,7 @@ type PopoverContextValue = {
   open: boolean
   placement: PopoverPlacement
   setOpen: (open: boolean) => void
+  showBackdrop: boolean
 }
 
 const [PopoverProvider, usePopoverContext] = createStrictContext<PopoverContextValue>("Popover")
@@ -25,6 +26,7 @@ export type PopoverRootProps = BoxProps & {
   onOpenChange?: (open: boolean) => void
   open?: boolean
   placement?: PopoverPlacement
+  showBackdrop?: boolean
 }
 
 function PopoverRoot({
@@ -34,6 +36,7 @@ function PopoverRoot({
   onOpenChange,
   open,
   placement = "bottom",
+  showBackdrop = true,
   ...props
 }: PopoverRootProps) {
   const [currentOpen, setOpen] = useControllableState({
@@ -43,7 +46,7 @@ function PopoverRoot({
   })
 
   return (
-    <PopoverProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen }}>
+    <PopoverProvider value={{ closeOnOutsideClick, open: currentOpen, placement, setOpen, showBackdrop }}>
       <Box
         className={cn("relative", className)}
         data-placement={placement}
@@ -81,7 +84,7 @@ function PopoverContent({ className, ...props }: PopoverContentProps) {
     <>
       {context.closeOnOutsideClick ? (
         <Pressable
-          className="fixed inset-0 z-[800]"
+          className={cn("fixed inset-0 z-[800]", context.showBackdrop && "vekui-backdrop")}
           data-role="popover-backdrop"
           onClick={() => context.setOpen(false)}
         />

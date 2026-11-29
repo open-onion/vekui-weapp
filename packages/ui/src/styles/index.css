@@ -386,6 +386,8 @@
 .ui-button {
   margin-left: 0;
   margin-right: 0;
+  line-height: 1.25;
+  box-sizing: border-box;
 }
 
 .ui-button::after {
@@ -481,4 +483,22 @@
   transition-property: opacity, transform, background-color, border-color, color, width, margin;
   transition-duration: var(--duration-default);
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vekui-backdrop {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+@keyframes vekui-step-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.vekui-step-active {
+  animation: vekui-step-pulse 1.6s ease-in-out infinite;
 }

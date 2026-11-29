@@ -1,6 +1,7 @@
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
 import { Box, Text, type BoxProps } from "../primitives"
+import { Icon } from "./icon"
 
 export type StepState = "wait" | "process" | "finish" | "error"
 
@@ -52,33 +53,37 @@ function StepsItem({
 
   return (
     <Box
-      className={cn("flex min-h-[88rpx] flex-row gap-3 text-foreground", className)}
+      className={cn("flex min-h-[72rpx] flex-row gap-2.5 text-foreground", className)}
       data-last={last ? "" : undefined}
       data-state={state}
       {...props}
     >
-      <Box className="flex min-h-[88rpx] w-[48rpx] flex-col items-center" data-slot="steps-rail">
+      <Box className="flex min-h-[72rpx] w-[40rpx] flex-col items-center" data-slot="steps-rail">
         <Box
           className={cn(
-            "flex h-[48rpx] w-[48rpx] items-center justify-center rounded-full border border-border text-xs",
-            state === "process" && "border-primary bg-primary text-primary-foreground",
+            "vekui-transition flex h-[40rpx] w-[40rpx] items-center justify-center rounded-full border border-border text-xs",
+            state === "process" && "vekui-step-active border-primary bg-primary text-primary-foreground",
             state === "finish" && "border-primary bg-primary text-primary-foreground",
             state === "error" && "border-destructive bg-destructive text-destructive-foreground",
             state === "wait" && "bg-background text-muted-foreground"
           )}
           data-slot="steps-dot"
         >
-          {index + 1}
+          {state === "finish" ? <Icon name="check" size="xs" tone="primary-foreground" /> : index + 1}
         </Box>
         <Box
-          className={cn("w-px flex-1 bg-border", last ? "hidden" : "block")}
+          className={cn(
+            "vekui-transition w-px flex-1",
+            state === "finish" ? "bg-primary" : "bg-border",
+            last ? "hidden" : "block"
+          )}
           data-slot="steps-line"
         />
       </Box>
-      <Box className="flex flex-1 flex-col gap-1">
-        {title ? <Text className="text-sm font-medium text-foreground">{title}</Text> : null}
+      <Box className="flex flex-1 flex-col gap-0.5">
+        {title ? <Text className="text-xs font-medium text-foreground">{title}</Text> : null}
         {description ? (
-          <Text className="text-xs leading-[36rpx] text-muted-foreground">{description}</Text>
+          <Text className="text-xs leading-[32rpx] text-muted-foreground">{description}</Text>
         ) : null}
         {children}
       </Box>

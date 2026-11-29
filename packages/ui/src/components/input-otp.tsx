@@ -1,6 +1,8 @@
+import * as React from "react"
+
 import { cn } from "../lib/cn"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, InputBase, Text, type BoxProps } from "../primitives"
+import { Box, InputBase, Pressable, Text, type BoxProps } from "../primitives"
 
 export type OtpSlotState = "filled" | "empty"
 
@@ -36,6 +38,7 @@ export function InputOTP({
     defaultValue,
     onChange: onValueChange
   })
+  const [focused, setFocused] = React.useState(false)
 
   const activeIndex = Math.min(currentValue.length, length - 1)
 
@@ -53,10 +56,13 @@ export function InputOTP({
       {...props}
     >
       <InputBase
-        className="absolute inset-0 z-10 h-full w-full opacity-0"
+        className="pointer-events-none absolute -left-[9999rpx] h-0 w-0 opacity-0"
         data-role="otp-input"
         disabled={disabled}
+        focus={focused}
         maxlength={length}
+        onBlur={() => setFocused(false)}
+        onFocus={() => setFocused(true)}
         onInput={(event) => {
           if (disabled) return
           const next = String(event.detail.value ?? "").slice(0, length)
@@ -68,28 +74,36 @@ export function InputOTP({
         type="number"
         value={currentValue}
       />
-      {Array.from({ length }).map((_, index) => {
-        const state = getOtpSlotState(currentValue, index)
-        const char = currentValue[index] ?? ""
-        const displayChar = char && mask ? "•" : char
-        const isActive = !disabled && index === activeIndex
+      <Pressable
+        className="flex flex-row items-center gap-1.5"
+        disabled={disabled}
+        onClick={() => {
+          if (!disabled) setFocused(true)
+        }}
+      >
+        {Array.from({ length }).map((_, index) => {
+          const state = getOtpSlotState(currentValue, index)
+          const char = currentValue[index] ?? ""
+          const displayChar = char && mask ? "•" : char
+          const isActive = !disabled && index === activeIndex
 
-        return (
-          <Box
-            className={cn(
-              "flex h-10 w-9 items-center justify-center rounded-lg border border-input bg-background",
-              state === "filled" && "border-primary",
-              isActive && "ring-2 ring-ring/30",
-              invalid && "border-destructive"
-            )}
-            data-active={isActive ? "true" : undefined}
-            data-state={state}
-            key={index}
-          >
-            <Text className="text-base font-semibold text-foreground">{displayChar}</Text>
-          </Box>
-        )
-      })}
+          return (
+            <Box
+              className={cn(
+                "vekui-transition flex h-9 w-8 items-center justify-center rounded-md border border-input bg-background",
+                state === "filled" && "border-primary",
+                isActive && (focused ? "border-primary ring-2 ring-ring/30" : "ring-2 ring-ring/30"),
+                invalid && "border-destructive"
+              )}
+              data-active={isActive ? "true" : undefined}
+              data-state={state}
+              key={index}
+            >
+              <Text className="text-sm font-semibold text-foreground">{displayChar}</Text>
+            </Box>
+          )
+        })}
+      </Pressable>
     </Box>
   )
 }

@@ -191,10 +191,11 @@ const dependencyOverrides: Record<string, string[]> = {
   sheet: ["layer", "state", "primitives"],
   sidebar: ["layer", "state", "primitives"],
   slider: ["primitives", "state"],
-  sonner: ["primitives", "state"],
+  sonner: ["icon", "primitives", "state"],
+  steps: ["icon", "primitives", "state"],
   "swipe-action": ["button", "primitives", "state"],
   "tab-bar": ["icon", "primitives", "state"],
-  toast: ["primitives"]
+  toast: ["icon", "primitives"]
 }
 
 const extraComponentFiles: Record<string, RegistryFile[]> = {

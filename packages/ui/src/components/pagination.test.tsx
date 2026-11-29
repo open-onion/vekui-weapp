@@ -27,7 +27,8 @@ describe("Pagination", () => {
 
     for (const button of buttons) {
       expect(getClassName(button)).toContain("ui-button")
-      expect(getClassName(button)).toContain("h-[60rpx]")
+      expect(getClassName(button)).toContain("px-3")
+      expect(getClassName(button)).toContain("rounded-full")
       expect(getClassName(button)).toContain("border-border")
     }
   })

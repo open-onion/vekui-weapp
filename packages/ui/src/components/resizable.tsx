@@ -195,9 +195,9 @@ function ResizableHandle({
     <Box
       catchMove={true}
       className={cn(
-        "flex shrink-0 items-center justify-center bg-border/60 vekui-transition",
-        context.orientation === "vertical" ? "h-5 w-full" : "min-h-[120rpx] w-5",
-        dragging && "bg-primary/20",
+        "flex shrink-0 items-center justify-center bg-secondary vekui-transition",
+        context.orientation === "vertical" ? "h-5 w-full border-y border-border" : "min-h-[120rpx] w-5 border-x border-border",
+        dragging && "border-primary",
         className
       )}
       data-dragging={dragging ? "true" : undefined}
@@ -225,7 +225,7 @@ function ResizableHandle({
       <Box
         className={cn(
           "rounded-full vekui-transition",
-          dragging ? "bg-primary" : "bg-muted-foreground/70",
+          dragging ? "bg-primary" : "bg-muted-foreground",
           context.orientation === "vertical" ? "h-1.5 w-9" : "h-9 w-1.5"
         )}
       />

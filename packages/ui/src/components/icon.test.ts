@@ -18,7 +18,7 @@ describe("Icon", () => {
     const icon = Icon({ name: "plus", size: "lg", tone: "primary", filled: true })
 
     expect(uri).toContain("data:image/svg+xml")
-    expect(decodeURIComponent(uri)).toContain('fill="hsl(221 83% 53%)"')
+    expect(decodeURIComponent(uri)).toContain('fill="#2563eb"')
     expect(getProps(icon)["data-icon"]).toBe("plus")
     expect(getProps(icon)["data-size"]).toBe("lg")
     expect(getProps(icon).mode).toBe("aspectFit")

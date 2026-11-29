@@ -89,7 +89,7 @@ describe("DropdownMenu", () => {
     expect(String(disabledText?.props.className)).toContain("text-muted-foreground")
     expect(classNames).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("min-h-[88rpx]"),
+        expect.stringContaining("min-h-[68rpx]"),
         expect.stringContaining("bg-background"),
         expect.stringContaining("border-border"),
         expect.stringContaining("text-foreground")

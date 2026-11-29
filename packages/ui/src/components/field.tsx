@@ -21,7 +21,7 @@ export function FieldRoot({ className, invalid, disabled, ...props }: FieldRootP
 }
 
 export function FieldLabel({ className, ...props }: TextProps) {
-  return <Text className={cn("block text-sm font-medium text-foreground", className)} {...props} />
+  return <Text className={cn("block text-xs font-medium text-foreground", className)} {...props} />
 }
 
 export function FieldDescription({ className, ...props }: FieldDescriptionProps) {

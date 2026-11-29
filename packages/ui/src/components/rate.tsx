@@ -67,45 +67,37 @@ export function Rate({
       {Array.from({ length: count }).map((_, index) => {
         const itemValue = index + 1
         const state = getRateItemState(itemValue, currentValue, allowHalf)
+        const iconNode = (
+          <Icon
+            color={state === "unselected" ? voidColor : color}
+            filled={state === "selected"}
+            name={state === "half" ? "star-half" : "star"}
+            size={size}
+            tone={state === "unselected" ? "muted" : "primary"}
+          />
+        )
 
         if (!allowHalf) {
           return (
             <Pressable
-              className="flex min-h-[72rpx] min-w-[72rpx] items-center justify-center"
+              className="flex h-[56rpx] w-[56rpx] items-center justify-center"
               data-state={state}
               disabled={!interactive}
               key={itemValue}
               onClick={() => selectValue(itemValue)}
             >
-              <Icon
-                color={state === "selected" ? color : voidColor}
-                filled={state === "selected"}
-                name="star"
-                size={size}
-                tone={state === "selected" ? "primary" : "muted"}
-              />
+              {iconNode}
             </Pressable>
           )
         }
 
         return (
           <Box
-            className="relative flex min-h-[72rpx] min-w-[72rpx] items-center justify-center"
+            className="relative flex h-[56rpx] w-[56rpx] items-center justify-center"
             data-state={state}
             key={itemValue}
           >
-            <Icon
-              color={state === "selected" ? color : voidColor}
-              filled={state === "selected"}
-              name="star"
-              size={size}
-              tone={state === "selected" ? "primary" : "muted"}
-            />
-            {state === "half" ? (
-              <Box className="pointer-events-none absolute inset-y-0 left-0 flex w-1/2 items-center justify-end overflow-hidden">
-                <Icon color={color} filled={true} name="star" size={size} tone="primary" />
-              </Box>
-            ) : null}
+            {iconNode}
             {interactive ? (
               <>
                 <Pressable
