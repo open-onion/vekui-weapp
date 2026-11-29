@@ -1,17 +1,17 @@
 import { cn } from "../lib/cn"
 import { Box, type BoxProps } from "../primitives"
+import { Icon } from "./icon"
 
 export type SpinnerProps = BoxProps
 
 export function Spinner({ className, ...props }: SpinnerProps) {
   return (
     <Box
-      className={cn(
-        "vekui-spin size-[32rpx] animate-spin rounded-full border-[4rpx] border-muted border-t-primary",
-        className
-      )}
+      className={cn("inline-flex size-[32rpx] items-center justify-center", className)}
       data-loading=""
       {...props}
-    />
+    >
+      <Icon className="vekui-spin animate-spin" name="loader-circle" size="sm" tone="primary" />
+    </Box>
   )
 }

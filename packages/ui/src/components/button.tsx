@@ -1,9 +1,10 @@
 import * as React from "react"
-import { Button as TaroButton, View as TaroView } from "../primitives/taro"
+import { Button as TaroButton } from "../primitives/taro"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "../lib/cn"
 import { buttonVariants } from "./button-variants"
+import { Icon } from "./icon"
 
 export type ButtonShape = "default" | "rounded" | "circle"
 
@@ -58,9 +59,18 @@ export function Button({
       {...props}
     >
       {loading ? (
-        <TaroView
-          className="vekui-spin size-[32rpx] shrink-0 animate-spin rounded-full border-[4rpx] border-current border-t-transparent"
+        <Icon
+          className="vekui-spin animate-spin shrink-0"
           data-slot="button-spinner"
+          name="loader-circle"
+          size="xs"
+          tone={
+            variant === "outline" || variant === "ghost" || variant === "secondary"
+              ? "foreground"
+              : variant === "link"
+                ? "primary"
+                : "primary-foreground"
+          }
         />
       ) : null}
       {children}
