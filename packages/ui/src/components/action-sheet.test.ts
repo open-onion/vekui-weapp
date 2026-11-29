@@ -31,9 +31,9 @@ describe("ActionSheet", () => {
 
     expect(classNames).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("flex min-h-[88rpx] flex-row items-center justify-center")
+        expect.stringContaining("flex min-h-[72rpx] flex-row items-center justify-center")
       ])
     )
-    expect(classNames.filter((className) => className.includes("flex min-h-[88rpx]")).length).toBe(2)
+    expect(classNames.filter((className) => className.includes("flex min-h-[72rpx]")).length).toBe(2)
   })
 })

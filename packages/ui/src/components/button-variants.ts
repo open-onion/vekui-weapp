@@ -13,15 +13,15 @@ export const buttonVariants = cva(
         link: "bg-transparent text-primary"
       },
       size: {
-        xs: "h-[56rpx] rounded-sm px-2 text-xs",
-        sm: "h-[72rpx] rounded-md px-3 text-sm",
-        default: "h-[88rpx] rounded-md px-4 text-sm",
-        md: "h-[88rpx] rounded-md px-4 text-sm",
-        lg: "h-[104rpx] rounded-md px-5 text-base",
-        "icon-xs": "size-[56rpx] rounded-sm p-0 text-xs",
-        "icon-sm": "size-[72rpx] rounded-md p-0 text-sm",
-        icon: "size-[88rpx] rounded-md p-0 text-sm",
-        "icon-lg": "size-[104rpx] rounded-md p-0 text-base"
+        xs: "h-[48rpx] rounded-sm px-2 text-xs",
+        sm: "h-[60rpx] rounded-md px-2.5 text-xs",
+        default: "h-[72rpx] rounded-md px-3 text-xs",
+        md: "h-[72rpx] rounded-md px-3 text-xs",
+        lg: "h-[84rpx] rounded-md px-4 text-sm",
+        "icon-xs": "size-[48rpx] rounded-sm p-0 text-xs",
+        "icon-sm": "size-[60rpx] rounded-md p-0 text-xs",
+        icon: "size-[72rpx] rounded-md p-0 text-xs",
+        "icon-lg": "size-[84rpx] rounded-md p-0 text-sm"
       }
     },
     defaultVariants: {

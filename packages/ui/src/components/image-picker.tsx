@@ -40,7 +40,7 @@ export function ImagePicker({
 
   return (
     <Box
-      className={cn("grid grid-cols-3 gap-2", disabled && "opacity-60", className)}
+      className={cn("flex flex-row flex-wrap gap-1.5", disabled && "opacity-60", className)}
       data-count={files.length}
       data-disabled={disabled ? "true" : undefined}
       data-state={files.length < maxCount ? "default" : "full"}
@@ -49,7 +49,7 @@ export function ImagePicker({
       {files.map((file, index) => (
         <Pressable
           key={file.id}
-          className="relative h-24 overflow-hidden rounded-lg border border-border bg-muted"
+          className="relative box-border h-20 w-[calc(33.333%-8rpx)] overflow-hidden rounded-lg border border-border bg-muted"
           data-file-status={file.status ?? "idle"}
           data-state="file"
           onClick={() => {
@@ -97,7 +97,7 @@ export function ImagePicker({
       ))}
       {canAdd ? (
         <Pressable
-          className="flex h-24 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border bg-muted/60 active:bg-muted"
+          className="box-border flex h-20 w-[calc(33.333%-8rpx)] flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border bg-muted/60 active:bg-muted"
           data-state="add"
           onClick={handleAdd}
         >

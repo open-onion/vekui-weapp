@@ -1,13 +1,13 @@
 import { cva } from "class-variance-authority"
 
 export const controlBase =
-  "min-h-[88rpx] rounded-md border border-input bg-background px-4 py-2 text-base text-foreground"
+  "min-h-[72rpx] rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground"
 
 export const focusRing =
   "data-[invalid=true]:border-destructive data-[invalid=true]:text-destructive"
 
 export const controlButtonVariants = cva(
-  "inline-flex min-h-[88rpx] items-center justify-center rounded-md px-4 py-2 text-base font-medium transition-colors data-[disabled=true]:opacity-70 data-[loading=true]:opacity-90",
+  "inline-flex min-h-[72rpx] items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors data-[disabled=true]:opacity-70 data-[loading=true]:opacity-90",
   {
     variants: {
       variant: {
@@ -18,9 +18,9 @@ export const controlButtonVariants = cva(
         destructive: "bg-destructive text-destructive-foreground"
       },
       size: {
-        sm: "min-h-[72rpx] px-3 text-sm",
-        md: "min-h-[88rpx] px-4 text-base",
-        lg: "min-h-[104rpx] px-5 text-lg"
+        sm: "min-h-[60rpx] px-2.5 text-xs",
+        md: "min-h-[72rpx] px-3 text-sm",
+        lg: "min-h-[84rpx] px-4 text-sm"
       }
     },
     defaultVariants: {

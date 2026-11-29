@@ -24,15 +24,15 @@ describe("buttonVariants", () => {
     const icon = buttonVariants({ size: "icon" })
     const iconLg = buttonVariants({ size: "icon-lg" })
 
-    expect(xs).toContain("h-[56rpx]")
+    expect(xs).toContain("h-[48rpx]")
     expect(xs).toContain("px-2")
-    expect(sm).toContain("h-[72rpx]")
-    expect(base).toContain("h-[88rpx]")
-    expect(lg).toContain("h-[104rpx]")
-    expect(iconSm).toContain("size-[72rpx]")
-    expect(icon).toContain("size-[88rpx]")
-    expect(iconLg).toContain("size-[104rpx]")
-    expect(base).not.toContain("min-h-[88rpx]")
+    expect(sm).toContain("h-[60rpx]")
+    expect(base).toContain("h-[72rpx]")
+    expect(lg).toContain("h-[84rpx]")
+    expect(iconSm).toContain("size-[60rpx]")
+    expect(icon).toContain("size-[72rpx]")
+    expect(iconLg).toContain("size-[84rpx]")
+    expect(base).not.toContain("min-h-[72rpx]")
   })
 })
 
@@ -40,7 +40,7 @@ describe("shared variant helpers", () => {
   it("names generic control button styles separately from Button component variants", () => {
     expect(sharedVariantsSource).toContain("export const controlButtonVariants")
     expect(sharedVariantsSource).not.toContain("export const buttonVariants")
-    expect(controlButtonVariants({ size: "md" })).toContain("min-h-[88rpx]")
+    expect(controlButtonVariants({ size: "md" })).toContain("min-h-[72rpx]")
   })
 })
 

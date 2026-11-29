@@ -6,7 +6,7 @@ describe("Card", () => {
   it("exposes tokenized layout slots", () => {
     expect(Card({}).props.className).toContain("bg-card")
     expect(Card({}).props.className).toContain("border-border")
-    expect(CardHeader({}).props.className).toContain("p-4")
+    expect(CardHeader({}).props.className).toContain("p-3")
     expect(CardTitle({}).props.className).toContain("text-foreground")
     expect(CardDescription({}).props.className).toContain("text-muted-foreground")
     expect(CardContent({}).props.className).toContain("pt-0")

@@ -56,7 +56,7 @@ function AlertDialogContent({ className, children, ...props }: AlertDialogConten
   return (
     <Layer.Root side="center">
       <Layer.Backdrop onClick={() => context.setOpen(false)} />
-      <Layer.Content className={cn("p-5", className)} side="center" {...props}>
+      <Layer.Content className={cn("p-4", className)} side="center" {...props}>
         {children}
       </Layer.Content>
     </Layer.Root>
@@ -72,19 +72,19 @@ function AlertDialogHeader({ className, ...props }: AlertDialogHeaderProps) {
 export type AlertDialogFooterProps = BoxProps
 
 function AlertDialogFooter({ className, ...props }: AlertDialogFooterProps) {
-  return <Box className={cn("mt-5 grid grid-cols-2 gap-3", className)} {...props} />
+  return <Box className={cn("mt-4 flex flex-row items-center gap-2", className)} {...props} />
 }
 
 export type AlertDialogTitleProps = TextProps
 
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
-  return <Text className={cn("block text-lg font-semibold text-foreground", className)} {...props} />
+  return <Text className={cn("block text-base font-semibold text-foreground", className)} {...props} />
 }
 
 export type AlertDialogDescriptionProps = TextProps
 
 function AlertDialogDescription({ className, ...props }: AlertDialogDescriptionProps) {
-  return <Text className={cn("block text-sm text-muted-foreground", className)} {...props} />
+  return <Text className={cn("block text-xs text-muted-foreground", className)} {...props} />
 }
 
 export type AlertDialogActionProps = ButtonProps
@@ -93,7 +93,7 @@ function AlertDialogAction({ className, onClick, ...props }: AlertDialogActionPr
   const context = useAlertDialogContext()
   return (
     <Button
-      className={cn("min-h-[88rpx] min-w-0 w-full", className)}
+      className={cn("min-h-[72rpx] min-w-0 flex-1", className)}
       onClick={(event) => {
         onClick?.(event)
         context.setOpen(false)
@@ -109,7 +109,7 @@ function AlertDialogCancel({ className, onClick, variant = "outline", ...props }
   const context = useAlertDialogContext()
   return (
     <Button
-      className={cn("min-h-[88rpx] min-w-0 w-full", className)}
+      className={cn("min-h-[72rpx] min-w-0 flex-1", className)}
       onClick={(event) => {
         onClick?.(event)
         context.setOpen(false)

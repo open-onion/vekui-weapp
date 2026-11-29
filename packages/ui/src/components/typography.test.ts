@@ -6,11 +6,11 @@ import { expectMiniProgramSafeSource, getClassName } from "../test/component-tes
 
 describe("Typography", () => {
   it("exposes semantic text scale slots", () => {
-    expect(getClassName(Typography.H1({}))).toContain("text-2xl")
+    expect(getClassName(Typography.H1({}))).toContain("text-lg")
     expect(getClassName(Typography.H1({}))).toContain("text-foreground")
-    expect(getClassName(Typography.H2({}))).toContain("leading-[56rpx]")
+    expect(getClassName(Typography.H2({}))).toContain("leading-[44rpx]")
     expect(getClassName(Typography.H3({}))).toContain("font-medium")
-    expect(getClassName(Typography.P({}))).toContain("text-base")
+    expect(getClassName(Typography.P({}))).toContain("text-xs")
     expect(getClassName(Typography.Muted({}))).toContain("text-muted-foreground")
   })
 

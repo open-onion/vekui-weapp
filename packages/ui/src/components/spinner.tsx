@@ -7,7 +7,7 @@ export function Spinner({ className, ...props }: SpinnerProps) {
   return (
     <Box
       className={cn(
-        "vekui-spin size-[40rpx] animate-spin rounded-full border-[4rpx] border-muted border-t-primary",
+        "vekui-spin size-[32rpx] animate-spin rounded-full border-[4rpx] border-muted border-t-primary",
         className
       )}
       data-loading=""

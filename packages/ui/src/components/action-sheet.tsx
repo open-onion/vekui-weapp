@@ -44,19 +44,19 @@ export function ActionSheet({
       <Layer.Backdrop onClick={() => onOpenChange?.(false)} />
       <Layer.Content className={cn("p-3", className)} side="bottom" {...props}>
         {title || description ? (
-          <Box className="flex flex-col gap-1 px-3 py-2">
-            {title ? <Text className="text-base font-semibold text-foreground">{title}</Text> : null}
+          <Box className="flex flex-col gap-1 px-2.5 py-1.5">
+            {title ? <Text className="text-sm font-semibold text-foreground">{title}</Text> : null}
             {description ? (
-              <Text className="text-sm text-muted-foreground">{description}</Text>
+              <Text className="text-xs text-muted-foreground">{description}</Text>
             ) : null}
           </Box>
         ) : null}
 
-        <Box className="flex flex-col gap-2">
+        <Box className="flex flex-col gap-1.5">
           {actions.map((action) => (
             <Pressable
               className={cn(
-                "flex min-h-[88rpx] flex-row items-center justify-center rounded-md bg-secondary px-3",
+                "flex min-h-[72rpx] flex-row items-center justify-center rounded-md bg-secondary px-3",
                 action.destructive && "bg-destructive"
               )}
               data-destructive={action.destructive ? "" : undefined}
@@ -71,7 +71,7 @@ export function ActionSheet({
             >
               <Text
                 className={cn(
-                  "text-base text-secondary-foreground",
+                  "text-sm text-secondary-foreground",
                   action.destructive && "text-destructive-foreground",
                   action.disabled && "text-muted-foreground"
                 )}
@@ -81,10 +81,10 @@ export function ActionSheet({
             </Pressable>
           ))}
           <Pressable
-            className="flex min-h-[88rpx] flex-row items-center justify-center rounded-md bg-background px-3"
+            className="flex min-h-[72rpx] flex-row items-center justify-center rounded-md bg-background px-3"
             onClick={() => onOpenChange?.(false)}
           >
-            <Text className="text-base text-foreground">{cancelText}</Text>
+            <Text className="text-sm text-foreground">{cancelText}</Text>
           </Pressable>
         </Box>
       </Layer.Content>

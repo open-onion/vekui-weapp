@@ -18,7 +18,7 @@ export function Avatar({ className, src, ...props }: AvatarProps) {
   return (
     <Box
       className={cn(
-        "relative flex h-[80rpx] w-[80rpx] items-center justify-center overflow-hidden rounded-full bg-muted text-muted-foreground",
+        "relative flex h-[64rpx] w-[64rpx] items-center justify-center overflow-hidden rounded-full bg-muted text-muted-foreground",
         className
       )}
       data-state={getAvatarState({ src })}

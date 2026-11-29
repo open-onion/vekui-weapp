@@ -90,7 +90,7 @@ export function DatePicker({
       >
         {children ?? (
           <DatePickerTrigger disabled={disabled} invalid={invalid} state={state}>
-            <Text className={cn("text-sm", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
+            <Text className={cn("text-xs", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
               {getDatePickerLabel(currentValue, placeholder)}
             </Text>
             <Icon name="calendar" size="xs" tone="muted" />
@@ -101,13 +101,13 @@ export function DatePicker({
       <Layer.Root open={currentOpen} side="bottom" zIndex={zIndex}>
         <Layer.Backdrop onDismiss={() => setOpen(false)} />
         <Layer.Content className="overflow-hidden bg-popover" safeArea side="bottom" zIndex={zIndex + 10}>
-          <Box className="flex flex-row items-center justify-between border-b border-border px-4 py-3">
+          <Box className="flex flex-row items-center justify-between border-b border-border px-3 py-2.5">
             <Pressable className="px-1 py-0.5" data-role="date-picker-cancel" onClick={() => setOpen(false)}>
-              <Text className="text-sm text-muted-foreground">取消</Text>
+              <Text className="text-xs text-muted-foreground">取消</Text>
             </Pressable>
-            <Text className="text-sm font-semibold text-foreground">{title ?? placeholder}</Text>
+            <Text className="text-xs font-semibold text-foreground">{title ?? placeholder}</Text>
             <Pressable className="px-1 py-0.5" data-role="date-picker-confirm" onClick={handleConfirm}>
-              <Text className="text-sm font-medium text-primary">确定</Text>
+              <Text className="text-xs font-medium text-primary">确定</Text>
             </Pressable>
           </Box>
           <Box className="p-3">
@@ -142,7 +142,7 @@ export function DatePickerTrigger({
   return (
     <Box
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-3",
+        "flex min-h-[72rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-2.5",
         disabled && "bg-muted text-muted-foreground",
         invalid && "border-destructive",
         className

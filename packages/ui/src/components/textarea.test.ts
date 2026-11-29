@@ -8,7 +8,7 @@ describe("Textarea", () => {
 
     expect(element.props.className).toContain("w-full")
     expect(element.props.className).toContain("box-border")
-    expect(element.props.className).toContain("leading-[40rpx]")
+    expect(element.props.className).toContain("leading-[36rpx]")
   })
 
   it("keeps disabled textareas readable through muted tokens", () => {

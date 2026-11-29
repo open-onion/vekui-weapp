@@ -27,7 +27,7 @@ function CommandInput({ className, ...props }: CommandInputProps) {
     <Box className="flex flex-row items-center gap-2 border-b border-border bg-background px-3">
       <Icon name="search" size="xs" tone="muted" />
       <InputBase
-        className={cn("h-[88rpx] min-w-0 flex-1 bg-transparent text-left text-sm text-foreground", className)}
+        className={cn("h-[72rpx] min-w-0 flex-1 bg-transparent text-left text-xs text-foreground", className)}
         {...props}
       />
     </Box>

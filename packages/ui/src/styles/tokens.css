@@ -22,13 +22,13 @@
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 4rpx);
   --radius-xl: calc(var(--radius) + 8rpx);
-  --spacing-vekui-1: 8rpx;
-  --spacing-vekui-2: 16rpx;
-  --spacing-vekui-3: 24rpx;
-  --spacing-vekui-4: 32rpx;
-  --control-sm: 72rpx;
-  --control-md: 88rpx;
-  --control-lg: 104rpx;
+  --spacing-vekui-1: 6rpx;
+  --spacing-vekui-2: 12rpx;
+  --spacing-vekui-3: 20rpx;
+  --spacing-vekui-4: 24rpx;
+  --control-sm: 60rpx;
+  --control-md: 72rpx;
+  --control-lg: 84rpx;
   --duration-fast: 120ms;
   --duration-default: 180ms;
   --duration-slow: 240ms;
@@ -78,7 +78,7 @@
   --color-border: hsl(214 32% 91%);
   --color-input: hsl(214 32% 91%);
   --color-ring: hsl(221 83% 53%);
-  --radius: 16rpx;
+  --radius: 12rpx;
 }
 
 .theme-learning {
@@ -390,42 +390,56 @@
   border: 0;
 }
 
-.ui-button[data-loading="true"] {
-  opacity: 0.86;
+.ui-button[data-loading="true"],
+.ui-button-loading {
+  opacity: 0.85;
 }
 
-.ui-button[data-disabled="true"] {
+.ui-button[data-disabled="true"],
+.ui-button-disabled {
   opacity: var(--opacity-disabled);
 }
 
 .ui-button[data-disabled="true"].bg-background,
 .ui-button[data-loading="true"].bg-background,
 .ui-button[data-disabled="true"].bg-transparent,
-.ui-button[data-loading="true"].bg-transparent {
+.ui-button[data-loading="true"].bg-transparent,
+.ui-button-disabled.bg-background,
+.ui-button-loading.bg-background,
+.ui-button-disabled.bg-transparent,
+.ui-button-loading.bg-transparent {
   background-color: var(--color-background) !important;
   color: var(--color-foreground) !important;
 }
 
 .ui-button[data-disabled="true"].bg-primary,
-.ui-button[data-loading="true"].bg-primary {
+.ui-button[data-loading="true"].bg-primary,
+.ui-button-disabled.bg-primary,
+.ui-button-loading.bg-primary {
   background-color: var(--color-primary) !important;
   color: var(--color-primary-foreground) !important;
 }
 
 .ui-button[data-disabled="true"].bg-secondary,
-.ui-button[data-loading="true"].bg-secondary {
+.ui-button[data-loading="true"].bg-secondary,
+.ui-button-disabled.bg-secondary,
+.ui-button-loading.bg-secondary {
   background-color: var(--color-secondary) !important;
   color: var(--color-secondary-foreground) !important;
 }
 
 .ui-button[data-disabled="true"].bg-destructive,
-.ui-button[data-loading="true"].bg-destructive {
+.ui-button[data-loading="true"].bg-destructive,
+.ui-button-disabled.bg-destructive,
+.ui-button-loading.bg-destructive {
   background-color: var(--color-destructive) !important;
   color: var(--color-destructive-foreground) !important;
 }
 
 .ui-button[data-disabled="true"].text-primary,
-.ui-button[data-loading="true"].text-primary {
+.ui-button[data-loading="true"].text-primary,
+.ui-button-disabled.text-primary,
+.ui-button-loading.text-primary {
   color: var(--color-primary) !important;
 }
 

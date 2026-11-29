@@ -26,7 +26,7 @@ export function Switch({
   return (
     <Pressable
       className={cn(
-        "flex h-[56rpx] w-[96rpx] flex-row items-center rounded-full p-[4rpx]",
+        "flex h-[44rpx] w-[78rpx] flex-row items-center rounded-full p-[4rpx]",
         currentChecked ? "bg-primary" : "bg-muted",
         className
       )}
@@ -36,8 +36,8 @@ export function Switch({
     >
       <Box
         className={cn(
-          "vekui-transition size-[48rpx] rounded-full bg-background transition-[margin]",
-          currentChecked && "ml-[40rpx]"
+          "vekui-transition size-[36rpx] rounded-full bg-background transition-[margin]",
+          currentChecked && "ml-[34rpx]"
         )}
       />
     </Pressable>

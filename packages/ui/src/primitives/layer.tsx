@@ -119,7 +119,7 @@ function LayerBackdrop({
   return (
     <Pressable
       className={cn(
-        "absolute inset-0 bg-foreground/45 backdrop-blur-[2px]",
+        "absolute inset-0 bg-foreground/50",
         animated && "vekui-layer-backdrop",
         className
       )}

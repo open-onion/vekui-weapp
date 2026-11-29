@@ -146,7 +146,7 @@ describe("VekUI design tokens", () => {
     expect(source).toContain("margin-left: 0")
     expect(source).toContain("margin-right: 0")
     expect(source).toContain('.ui-button[data-loading="true"]')
-    expect(source).toContain("opacity: 0.86")
+    expect(source).toContain("opacity: 0.85")
     expect(source).toContain('.ui-button[data-disabled="true"]')
     expect(source).toContain("--opacity-disabled")
     expect(source).toContain("--color-foreground")

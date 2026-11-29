@@ -63,13 +63,13 @@ function DialogContent({ className, children, ...props }: DialogContentProps) {
 export type DialogTitleProps = TextProps
 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
-  return <Text className={cn("block text-lg font-semibold text-foreground", className)} {...props} />
+  return <Text className={cn("block text-base font-semibold text-foreground", className)} {...props} />
 }
 
 export type DialogDescriptionProps = TextProps
 
 function DialogDescription({ className, ...props }: DialogDescriptionProps) {
-  return <Text className={cn("mt-1 block text-sm text-muted-foreground", className)} {...props} />
+  return <Text className={cn("mt-1 block text-xs text-muted-foreground", className)} {...props} />
 }
 
 export type DialogCloseProps = PressableProps
@@ -78,7 +78,7 @@ function DialogClose({ className, onClick, ...props }: DialogCloseProps) {
   const context = useDialogContext()
   return (
     <Pressable
-      className={cn("flex min-h-[88rpx] flex-row items-center justify-center", className)}
+      className={cn("flex min-h-[72rpx] flex-row items-center justify-center", className)}
       onClick={(event) => {
         onClick?.(event)
         context.setOpen(false)

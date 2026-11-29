@@ -81,11 +81,11 @@ export type IconTone =
   | "destructive"
 
 const iconSizeClasses: Record<Exclude<IconSize, number>, string> = {
-  xs: "h-3.5 w-3.5 text-xs",
-  sm: "h-4 w-4 text-sm",
-  default: "h-5 w-5 text-base",
-  lg: "h-6 w-6 text-lg",
-  xl: "h-8 w-8 text-xl"
+  xs: "h-3 w-3 text-xs",
+  sm: "h-3.5 w-3.5 text-xs",
+  default: "h-4 w-4 text-sm",
+  lg: "h-5 w-5 text-base",
+  xl: "h-6 w-6 text-lg"
 }
 
 const iconToneColors: Record<IconTone, string> = {

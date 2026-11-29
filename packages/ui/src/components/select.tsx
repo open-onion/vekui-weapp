@@ -97,7 +97,7 @@ export function Select({
       >
         {children ?? (
           <SelectTrigger disabled={disabled} invalid={invalid} state={state}>
-            <Text className={cn("text-sm", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
+            <Text className={cn("text-xs", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
               {getSelectLabel(options, currentValue, placeholder)}
             </Text>
             <Icon name="chevron-down" size="xs" tone="muted" />
@@ -108,31 +108,31 @@ export function Select({
       <Layer.Root open={currentOpen} side="bottom" zIndex={zIndex}>
         <Layer.Backdrop onDismiss={() => setOpen(false)} />
         <Layer.Content className="overflow-hidden bg-popover" safeArea side="bottom" zIndex={zIndex + 10}>
-          <Box className="flex flex-row items-center justify-between border-b border-border px-4 py-3">
+          <Box className="flex flex-row items-center justify-between border-b border-border px-3 py-2.5">
             <Pressable
               className="px-1 py-0.5"
               data-role="select-cancel"
               onClick={() => setOpen(false)}
             >
-              <Text className="text-sm text-muted-foreground">取消</Text>
+              <Text className="text-xs text-muted-foreground">取消</Text>
             </Pressable>
-            <Text className="text-sm font-semibold text-foreground">{title ?? placeholder}</Text>
+            <Text className="text-xs font-semibold text-foreground">{title ?? placeholder}</Text>
             <Pressable
               className="px-1 py-0.5"
               data-role="select-confirm"
               onClick={handleConfirm}
             >
-              <Text className="text-sm font-medium text-primary">确定</Text>
+              <Text className="text-xs font-medium text-primary">确定</Text>
             </Pressable>
           </Box>
-          <ScrollView className="max-h-[56vh] px-3 py-2" scrollY>
+          <ScrollView className="max-h-[56vh] px-2.5 py-1.5" scrollY>
             <Box className="flex flex-col gap-1">
               {options.map((option) => {
                 const selected = draftValue === option.value
                 return (
                   <Pressable
                     className={cn(
-                      "flex min-h-[88rpx] flex-row items-center justify-between rounded-lg px-3 py-2.5",
+                      "flex min-h-[72rpx] flex-row items-center justify-between rounded-lg px-2.5 py-2",
                       selected ? "bg-secondary" : "bg-transparent"
                     )}
                     data-state={selected ? "selected" : "default"}
@@ -164,7 +164,7 @@ export function SelectTrigger({ className, disabled, invalid, state = "placehold
   return (
     <Box
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-3",
+        "flex min-h-[72rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-2.5",
         disabled && "bg-muted text-muted-foreground",
         invalid && "border-destructive",
         className

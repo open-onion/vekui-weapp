@@ -7,23 +7,23 @@ const forbiddenPatterns = ["win" + "dow", "docu" + "ment", "createPortal", "hove
 
 describe("Grid", () => {
   it("uses fixed column classes for Tailwind extraction", () => {
-    expect(getGridColumnClass(2)).toBe("grid-cols-2")
-    expect(getGridColumnClass(3)).toBe("grid-cols-3")
-    expect(getGridColumnClass(4)).toBe("grid-cols-4")
+    expect(getGridColumnClass(2)).toBe("vekui-grid-cols-2")
+    expect(getGridColumnClass(3)).toBe("vekui-grid-cols-3")
+    expect(getGridColumnClass(4)).toBe("vekui-grid-cols-4")
   })
 
   it("exposes tokenized mobile grid items", () => {
     expect(Grid).toBeTypeOf("function")
     expect(GridItem).toBeTypeOf("function")
 
-    expect(source).toContain("grid")
-    expect(source).toContain("gap-2")
+    expect(source).toContain("flex flex-row flex-wrap")
+    expect(source).toContain("gap-1.5")
     expect(source).toContain("bg-card")
     expect(source).toContain("border-border")
     expect(source).toContain("border-primary")
     expect(source).toContain("bg-secondary")
     expect(source).toContain("data-disabled")
-    expect(source).toContain("min-h-[88rpx]")
+    expect(source).toContain("min-h-[72rpx]")
     expect(source).not.toContain("bg-accent text-accent-foreground")
 
     for (const pattern of forbiddenPatterns) {

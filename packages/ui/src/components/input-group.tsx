@@ -11,7 +11,7 @@ function InputGroupRoot({ className, ...props }: InputGroupRootProps) {
   return (
     <Box
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center gap-2 rounded-md border border-input bg-background px-3",
+        "flex min-h-[72rpx] flex-row items-center gap-2 rounded-md border border-input bg-background px-2.5",
         className
       )}
       {...props}
@@ -31,7 +31,7 @@ function InputGroupInput({ className, ...props }: InputGroupInputProps) {
   return (
     <InputBase
       className={cn(
-        "min-h-[88rpx] w-full border-0 bg-transparent px-0 text-base text-foreground",
+        "min-h-[72rpx] w-full border-0 bg-transparent px-0 text-sm text-foreground",
         className
       )}
       {...props}

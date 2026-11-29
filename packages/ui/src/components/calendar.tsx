@@ -152,7 +152,7 @@ export function Calendar({
 
   return (
     <Box
-      className={cn("rounded-xl border border-border bg-card p-3 text-card-foreground", className)}
+      className={cn("rounded-xl border border-border bg-card p-2.5 text-card-foreground", className)}
       data-locale={locale}
       data-mode={mode}
       data-month={currentMonth}
@@ -160,30 +160,30 @@ export function Calendar({
       {...props}
     >
       {showHeader ? (
-        <Box className="mb-3 flex flex-row items-center justify-between px-1">
+        <Box className="mb-2 flex flex-row items-center justify-between px-1">
           <Pressable
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-secondary active:opacity-80"
+            className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary active:opacity-80"
             data-role="calendar-prev-month"
             onClick={() => setCurrentMonth(shiftCalendarMonth(currentMonth, -1))}
           >
-            <Icon name="chevron-left" size="sm" />
+            <Icon name="chevron-left" size="xs" />
           </Pressable>
-          <Text className="text-sm font-semibold text-foreground" data-role="calendar-title">
+          <Text className="text-xs font-semibold text-foreground" data-role="calendar-title">
             {locale === "zh" ? `${yearLabel}年${Number(monthLabel)}月` : currentMonth}
           </Text>
           <Pressable
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-secondary active:opacity-80"
+            className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary active:opacity-80"
             data-role="calendar-next-month"
             onClick={() => setCurrentMonth(shiftCalendarMonth(currentMonth, 1))}
           >
-            <Icon name="chevron-right" size="sm" />
+            <Icon name="chevron-right" size="xs" />
           </Pressable>
         </Box>
       ) : null}
 
-      <Box className="grid grid-cols-7 gap-1">
+      <Box className="flex flex-row flex-wrap">
         {labels.map((label) => (
-          <Text key={label} className="block py-1 text-center text-xs font-medium text-muted-foreground">
+          <Text key={label} className="block w-[14.2857%] py-1 text-center text-xs font-medium text-muted-foreground">
             {label}
           </Text>
         ))}
@@ -200,7 +200,7 @@ export function Calendar({
             <Pressable
               key={day.date}
               className={cn(
-                "flex min-h-[72rpx] items-center justify-center rounded-lg text-sm text-foreground",
+                "box-border flex min-h-[58rpx] w-[14.2857%] items-center justify-center rounded-lg text-xs text-foreground",
                 state === "selected" && "bg-primary font-semibold text-primary-foreground",
                 state === "in-range" && "bg-primary/15 text-primary",
                 state === "muted" && "text-muted-foreground opacity-55",

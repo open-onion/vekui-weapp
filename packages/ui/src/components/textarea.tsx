@@ -9,7 +9,7 @@ export function Textarea({ className, disabled, invalid, ...props }: TextareaPro
   return (
     <TextareaBase
       className={cn(
-        "box-border min-h-[176rpx] w-full rounded-md border border-input bg-background px-3 py-2 text-base leading-[40rpx] text-foreground",
+        "box-border min-h-[140rpx] w-full rounded-md border border-input bg-background px-2.5 py-2 text-sm leading-[36rpx] text-foreground",
         disabled && "bg-muted text-muted-foreground opacity-70",
         invalid && "border-destructive",
         className

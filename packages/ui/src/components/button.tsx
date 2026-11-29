@@ -38,8 +38,8 @@ export function Button({
         full && "w-full",
         shape === "rounded" && "rounded-full",
         shape === "circle" && "rounded-full px-0",
-        loading && "opacity-90",
-        disabled && "opacity-70",
+        loading && "ui-button-loading opacity-85",
+        disabled && "ui-button-disabled opacity-60",
         disabledOnPlainSurface && "text-muted-foreground",
         className
       )}

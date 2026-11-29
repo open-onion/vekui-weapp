@@ -21,7 +21,7 @@ describe("Calendar", () => {
 
     expect(root.props["data-state"]).toBe("default")
     expect(root.props.className).toContain("border-border")
-    expect(day.props.className).toContain("min-h-[72rpx]")
+    expect(day.props.className).toContain("min-h-[58rpx]")
     act(() => day.props.onClick())
     expect(onValueChange).toHaveBeenCalledWith("2026-05-02")
     expect(source).not.toContain("window")

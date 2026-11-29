@@ -15,7 +15,7 @@ describe("ImagePicker", () => {
 
     expect(root?.props["data-count"]).toBe(0)
     expect(root?.props["data-state"]).toBe("default")
-    expect(String(root?.props.className)).toContain("grid-cols-3")
+    expect(String(root?.props.className)).toContain("flex-wrap")
     act(() => add.props.onClick())
     expect(onAdd).toHaveBeenCalled()
   })

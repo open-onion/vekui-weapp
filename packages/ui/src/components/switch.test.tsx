@@ -13,7 +13,7 @@ describe("Switch", () => {
 
     expect(views[0]?.props["data-state"]).toBe("checked")
     expect(String(views[0]?.props.className)).toContain("bg-primary")
-    expect(String(views[1]?.props.className)).toContain("ml-[40rpx]")
+    expect(String(views[1]?.props.className)).toContain("ml-[34rpx]")
   })
 
   it("composes click handlers and uses margin instead of translate utilities", () => {

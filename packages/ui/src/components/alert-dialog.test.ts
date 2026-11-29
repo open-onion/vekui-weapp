@@ -49,7 +49,7 @@ describe("AlertDialog", () => {
         expect.stringContaining("text-muted-foreground"),
         expect.stringContaining("bg-primary"),
         expect.stringContaining("border-border"),
-        expect.stringContaining("min-h-[88rpx]")
+        expect.stringContaining("min-h-[72rpx]")
       ])
     )
   })
@@ -68,10 +68,10 @@ describe("AlertDialog", () => {
 
     expect(classNames).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("grid grid-cols-2"),
-        expect.stringContaining("gap-3"),
+        expect.stringContaining("flex flex-row items-center"),
+        expect.stringContaining("gap-2"),
         expect.stringContaining("min-w-0"),
-        expect.stringContaining("w-full")
+        expect.stringContaining("flex-1")
       ])
     )
     expect(source).toContain('variant = "outline"')

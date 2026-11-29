@@ -9,7 +9,7 @@ export function Fab({ className, placement = "bottom-right", disabled, ...props 
   return (
     <Pressable
       className={cn(
-        "fixed bottom-[calc(144rpx+env(safe-area-inset-bottom))] flex h-[104rpx] w-[104rpx] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm",
+        "fixed bottom-[calc(144rpx+env(safe-area-inset-bottom))] flex h-[84rpx] w-[84rpx] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm",
         placement === "bottom-right" ? "right-4" : "left-4",
         className
       )}

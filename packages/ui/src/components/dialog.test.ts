@@ -25,6 +25,6 @@ describe("Dialog", () => {
   })
 
   it("centers the close touch target with flex layout", () => {
-    expect(source).toContain("flex min-h-[88rpx] flex-row items-center justify-center")
+    expect(source).toContain("flex min-h-[72rpx] flex-row items-center justify-center")
   })
 })

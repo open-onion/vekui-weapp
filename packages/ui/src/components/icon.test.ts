@@ -22,7 +22,7 @@ describe("Icon", () => {
     expect(getProps(icon)["data-icon"]).toBe("plus")
     expect(getProps(icon)["data-size"]).toBe("lg")
     expect(getProps(icon).mode).toBe("aspectFit")
-    expect(getClassName(icon)).toContain("h-6")
+    expect(getClassName(icon)).toContain("h-5")
   })
 
   it("supports numeric sizes and expanded built-in icons", () => {

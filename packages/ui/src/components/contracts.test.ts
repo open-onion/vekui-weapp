@@ -72,7 +72,7 @@ describe("component contracts", () => {
 
   it("keeps card slots composable and token based", () => {
     expect(getClassName(Card({}))).toContain("bg-card")
-    expect(getClassName(CardHeader({}))).toContain("p-4")
+    expect(getClassName(CardHeader({}))).toContain("p-3")
     expect(getClassName(CardTitle({ children: "Title" }))).toContain("text-foreground")
     expect(getClassName(CardDescription({ children: "Description" }))).toContain(
       "text-muted-foreground"
@@ -103,7 +103,7 @@ describe("component contracts", () => {
 
   it("keeps switch movement compatible with WXSS", () => {
     expect(switchSource).toContain("transition-[margin]")
-    expect(switchSource).toContain("ml-[40rpx]")
+    expect(switchSource).toContain("ml-[34rpx]")
     expect(switchSource).not.toContain("translate-x-")
   })
 
@@ -142,7 +142,7 @@ describe("component contracts", () => {
 
     expect(accordionSource).toContain("border-border")
     expect(collapsibleSource).toContain("min-h-[88rpx]")
-    expect(gridSource).toContain("grid-cols-3")
+    expect(gridSource).toContain("vekui-grid-cols-3")
     expect(itemSource).toContain("text-muted-foreground")
     expect(listSource).toContain("data-disabled")
     expect(stepsSource).toContain("bg-primary")

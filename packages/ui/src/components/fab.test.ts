@@ -22,8 +22,8 @@ describe("Fab", () => {
 
     expect(element.props["data-placement"]).toBe("bottom-right")
     expect(element.props.className).toContain("right-4")
-    expect(element.props.className).toContain("h-[104rpx]")
-    expect(element.props.className).toContain("w-[104rpx]")
+    expect(element.props.className).toContain("h-[84rpx]")
+    expect(element.props.className).toContain("w-[84rpx]")
     expect(fabSource).not.toContain("hover:")
     expect(fabSource).not.toContain("translate-")
   })

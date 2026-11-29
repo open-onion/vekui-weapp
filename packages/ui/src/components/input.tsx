@@ -9,7 +9,7 @@ export function Input({ className, disabled, invalid, ...props }: InputProps) {
   return (
     <InputBase
       className={cn(
-        "min-h-[88rpx] rounded-md border border-input bg-background px-3 text-base text-foreground",
+        "min-h-[72rpx] rounded-md border border-input bg-background px-2.5 text-sm text-foreground",
         disabled && "bg-muted text-muted-foreground opacity-70",
         invalid && "border-destructive",
         className
