@@ -185,14 +185,17 @@ export function MessageHost({ className, style, topOffset, ...props }: MessageHo
     }
   }, [])
 
-  if (items.length === 0) return null
-
   const mergedStyle =
     topOffset !== undefined ? { top: `${topOffset}px`, ...(typeof style === "object" ? style : {}) } : style
 
   return (
     <Box
-      className={cn("fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] flex flex-col gap-2", className)}
+      className={cn(
+        "fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] flex flex-col gap-2",
+        items.length === 0 && "h-0 overflow-hidden",
+        className
+      )}
+      data-count={items.length}
       style={mergedStyle}
       {...props}
     >

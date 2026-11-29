@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "../lib/cn"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, Text, type BoxProps } from "../primitives"
 import { Layer, useLayerZIndex } from "../primitives/layer"
@@ -27,6 +28,7 @@ export type SelectProps = Omit<BoxProps, "onChange"> & {
   open?: boolean
   options?: SelectOption[]
   placeholder?: string
+  size?: VekuiSize
   title?: string
   value?: string
 }
@@ -44,10 +46,12 @@ export function Select({
   open,
   options = [],
   placeholder = "请选择",
+  size = "default",
   title,
   value,
   ...props
 }: SelectProps) {
+  const normalizedSize = normalizeSize(size)
   const [currentValue, setValue] = useControllableState({
     value,
     defaultValue,
@@ -96,8 +100,13 @@ export function Select({
         }}
       >
         {children ?? (
-          <SelectTrigger disabled={disabled} invalid={invalid} state={state}>
-            <Text className={cn("text-xs", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
+          <SelectTrigger disabled={disabled} invalid={invalid} size={normalizedSize} state={state}>
+            <Text
+              className={cn(
+                TEXT_SIZE_CLASSES[normalizedSize],
+                currentValue && !disabled ? "text-foreground" : "text-muted-foreground"
+              )}
+            >
               {getSelectLabel(options, currentValue, placeholder)}
             </Text>
             <Icon name="chevron-down" size="xs" tone="muted" />
@@ -157,20 +166,31 @@ export function Select({
 export type SelectTriggerProps = BoxProps & {
   disabled?: boolean
   invalid?: boolean
+  size?: VekuiSize
   state?: "selected" | "placeholder"
 }
 
-export function SelectTrigger({ className, disabled, invalid, state = "placeholder", ...props }: SelectTriggerProps) {
+export function SelectTrigger({
+  className,
+  disabled,
+  invalid,
+  size = "default",
+  state = "placeholder",
+  ...props
+}: SelectTriggerProps) {
+  const normalizedSize = normalizeSize(size)
   return (
     <Box
       className={cn(
-        "flex min-h-[72rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-2.5",
+        "flex flex-row items-center justify-between rounded-md border border-input bg-background",
+        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],
         disabled && "bg-muted text-muted-foreground",
         invalid && "border-destructive",
         className
       )}
       aria-disabled={disabled ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
+      data-size={normalizedSize}
       data-state={state}
       {...props}
     />

@@ -1,5 +1,6 @@
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
 
@@ -13,6 +14,7 @@ export function getToggleGroupState(
 }
 
 type ToggleGroupContextValue = {
+  size: VekuiSize
   value?: string
   setValue: (value: string) => void
 }
@@ -24,12 +26,14 @@ export type ToggleGroupRootProps = BoxProps & {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
+  size?: VekuiSize
 }
 
 function ToggleGroupRoot({
   value,
   defaultValue,
   onValueChange,
+  size = "default",
   className,
   ...props
 }: ToggleGroupRootProps) {
@@ -40,12 +44,13 @@ function ToggleGroupRoot({
   })
 
   return (
-    <ToggleGroupProvider value={{ value: currentValue, setValue }}>
+    <ToggleGroupProvider value={{ size, value: currentValue, setValue }}>
       <Box
         className={cn(
-          "inline-flex min-h-[88rpx] flex-row items-center overflow-hidden rounded-md border border-border",
+          "inline-flex flex-row items-center overflow-hidden rounded-lg border border-border",
           className
         )}
+        data-size={normalizeSize(size)}
         {...props}
       />
     </ToggleGroupProvider>
@@ -59,14 +64,17 @@ export type ToggleGroupItemProps = PressableProps & {
 function ToggleGroupItem({ className, value, onClick, ...props }: ToggleGroupItemProps) {
   const context = useToggleGroupContext()
   const state = getToggleGroupState(value, context.value)
+  const normalizedSize = normalizeSize(context.size)
 
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] min-w-[88rpx] items-center justify-center px-3 text-sm text-foreground",
+        "flex items-center justify-center text-foreground",
+        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],
         state === "on" && "bg-primary text-primary-foreground",
         className
       )}
+      data-size={normalizedSize}
       data-state={state}
       onClick={(event) => {
         onClick?.(event)

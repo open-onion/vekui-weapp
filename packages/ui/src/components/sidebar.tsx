@@ -78,7 +78,7 @@ function SidebarContent({ className, children, side: sideProp, ...props }: Sideb
         side={side}
         {...props}
       >
-        {children}
+        <SidebarProvider value={context}>{children}</SidebarProvider>
       </Layer.Content>
     </Layer.Root>
   )

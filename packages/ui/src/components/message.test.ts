@@ -42,6 +42,8 @@ describe("Message", () => {
     act(() => {
       vi.advanceTimersByTime(1200)
     })
-    expect(host.toJSON()).toBeNull()
+    const json = host.toJSON() as { props?: { "data-count"?: number }; children?: unknown } | null
+    expect(json?.props?.["data-count"]).toBe(0)
+    expect(json?.children).toBeNull()
   })
 })

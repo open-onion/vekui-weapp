@@ -1,6 +1,7 @@
 export * from "./components"
 export * from "./lib/compose-event-handlers"
 export * from "./lib/cn"
+export * from "./lib/size"
 export * from "./lib/create-strict-context"
 export * from "./lib/use-controllable-state"
 export { controlButtonVariants, controlBase, focusRing } from "./lib/variants"

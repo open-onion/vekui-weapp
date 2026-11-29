@@ -16,6 +16,7 @@ function transformContent(filePath: string, content: string) {
   if (filePath.startsWith("components/ui/")) {
     const transformed = content
       .replaceAll("../lib/cn", "../../lib/cn")
+      .replaceAll("../lib/size", "../../lib/size")
       .replaceAll("../lib/variants", "../../lib/variants")
       .replaceAll("../lib/use-controllable-state", "../../lib/use-controllable-state")
       .replaceAll("../lib/create-strict-context", "../../lib/create-strict-context")
@@ -26,7 +27,9 @@ function transformContent(filePath: string, content: string) {
       .replaceAll("../primitives", "./primitives")
 
     if (filePath.startsWith("components/ui/primitives/")) {
-      return content.replaceAll("../lib/cn", "../../../lib/cn")
+      return content
+        .replaceAll("../lib/cn", "../../../lib/cn")
+        .replaceAll("../lib/size", "../../../lib/size")
     }
 
     return transformed

@@ -1,10 +1,11 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../lib/cn"
+import { BADGE_SIZE_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
 import { Text, type TextProps } from "../primitives"
 
 const badgeVariants = cva(
-  "inline-flex min-h-[40rpx] items-center rounded-full px-2 text-xs font-medium",
+  "inline-flex items-center rounded-full font-medium",
   {
     variants: {
       variant: {
@@ -20,8 +21,18 @@ const badgeVariants = cva(
   }
 )
 
-export type BadgeProps = TextProps & VariantProps<typeof badgeVariants>
+export type BadgeProps = TextProps &
+  VariantProps<typeof badgeVariants> & {
+    size?: VekuiSize
+  }
 
-export function Badge({ className, variant, ...props }: BadgeProps) {
-  return <Text className={cn(badgeVariants({ variant }), className)} {...props} />
+export function Badge({ className, size = "default", variant, ...props }: BadgeProps) {
+  const normalizedSize = normalizeSize(size)
+  return (
+    <Text
+      className={cn(badgeVariants({ variant }), BADGE_SIZE_CLASSES[normalizedSize], className)}
+      data-size={normalizedSize}
+      {...props}
+    />
+  )
 }

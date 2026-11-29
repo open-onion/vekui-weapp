@@ -26,6 +26,7 @@ function emitLayerPortals() {
 function upsertLayerPortal(id: string, node: React.ReactNode) {
   const idx = layerPortalEntries.findIndex((entry) => entry.id === id)
   if (idx >= 0) {
+    if (layerPortalEntries[idx]?.node === node) return
     layerPortalEntries[idx] = { id, node }
   } else {
     layerPortalEntries.push({ id, node })
@@ -39,18 +40,110 @@ function removeLayerPortal(id: string) {
   emitLayerPortals()
 }
 
+export function hasLayerHost() {
+  return layerHostCount > 0
+}
+
+export type AnchorRect = {
+  bottom: number
+  height: number
+  left: number
+  right: number
+  top: number
+  width: number
+}
+
+export function getViewportSize(): { height: number; width: number } {
+  const g = globalThis as {
+    innerHeight?: number
+    innerWidth?: number
+    wx?: {
+      getSystemInfoSync?: () => { windowHeight?: number; windowWidth?: number }
+      getWindowInfo?: () => { windowHeight?: number; windowWidth?: number }
+    }
+  }
+  try {
+    const info = g.wx?.getWindowInfo?.() ?? g.wx?.getSystemInfoSync?.()
+    if (info?.windowWidth && info?.windowHeight) {
+      return { width: info.windowWidth, height: info.windowHeight }
+    }
+  } catch {
+    // Fallback to browser window dimensions below.
+  }
+  if (typeof g.innerWidth === "number" && typeof g.innerHeight === "number") {
+    return { width: g.innerWidth, height: g.innerHeight }
+  }
+  return { width: 375, height: 667 }
+}
+
+export function measureAnchorRect(id: string, callback: (rect: AnchorRect | null) => void) {
+  const g = globalThis as {
+    document?: { getElementById?: (elId: string) => { getBoundingClientRect?: () => AnchorRect } | null }
+    wx?: {
+      createSelectorQuery?: () => {
+        select: (selector: string) => {
+          boundingClientRect: (cb: (rect: AnchorRect | null) => void) => { exec: () => void }
+        }
+      }
+    }
+  }
+  try {
+    if (typeof g.wx?.createSelectorQuery === "function") {
+      g.wx
+        .createSelectorQuery()
+        .select(`#${id}`)
+        .boundingClientRect((rect) => {
+          if (rect && typeof rect.top === "number") {
+            callback(rect)
+          } else {
+            callback(null)
+          }
+        })
+        .exec()
+      return
+    }
+  } catch {
+    // Fallback to DOM measurement in H5.
+  }
+  try {
+    const el = g.document?.getElementById?.(id)
+    const rect = el?.getBoundingClientRect?.()
+    if (rect && typeof rect.top === "number") {
+      callback({
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        left: rect.left,
+        width: rect.width,
+        height: rect.height
+      })
+      return
+    }
+  } catch {
+    // Ignore measurement errors in test environments.
+  }
+  callback(null)
+}
+
 function LayerPortalBridge({ node }: { node: React.ReactNode }) {
   const id = React.useId()
 
   React.useEffect(() => {
     upsertLayerPortal(id, node)
-  })
+  }, [id, node])
 
   React.useEffect(() => {
     return () => removeLayerPortal(id)
   }, [id])
 
   return null
+}
+
+export function LayerPortal({ children }: { children: React.ReactNode }) {
+  if (layerHostCount > 0) {
+    return <LayerPortalBridge node={children} />
+  }
+  return <>{children}</>
 }
 
 export function LayerHost() {
@@ -66,14 +159,12 @@ export function LayerHost() {
     }
   }, [])
 
-  if (entries.length === 0) return null
-
   return (
-    <>
+    <Box className="fixed left-0 top-0 z-[900] h-0 w-0" data-slot="layer-host">
       {entries.map((entry) => (
         <React.Fragment key={entry.id}>{entry.node}</React.Fragment>
       ))}
-    </>
+    </Box>
   )
 }
 
@@ -158,7 +249,7 @@ function LayerRoot({
 
   const element = (
     <Box
-      className={cn("fixed inset-0 z-[900] flex h-screen w-screen", getLayerSideClass(side), className)}
+      className={cn("box-border fixed inset-0 z-[900] flex h-full w-full", getLayerSideClass(side), className)}
       catchMove={true}
       data-animated={animated ? "true" : "false"}
       data-side={side}
@@ -187,8 +278,17 @@ function LayerBackdrop({
   dismissible = true,
   onClick,
   onDismiss,
+  style,
   ...props
 }: LayerBackdropProps) {
+  const mergedStyle = {
+    top: "-2px",
+    right: "-2px",
+    bottom: "-2px",
+    left: "-2px",
+    ...(typeof style === "object" ? style : {})
+  }
+
   return (
     <Pressable
       className={cn(
@@ -199,12 +299,14 @@ function LayerBackdrop({
       catchMove={true}
       data-dismissible={dismissible ? "true" : "false"}
       data-slot="layer-backdrop"
+      hoverClass="none"
       onClick={(event) => {
         onClick?.(event)
         if (dismissible) {
           onDismiss?.()
         }
       }}
+      style={mergedStyle}
       {...props}
     />
   )

@@ -10,6 +10,7 @@ export type ImageProps = React.ComponentProps<typeof TaroImage> & {
   fallbackClassName?: string
   fallbackText?: string
   rounded?: boolean
+  status?: "normal" | "empty" | "error"
 }
 
 export function Image({
@@ -21,28 +22,34 @@ export function Image({
   onError,
   onLoad,
   rounded = true,
+  status,
   ...props
 }: ImageProps) {
   const [failed, setFailed] = React.useState(false)
 
   React.useEffect(() => {
     setFailed(false)
-  }, [props.src])
+  }, [props.src, status])
 
-  if (!props.src || failed) {
-    const state = failed ? "error" : "empty"
+  const isError = status === "error" || failed
+  const isEmpty = status === "empty" || !props.src
+
+  if (isError || isEmpty) {
+    const state = isError ? "error" : "empty"
     return (
       <Box
         className={cn(
-          "flex min-h-[160rpx] w-full flex-col items-center justify-center gap-1.5 border border-dashed border-border bg-muted/60 px-3 py-4 text-muted-foreground",
+          "box-border flex min-h-[160rpx] w-full flex-col items-center justify-center gap-1.5 border border-dashed border-border bg-muted/60 px-3 py-4 text-muted-foreground",
           rounded && "rounded-md",
           fallbackClassName,
           className
         )}
         data-state={state}
       >
-        <Icon name={failed ? "alert-circle" : "image"} size="lg" tone="muted" />
-        <Text className="text-xs text-muted-foreground">{failed ? errorText : fallbackText}</Text>
+        <Icon name={isError ? "alert-circle" : "image"} size="lg" tone={isError ? "destructive" : "muted"} />
+        <Text className={cn("text-xs", isError ? "text-destructive" : "text-muted-foreground")}>
+          {isError ? errorText : fallbackText}
+        </Text>
       </Box>
     )
   }

@@ -1,5 +1,6 @@
 import { cn } from "../lib/cn"
 import { composeEventHandlers } from "../lib/compose-event-handlers"
+import { CHECK_CONTROL_SIZE_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, Text, type PressableProps } from "../primitives"
 import { Icon } from "./icon"
@@ -10,6 +11,7 @@ export type CheckboxProps = PressableProps & {
   invalid?: boolean
   label?: React.ReactNode
   onCheckedChange?: (checked: boolean) => void
+  size?: VekuiSize
 }
 
 export function Checkbox({
@@ -21,6 +23,7 @@ export function Checkbox({
   label,
   onCheckedChange,
   onClick,
+  size = "default",
   ...props
 }: CheckboxProps) {
   const [currentChecked, setChecked] = useControllableState({
@@ -28,19 +31,21 @@ export function Checkbox({
     defaultValue: defaultChecked,
     onChange: onCheckedChange
   })
+  const normalizedSize = normalizeSize(size)
 
   return (
     <Pressable
       className={cn(
         label
           ? "flex min-h-[56rpx] flex-row items-center gap-2 py-1"
-          : "flex size-[32rpx] items-center justify-center rounded border border-input",
+          : cn("flex items-center justify-center rounded border border-input", CHECK_CONTROL_SIZE_CLASSES[normalizedSize]),
         !label && currentChecked && "border-primary bg-primary",
         invalid && "border-destructive",
         className
       )}
       data-disabled={disabled ? "true" : undefined}
       data-invalid={invalid ? "true" : undefined}
+      data-size={normalizedSize}
       data-state={currentChecked ? "checked" : "unchecked"}
       disabled={disabled}
       onClick={composeEventHandlers(onClick, () => setChecked(!currentChecked))}
@@ -50,7 +55,8 @@ export function Checkbox({
         <>
           <Box
             className={cn(
-              "flex size-[32rpx] shrink-0 items-center justify-center rounded border border-input",
+              "flex shrink-0 items-center justify-center rounded border border-input",
+              CHECK_CONTROL_SIZE_CLASSES[normalizedSize],
               currentChecked && "border-primary bg-primary",
               invalid && "border-destructive"
             )}
@@ -58,7 +64,7 @@ export function Checkbox({
           >
             {currentChecked ? <Icon name="check" size="xs" tone="primary-foreground" /> : null}
           </Box>
-          <Text className={cn("text-xs", disabled ? "text-muted-foreground" : "text-foreground")}>{label}</Text>
+          <Text className={cn(TEXT_SIZE_CLASSES[normalizedSize], disabled ? "text-muted-foreground" : "text-foreground")}>{label}</Text>
         </>
       ) : currentChecked ? (
         <Icon name="check" size="xs" tone="primary-foreground" />

@@ -220,7 +220,11 @@ export function ToastViewport({ children, className, style, topOffset, ...props 
 
   return (
     <Box
-      className={cn("fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] flex flex-col gap-2", className)}
+      className={cn(
+        "fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] flex flex-col gap-2",
+        items.length === 0 && !children && "h-0 overflow-hidden",
+        className
+      )}
       data-count={items.length}
       style={mergedStyle}
       {...props}

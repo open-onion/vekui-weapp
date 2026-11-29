@@ -155,6 +155,7 @@ const titleOverrides: Record<string, string> = {
 const dependencyOverrides: Record<string, string[]> = {
   "action-sheet": ["layer", "state"],
   "activity-indicator": ["spinner", "primitives", "state"],
+  alert: ["icon", "primitives", "utils"],
   "alert-dialog": ["button", "layer", "state", "primitives"],
   button: ["icon", "primitives", "utils"],
   calendar: ["icon", "primitives", "state"],
@@ -168,7 +169,7 @@ const dependencyOverrides: Record<string, string[]> = {
   direction: ["primitives"],
   dialog: ["button", "layer", "state", "primitives"],
   "context-menu": ["primitives", "state"],
-  "dropdown-menu": ["primitives", "state"],
+  "dropdown-menu": ["layer", "primitives", "state"],
   drawer: ["sheet"],
   icon: ["primitives", "utils"],
   image: ["icon", "primitives", "state"],
@@ -177,13 +178,16 @@ const dependencyOverrides: Record<string, string[]> = {
   "input-otp": ["primitives", "state"],
   kbd: ["primitives"],
   "load-more": ["icon", "spinner", "primitives", "state"],
+  loading: ["icon", "primitives"],
   "float-layout": ["layer", "state", "primitives"],
   message: ["icon", "primitives", "state"],
   modal: ["layer", "state", "primitives"],
   menubar: ["primitives", "state"],
   "navigation-menu": ["primitives", "state"],
+  "notice-bar": ["icon", "primitives"],
   pagination: ["button", "primitives", "state"],
   picker: ["icon", "layer", "primitives", "state"],
+  popover: ["layer", "primitives", "state"],
   range: ["primitives", "state"],
   rate: ["icon", "primitives", "state"],
   resizable: ["primitives", "state"],
@@ -272,6 +276,11 @@ export const registryItems: RegistryItem[] = [
       {
         path: "lib/cn.ts",
         source: "packages/ui/src/lib/cn.ts",
+        type: "registry:lib"
+      },
+      {
+        path: "lib/size.ts",
+        source: "packages/ui/src/lib/size.ts",
         type: "registry:lib"
       }
     ]

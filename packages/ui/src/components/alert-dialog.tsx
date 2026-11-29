@@ -57,7 +57,7 @@ function AlertDialogContent({ className, children, ...props }: AlertDialogConten
     <Layer.Root side="center">
       <Layer.Backdrop onClick={() => context.setOpen(false)} />
       <Layer.Content className={cn("p-4", className)} side="center" {...props}>
-        {children}
+        <AlertDialogProvider value={context}>{children}</AlertDialogProvider>
       </Layer.Content>
     </Layer.Root>
   )

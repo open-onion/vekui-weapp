@@ -2,6 +2,7 @@ import { Image as TaroImage } from "../primitives/taro"
 import * as React from "react"
 
 import { cn } from "../lib/cn"
+import { AVATAR_SIZE_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
 import { Box, Text, type BoxProps, type TextProps } from "../primitives"
 
 export type AvatarState = "image" | "fallback"
@@ -11,16 +12,20 @@ export function getAvatarState({ src }: { src?: string }): AvatarState {
 }
 
 export type AvatarProps = BoxProps & {
+  size?: VekuiSize
   src?: string
 }
 
-export function Avatar({ className, src, ...props }: AvatarProps) {
+export function Avatar({ className, size = "default", src, ...props }: AvatarProps) {
+  const normalizedSize = normalizeSize(size)
   return (
     <Box
       className={cn(
-        "relative flex h-[64rpx] w-[64rpx] items-center justify-center overflow-hidden rounded-full bg-muted text-muted-foreground",
+        "relative flex items-center justify-center overflow-hidden rounded-full bg-muted text-muted-foreground",
+        AVATAR_SIZE_CLASSES[normalizedSize],
         className
       )}
+      data-size={normalizedSize}
       data-state={getAvatarState({ src })}
       {...props}
     />

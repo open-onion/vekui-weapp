@@ -47,7 +47,7 @@ function ModalContent({ className, children, ...props }: ModalContentProps) {
     <Layer.Root side="center">
       <Layer.Backdrop onClick={() => context.setOpen(false)} />
       <Layer.Content className={cn("p-4", className)} side="center" {...props}>
-        {children}
+        <ModalProvider value={context}>{children}</ModalProvider>
       </Layer.Content>
     </Layer.Root>
   )
@@ -56,13 +56,13 @@ function ModalContent({ className, children, ...props }: ModalContentProps) {
 export type ModalTitleProps = TextProps
 
 function ModalTitle({ className, ...props }: ModalTitleProps) {
-  return <Text className={cn("block text-lg font-semibold text-foreground", className)} {...props} />
+  return <Text className={cn("block text-base font-semibold text-foreground", className)} {...props} />
 }
 
 export type ModalDescriptionProps = TextProps
 
 function ModalDescription({ className, ...props }: ModalDescriptionProps) {
-  return <Text className={cn("mt-1 block text-sm text-muted-foreground", className)} {...props} />
+  return <Text className={cn("mt-1 block text-xs text-muted-foreground", className)} {...props} />
 }
 
 export type ModalActionProps = PressableProps
@@ -70,7 +70,7 @@ export type ModalActionProps = PressableProps
 function ModalAction({ className, ...props }: ModalActionProps) {
   return (
     <Pressable
-      className={cn("flex min-h-[88rpx] flex-1 items-center justify-center rounded-md bg-primary px-3", className)}
+      className={cn("flex min-h-[64rpx] flex-1 items-center justify-center rounded-full bg-primary px-3 text-xs text-primary-foreground", className)}
       {...props}
     />
   )
@@ -80,7 +80,7 @@ function ModalClose({ className, onClick, ...props }: ModalActionProps) {
   const context = useModalContext()
   return (
     <Pressable
-      className={cn("flex min-h-[88rpx] flex-1 items-center justify-center rounded-md bg-secondary px-3", className)}
+      className={cn("flex min-h-[64rpx] flex-1 items-center justify-center rounded-full bg-secondary px-3 text-xs text-secondary-foreground", className)}
       onClick={(event) => {
         onClick?.(event)
         context.setOpen(false)

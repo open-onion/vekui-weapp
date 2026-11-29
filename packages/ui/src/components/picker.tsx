@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "../lib/cn"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, Text, type BoxProps } from "../primitives"
 import { Layer, useLayerZIndex } from "../primitives/layer"
@@ -23,6 +24,7 @@ export type PickerProps = Omit<BoxProps, "onChange"> & {
   open?: boolean
   options?: PickerOption[]
   placeholder?: string
+  size?: VekuiSize
   title?: string
   value?: string
 }
@@ -44,10 +46,12 @@ export function Picker({
   open,
   options = [],
   placeholder = "请选择",
+  size = "default",
   title,
   value,
   ...props
 }: PickerProps) {
+  const normalizedSize = normalizeSize(size)
   const [currentValue, setValue] = useControllableState({
     value,
     defaultValue,
@@ -93,8 +97,13 @@ export function Picker({
         }}
       >
         {children ?? (
-          <PickerTrigger>
-            <Text className={cn("text-xs", currentValue ? "text-foreground" : "text-muted-foreground")}>
+          <PickerTrigger size={normalizedSize}>
+            <Text
+              className={cn(
+                TEXT_SIZE_CLASSES[normalizedSize],
+                currentValue ? "text-foreground" : "text-muted-foreground"
+              )}
+            >
               {getPickerLabel(options, currentValue, placeholder)}
             </Text>
             <Icon name="chevron-down" size="xs" tone="muted" />
@@ -143,12 +152,20 @@ export function Picker({
   )
 }
 
-export type PickerTriggerProps = BoxProps
+export type PickerTriggerProps = BoxProps & {
+  size?: VekuiSize
+}
 
-export function PickerTrigger({ className, ...props }: PickerTriggerProps) {
+export function PickerTrigger({ className, size = "default", ...props }: PickerTriggerProps) {
+  const normalizedSize = normalizeSize(size)
   return (
     <Box
-      className={cn("flex min-h-[72rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-2.5", className)}
+      className={cn(
+        "flex flex-row items-center justify-between rounded-md border border-input bg-background",
+        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],
+        className
+      )}
+      data-size={normalizedSize}
       {...props}
     />
   )

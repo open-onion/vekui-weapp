@@ -1,4 +1,5 @@
 import { cn } from "../lib/cn"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Pressable, type PressableProps } from "../primitives"
 
@@ -12,6 +13,7 @@ export type ToggleProps = PressableProps & {
   pressed?: boolean
   defaultPressed?: boolean
   onPressedChange?: (pressed: boolean) => void
+  size?: VekuiSize
 }
 
 export function Toggle({
@@ -19,6 +21,7 @@ export function Toggle({
   pressed,
   defaultPressed = false,
   onPressedChange,
+  size = "default",
   disabled,
   onClick,
   ...props
@@ -28,15 +31,18 @@ export function Toggle({
     defaultValue: defaultPressed,
     onChange: onPressedChange
   })
+  const normalizedSize = normalizeSize(size)
 
   return (
     <Pressable
       className={cn(
-        "inline-flex min-h-[72rpx] min-w-[72rpx] items-center justify-center rounded-md px-3 text-sm text-foreground",
+        "inline-flex items-center justify-center rounded-md text-foreground",
+        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],
         currentPressed && "bg-primary text-primary-foreground",
         className
       )}
       data-disabled={disabled ? "true" : undefined}
+      data-size={normalizedSize}
       data-state={getToggleState(currentPressed)}
       disabled={disabled}
       onClick={(event) => {

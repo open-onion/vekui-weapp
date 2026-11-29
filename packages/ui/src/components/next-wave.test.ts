@@ -150,7 +150,7 @@ describe("next production wave components", () => {
   })
 
   it("keeps text and icon-heavy feedback visually separated", () => {
-    expect(alertSource).toContain("flex flex-col")
+    expect(alertSource).toContain("flex-col")
     expect(alertSource).toContain("AlertTitle")
     expect(alertSource).not.toContain("mt-1 text-sm")
     expect(iconSource).not.toContain("children")

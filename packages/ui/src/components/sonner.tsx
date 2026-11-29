@@ -130,6 +130,7 @@ function SonnerToaster({ children, className, position = "top", style, topOffset
         position === "bottom"
           ? "bottom-[calc(env(safe-area-inset-bottom)+24rpx)]"
           : "top-[calc(env(safe-area-inset-top)+108rpx)]",
+        items.length === 0 && !children && "h-0 overflow-hidden",
         className
       )}
       data-count={items.length}

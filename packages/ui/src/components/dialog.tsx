@@ -54,7 +54,7 @@ function DialogContent({ className, children, ...props }: DialogContentProps) {
     <Layer.Root side="center">
       <Layer.Backdrop onClick={() => context.setOpen(false)} />
       <Layer.Content className={cn("p-4", className)} side="center" {...props}>
-        {children}
+        <DialogProvider value={context}>{children}</DialogProvider>
       </Layer.Content>
     </Layer.Root>
   )

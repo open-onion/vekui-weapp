@@ -1,19 +1,29 @@
 import { cn } from "../lib/cn"
+import { COMPONENT_ICON_SIZE, normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { Box, Text, type BoxProps } from "../primitives"
+import { Icon } from "./icon"
 
 export type LoadingProps = BoxProps & {
   label?: string
+  size?: VekuiSize
 }
 
-export function Loading({ className, label = "Loading", ...props }: LoadingProps) {
+export function Loading({ className, label = "Loading", size = "default", ...props }: LoadingProps) {
+  const normalizedSize = normalizeSize(size)
   return (
     <Box
-      className={cn("flex flex-row items-center justify-center gap-2 p-4", className)}
+      className={cn("flex flex-row items-center justify-center gap-1.5 p-2", className)}
       data-loading=""
+      data-size={normalizedSize}
       {...props}
     >
-      <Box className="size-[28rpx] animate-spin rounded-full border-2 border-muted border-t-primary" />
-      <Text className="text-sm text-muted-foreground">{label}</Text>
+      <Icon
+        className="vekui-spin animate-spin shrink-0"
+        name="loader-circle"
+        size={COMPONENT_ICON_SIZE[normalizedSize]}
+        tone="primary"
+      />
+      <Text className={cn("text-muted-foreground", TEXT_SIZE_CLASSES[normalizedSize])}>{label}</Text>
     </Box>
   )
 }

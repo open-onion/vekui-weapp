@@ -54,7 +54,7 @@ function SheetContent({ className, children, side: sideProp, ...props }: SheetCo
     <Layer.Root side={side}>
       <Layer.Backdrop onClick={() => context.setOpen(false)} />
       <Layer.Content className={cn("p-4", className)} side={side} {...props}>
-        {children}
+        <SheetProvider value={context}>{children}</SheetProvider>
       </Layer.Content>
     </Layer.Root>
   )
@@ -63,13 +63,13 @@ function SheetContent({ className, children, side: sideProp, ...props }: SheetCo
 export type SheetTitleProps = TextProps
 
 function SheetTitle({ className, ...props }: SheetTitleProps) {
-  return <Text className={cn("block text-lg font-semibold text-foreground", className)} {...props} />
+  return <Text className={cn("block text-base font-semibold text-foreground", className)} {...props} />
 }
 
 export type SheetDescriptionProps = TextProps
 
 function SheetDescription({ className, ...props }: SheetDescriptionProps) {
-  return <Text className={cn("mt-1 block text-sm text-muted-foreground", className)} {...props} />
+  return <Text className={cn("mt-1 block text-xs text-muted-foreground", className)} {...props} />
 }
 
 export type SheetCloseProps = PressableProps
@@ -78,7 +78,7 @@ function SheetClose({ className, onClick, ...props }: SheetCloseProps) {
   const context = useSheetContext()
   return (
     <Pressable
-      className={cn("flex min-h-[88rpx] flex-row items-center justify-center", className)}
+      className={cn("flex min-h-[64rpx] flex-row items-center justify-center rounded-full bg-secondary px-4 text-xs text-secondary-foreground", className)}
       onClick={(event) => {
         onClick?.(event)
         context.setOpen(false)
