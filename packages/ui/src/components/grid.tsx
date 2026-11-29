@@ -14,7 +14,7 @@ const gridColumnClasses: Record<GridColumns, string> = {
 const gridItemWidthClasses: Record<GridColumns, string> = {
   2: "w-[calc(50%-6rpx)]",
   3: "w-[calc(33.333%-8rpx)]",
-  4: "w-[calc(25%-9rpx)]"
+  4: "w-[calc(25%-10rpx)]"
 }
 
 const GridContext = React.createContext<GridColumns>(3)
