@@ -49,7 +49,7 @@ describe("Layer primitive", () => {
     expect(getProps(backdrop).catchMove).toBe(true)
     expect(getProps(content).catchMove).toBe(true)
     expect(getProps(content).className).toContain("vekui-layer-bottom")
-    expect(getProps(content).className).toContain("pb-[env(safe-area-inset-bottom)]")
+    expect(getProps(content).className).toContain("env(safe-area-inset-bottom)")
     expect(Layer.Root({ open: false })).toBeNull()
   })
 

@@ -430,3 +430,41 @@
 .ui-button[data-loading="true"].text-primary {
   color: var(--color-primary) !important;
 }
+
+@keyframes vekui-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vekui-spin {
+  animation: vekui-spin 0.85s linear infinite;
+}
+
+@keyframes vekui-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.vekui-pulse {
+  animation: vekui-pulse 1.5s ease-in-out infinite;
+}
+
+.vekui-pressable-hover {
+  opacity: var(--opacity-pressed);
+  transform: scale(0.985);
+}
+
+.vekui-transition {
+  transition-property: opacity, transform, background-color, border-color, color, width, margin;
+  transition-duration: var(--duration-default);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

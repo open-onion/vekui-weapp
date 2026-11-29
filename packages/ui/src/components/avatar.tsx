@@ -30,7 +30,13 @@ export function Avatar({ className, src, ...props }: AvatarProps) {
 export type AvatarImageProps = React.ComponentProps<typeof TaroImage>
 
 export function AvatarImage({ className, mode = "aspectFill", ...props }: AvatarImageProps) {
-  return <TaroImage className={cn("h-full w-full rounded-full bg-muted", className)} mode={mode} {...props} />
+  return (
+    <TaroImage
+      className={cn("absolute inset-0 z-10 h-full w-full rounded-full bg-muted", className)}
+      mode={mode}
+      {...props}
+    />
+  )
 }
 
 export type AvatarFallbackProps = TextProps
@@ -38,7 +44,10 @@ export type AvatarFallbackProps = TextProps
 export function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
   return (
     <Text
-      className={cn("rounded-full bg-muted text-sm font-medium text-muted-foreground", className)}
+      className={cn(
+        "flex h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground",
+        className
+      )}
       data-state="fallback"
       {...props}
     />

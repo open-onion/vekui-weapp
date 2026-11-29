@@ -96,8 +96,8 @@ describe("next production wave components", () => {
     expect(getProps(Avatar({ children: "A" }))["data-state"]).toBe("fallback")
     expect(getClassName(AvatarImage({ src: "avatar.png" }))).toContain("rounded-full")
     expect(getClassName(AvatarFallback({ children: "A" }))).toContain("bg-muted")
-    expect(getClassName(Image({ src: "image.png", mode: "aspectFill" }))).toContain("bg-muted")
-    expect(getClassName(Image({ src: "" }))).toContain("border-border")
+    expect(getRenderedProps(React.createElement(Image, { src: "image.png", mode: "aspectFill" }), "Image").className).toContain("bg-muted")
+    expect(getRenderedProps(React.createElement(Image, { src: "" }), "View").className).toContain("border-border")
     expect(getClassName(Fab({ children: "+" }))).toContain("fixed")
 
     for (const source of [avatarSource, imageSource]) {
@@ -112,7 +112,7 @@ describe("next production wave components", () => {
     expect(getRenderedProps(React.createElement(Message, { variant: "success" }), "View")["data-state"]).toBe("success")
     expect(getProps(NoticeBar({ variant: "warning" }))["data-state"]).toBe("warning")
     expect(formatCountdown(3661)).toBe("01:01:01")
-    expect(getProps(Countdown({ seconds: 90 }))["data-seconds"]).toBe(90)
+    expect(getRenderedProps(React.createElement(Countdown, { seconds: 90 }), "Text")["data-seconds"]).toBe(90)
   })
 
   it("keeps form and choice components touch-friendly", () => {

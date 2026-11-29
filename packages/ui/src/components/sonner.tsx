@@ -97,9 +97,10 @@ export const sonner = Object.assign(
 
 export type SonnerToasterProps = BoxProps & {
   position?: SonnerPosition
+  topOffset?: number
 }
 
-function SonnerToaster({ children, className, position = "top", ...props }: SonnerToasterProps) {
+function SonnerToaster({ children, className, position = "top", style, topOffset, ...props }: SonnerToasterProps) {
   const [items, setItems] = React.useState<SonnerItem[]>(() => [...sonnerItems])
 
   React.useEffect(() => {
@@ -109,15 +110,23 @@ function SonnerToaster({ children, className, position = "top", ...props }: Sonn
     }
   }, [])
 
+  const mergedStyle =
+    position === "top" && topOffset !== undefined
+      ? { top: `${topOffset}px`, ...(typeof style === "object" ? style : {}) }
+      : style
+
   return (
     <Box
       className={cn(
         "fixed left-4 right-4 z-[950] flex flex-col gap-2",
-        position === "bottom" ? "bottom-4 pb-[env(safe-area-inset-bottom)]" : "top-4",
+        position === "bottom"
+          ? "bottom-[calc(env(safe-area-inset-bottom)+24rpx)]"
+          : "top-[calc(env(safe-area-inset-top)+108rpx)]",
         className
       )}
       data-count={items.length}
       data-position={position}
+      style={mergedStyle}
       {...props}
     >
       {children ??

@@ -1,6 +1,7 @@
 import { cn } from "../lib/cn"
 import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 import { InputBase, type InputBaseProps } from "../primitives/input-base"
+import { Icon } from "./icon"
 
 export type CommandItemState = "selected" | "default"
 
@@ -23,10 +24,13 @@ export type CommandInputProps = InputBaseProps
 
 function CommandInput({ className, ...props }: CommandInputProps) {
   return (
-    <InputBase
-      className={cn("min-h-[88rpx] w-full border-b border-border bg-background px-3 text-base text-foreground", className)}
-      {...props}
-    />
+    <Box className="flex flex-row items-center gap-2 border-b border-border bg-background px-3">
+      <Icon name="search" size="xs" tone="muted" />
+      <InputBase
+        className={cn("h-[88rpx] min-w-0 flex-1 bg-transparent text-left text-sm text-foreground", className)}
+        {...props}
+      />
+    </Box>
   )
 }
 

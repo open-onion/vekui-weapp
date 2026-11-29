@@ -107,6 +107,7 @@ export type ToastProps = BoxProps & {
   open?: boolean
   title?: React.ReactNode
   tone?: ToastVariant
+  topOffset?: number
   variant?: ToastVariant
 }
 
@@ -117,14 +118,18 @@ export function Toast({
   duration = 0,
   onOpenChange,
   open,
+  style,
   title,
   tone,
+  topOffset,
   variant = "default",
   ...props
 }: ToastProps) {
   const visualVariant = tone ?? variant
   const isStructuredToast = title || description
   const currentOpen = open ?? Boolean(isStructuredToast)
+  const mergedStyle =
+    topOffset !== undefined ? { top: `${topOffset}px`, ...(typeof style === "object" ? style : {}) } : style
 
   React.useEffect(() => {
     if (!currentOpen || duration <= 0 || !onOpenChange) return
@@ -137,7 +142,7 @@ export function Toast({
   return (
     <Box
       className={cn(
-        "fixed left-4 right-4 top-4 z-[950] rounded-lg px-4 py-3 shadow-md vekui-layer-top",
+        "fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] rounded-lg px-4 py-3 shadow-md vekui-layer-top",
         isStructuredToast
           ? "border border-border bg-card text-card-foreground"
           : toastVariants[visualVariant],
@@ -147,6 +152,7 @@ export function Toast({
       )}
       data-state={isStructuredToast ? "open" : visualVariant}
       data-tone={visualVariant}
+      style={mergedStyle}
       {...props}
     >
       {isStructuredToast ? (
@@ -186,13 +192,20 @@ export function ToastDescription({ className, ...props }: ToastDescriptionProps)
   return <Text className={cn("mt-1 block text-xs opacity-80", className)} {...props} />
 }
 
-export function ToastViewport({ children, className, ...props }: BoxProps) {
+export type ToastViewportProps = BoxProps & {
+  topOffset?: number
+}
+
+export function ToastViewport({ children, className, style, topOffset, ...props }: ToastViewportProps) {
   const items = useToastQueue()
+  const mergedStyle =
+    topOffset !== undefined ? { top: `${topOffset}px`, ...(typeof style === "object" ? style : {}) } : style
 
   return (
     <Box
-      className={cn("fixed left-4 right-4 top-4 z-[950] flex flex-col gap-2", className)}
+      className={cn("fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] flex flex-col gap-2", className)}
       data-count={items.length}
+      style={mergedStyle}
       {...props}
     >
       {children ??

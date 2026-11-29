@@ -36,7 +36,7 @@ export function Switch({
     >
       <Box
         className={cn(
-          "size-[48rpx] rounded-full bg-background transition-[margin]",
+          "vekui-transition size-[48rpx] rounded-full bg-background transition-[margin]",
           currentChecked && "ml-[40rpx]"
         )}
       />

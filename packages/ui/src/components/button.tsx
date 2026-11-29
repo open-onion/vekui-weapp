@@ -47,7 +47,8 @@ export function Button({
       data-disabled={disabled ? "true" : undefined}
       data-loading={loading ? "true" : undefined}
       formType={unavailable ? undefined : formType}
-      hoverClass="none"
+      hoverClass={unavailable ? "none" : "vekui-pressable-hover"}
+      hoverStayTime={70}
       onClick={(event) => {
         if (unavailable) return
 
@@ -58,7 +59,7 @@ export function Button({
     >
       {loading ? (
         <TaroView
-          className="size-[32rpx] shrink-0 animate-spin rounded-full border-[4rpx] border-current border-t-transparent"
+          className="vekui-spin size-[32rpx] shrink-0 animate-spin rounded-full border-[4rpx] border-current border-t-transparent"
           data-slot="button-spinner"
         />
       ) : null}

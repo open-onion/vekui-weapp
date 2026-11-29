@@ -1,5 +1,6 @@
 import { cn } from "../lib/cn"
 import { Box, Text, type BoxProps } from "../primitives"
+import { Icon } from "./icon"
 import { Spinner } from "./spinner"
 
 export type LoadMoreStatus = "idle" | "loading" | "done" | "error"
@@ -27,6 +28,9 @@ export function LoadMore({ className, status = "idle", children, ...props }: Loa
       {...props}
     >
       {status === "loading" ? <Spinner className="size-[32rpx]" /> : null}
+      {status === "idle" ? <Icon name="chevron-down" size="xs" tone="muted" /> : null}
+      {status === "done" ? <Icon name="check-circle" size="xs" tone="muted" /> : null}
+      {status === "error" ? <Icon name="refresh-cw" size="xs" tone="destructive" /> : null}
       <Text className={cn("text-sm", status === "error" ? "text-destructive" : "text-muted-foreground")}>
         {children ?? getLoadMoreText(status)}
       </Text>

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { create } from "react-test-renderer"
+import { act, create } from "react-test-renderer"
 import { describe, expect, it, vi } from "vitest"
 
 import source from "./select.tsx?raw"
@@ -13,36 +13,45 @@ describe("Select", () => {
     { label: "Gamma", value: "g" }
   ]
 
-  it("maps value API to native selector state and selected label", () => {
+  it("maps value API to custom bottom sheet and confirms selection", () => {
     const onValueChange = vi.fn()
-    const tree = create(<Select onValueChange={onValueChange} options={options} value="b" />)
-    const element = findByHostType(tree.root, "Picker")
+    let tree!: ReturnType<typeof create>
+    act(() => {
+      tree = create(<Select defaultOpen onValueChange={onValueChange} options={options} value="b" />)
+    })
+    const element = findByHostType(tree.root, "View")
 
     expect(getSelectLabel(options, "b")).toBe("Beta")
     expect(getSelectLabel(options, undefined, "Choose one")).toBe("Choose one")
     expect(element.props["data-state"]).toBe("selected")
-    expect(element.props.mode).toBe("selector")
-    expect(element.props.range).toEqual(["Alpha", "Beta", "Gamma"])
-    expect(element.props.value).toBe(1)
 
-    element.props.onChange?.({ detail: { value: 2 } })
+    const gammaOption = tree.root.findAll(
+      (node) => node.type === ("View" as React.ElementType) && node.props["data-state"] === "default"
+    )[1]!
+    act(() => {
+      gammaOption.props.onClick?.({})
+    })
+
+    const confirm = tree.root.find((node) => node.props["data-role"] === "select-confirm")
+    act(() => {
+      confirm.props.onClick?.({})
+    })
     expect(onValueChange).toHaveBeenCalledWith("g")
   })
 
   it("reflects placeholder, disabled, invalid, and tokenized trigger state", () => {
     const tree = create(<Select disabled invalid options={options} placeholder="Pick an option" />)
-    const element = findByHostType(tree.root, "Picker")
+    const element = findByHostType(tree.root, "View")
 
     expect(element.props["data-state"]).toBe("placeholder")
     expect(element.props["data-disabled"]).toBe("true")
     expect(element.props["data-invalid"]).toBe("true")
-    expect(element.props.disabled).toBe(true)
     expect(element.props["aria-disabled"]).toBe("true")
     expect(String(element.props.className)).toContain("opacity-70")
     expect(getClassName(SelectTrigger({ disabled: true, invalid: true }))).toContain("bg-muted")
     expect(SelectTrigger({ disabled: true }).props["data-disabled"]).toBe("true")
     expect(getClassName(SelectTrigger({}))).toContain("border-input")
-    expect(source).toContain("../primitives/taro")
+    expect(source).toContain("../primitives/layer")
     expectMiniProgramSafeSource(source)
   })
 })

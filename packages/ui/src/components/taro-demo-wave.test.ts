@@ -69,7 +69,7 @@ describe("Taro-style demo wave components", () => {
     expect(getPickerLabel([{ label: "Alpha", value: "a" }], "a")).toBe("Alpha")
     expect(
       create(React.createElement(Picker, { options: [{ label: "Alpha", value: "a" }], value: "a" }))
-        .root.findByType("Picker" as React.ElementType)
+        .root.findAllByType("View" as React.ElementType)[0]!
         .props["data-state"]
     ).toBe("selected")
     expect(getProps(Indexes({ sections: [{ key: "A", title: "A", items: [] }] }))["data-count"]).toBe(1)

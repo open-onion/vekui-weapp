@@ -171,7 +171,11 @@ export function Message({
   )
 }
 
-export function MessageHost({ className, ...props }: BoxProps) {
+export type MessageHostProps = BoxProps & {
+  topOffset?: number
+}
+
+export function MessageHost({ className, style, topOffset, ...props }: MessageHostProps) {
   const [items, setItems] = React.useState<MessageItem[]>(() => [...messageItems])
 
   React.useEffect(() => {
@@ -183,8 +187,15 @@ export function MessageHost({ className, ...props }: BoxProps) {
 
   if (items.length === 0) return null
 
+  const mergedStyle =
+    topOffset !== undefined ? { top: `${topOffset}px`, ...(typeof style === "object" ? style : {}) } : style
+
   return (
-    <Box className={cn("fixed left-4 right-4 top-4 z-[950] flex flex-col gap-2", className)} {...props}>
+    <Box
+      className={cn("fixed left-4 right-4 top-[calc(env(safe-area-inset-top)+108rpx)] z-[950] flex flex-col gap-2", className)}
+      style={mergedStyle}
+      {...props}
+    >
       {items.map((item) => (
         <Message
           closable={true}

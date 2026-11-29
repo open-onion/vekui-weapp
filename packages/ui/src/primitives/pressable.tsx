@@ -10,15 +10,19 @@ export type PressableProps = React.ComponentProps<typeof View> & {
 export function Pressable({
   className,
   disabled,
+  hoverClass,
+  hoverStayTime = 70,
   onClick,
   ...props
 }: PressableProps) {
   return (
     <View
       {...props}
-      className={cn(disabled && "opacity-70", className)}
+      className={cn("vekui-transition", disabled && "opacity-70", className)}
       aria-disabled={disabled ? "true" : undefined}
       data-disabled={disabled ? "true" : undefined}
+      hoverClass={disabled ? "none" : (hoverClass ?? "vekui-pressable-hover")}
+      hoverStayTime={hoverStayTime}
       onClick={disabled ? undefined : onClick}
     />
   )

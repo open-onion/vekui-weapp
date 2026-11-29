@@ -165,15 +165,23 @@ function LayerContent({
         side === "bottom" &&
           cn(
             "w-full rounded-t-2xl border-t border-border",
-            safeArea && "pb-[env(safe-area-inset-bottom)]"
+            safeArea && "pb-[calc(env(safe-area-inset-bottom)+16rpx)]"
           ),
         side === "top" &&
           cn(
             "w-full rounded-b-2xl border-b border-border",
-            safeArea && "pt-[env(safe-area-inset-top)]"
+            safeArea && "pt-[calc(env(safe-area-inset-top)+96rpx)]"
           ),
-        side === "left" && "h-full w-[80vw] border-r border-border",
-        side === "right" && "h-full w-[80vw] border-l border-border",
+        side === "left" &&
+          cn(
+            "h-full w-[80vw] border-r border-border",
+            safeArea && "pt-[calc(env(safe-area-inset-top)+96rpx)] pb-[calc(env(safe-area-inset-bottom)+24rpx)]"
+          ),
+        side === "right" &&
+          cn(
+            "h-full w-[80vw] border-l border-border",
+            safeArea && "pt-[calc(env(safe-area-inset-top)+96rpx)] pb-[calc(env(safe-area-inset-bottom)+24rpx)]"
+          ),
         className
       )}
       catchMove={true}

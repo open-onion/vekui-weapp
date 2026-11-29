@@ -1,23 +1,29 @@
 import * as React from "react"
-import { Picker as TaroPicker } from "../primitives/taro"
 
 import { cn } from "../lib/cn"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Text, type BoxProps } from "../primitives"
+import { Box, Pressable, Text, type BoxProps } from "../primitives"
+import { Layer, useLayerZIndex } from "../primitives/layer"
+import { ScrollView } from "../primitives/taro"
+import { Icon } from "./icon"
 
 export type PickerOption = {
   label: string
   value: string
 }
 
-export type PickerProps = Omit<React.ComponentProps<typeof TaroPicker>, "mode" | "onChange" | "range" | "value"> & {
+export type PickerProps = Omit<BoxProps, "onChange"> & {
+  defaultOpen?: boolean
   defaultValue?: string
   disabled?: boolean
   invalid?: boolean
   onChange?: (event: { detail: { value: number | string } }) => void
+  onOpenChange?: (open: boolean) => void
   onValueChange?: (value: string) => void
+  open?: boolean
   options?: PickerOption[]
   placeholder?: string
+  title?: string
   value?: string
 }
 
@@ -28,13 +34,17 @@ export function getPickerLabel(options: PickerOption[], value?: string, placehol
 export function Picker({
   children,
   className,
+  defaultOpen = false,
   defaultValue = "",
   disabled,
   invalid,
   onChange,
+  onOpenChange,
   onValueChange,
+  open,
   options = [],
-  placeholder,
+  placeholder = "请选择",
+  title,
   value,
   ...props
 }: PickerProps) {
@@ -43,33 +53,93 @@ export function Picker({
     defaultValue,
     onChange: onValueChange
   })
-  const selectedIndex = Math.max(0, options.findIndex((option) => option.value === currentValue))
+  const [currentOpen, setOpen] = useControllableState({
+    value: open,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange
+  })
+  const [draftValue, setDraftValue] = React.useState(currentValue)
+  const zIndex = useLayerZIndex(currentOpen)
+
+  React.useEffect(() => {
+    if (currentOpen) {
+      setDraftValue(currentValue || options[0]?.value || "")
+    }
+  }, [currentOpen, currentValue])
+
+  const handleConfirm = () => {
+    const nextValue = draftValue || options[0]?.value || ""
+    const nextIndex = Math.max(
+      0,
+      options.findIndex((option) => option.value === nextValue)
+    )
+    onChange?.({ detail: { value: nextIndex } })
+    setValue(nextValue)
+    setOpen(false)
+  }
+
   return (
-    <TaroPicker
+    <Box
       className={cn(disabled && "opacity-70", className)}
       data-disabled={disabled ? "true" : undefined}
       data-invalid={invalid ? "true" : undefined}
       data-state={currentValue ? "selected" : "placeholder"}
-      disabled={disabled}
-      mode="selector"
-      onChange={(event) => {
-        const nextIndex = Number(event.detail.value)
-        const nextValue = options[nextIndex]?.value ?? ""
-        onChange?.({ detail: { value: event.detail.value } })
-        setValue(nextValue)
-      }}
-      range={options.map((option) => option.label)}
-      value={selectedIndex}
       {...props}
     >
-      {children ?? (
-        <PickerTrigger>
-          <Text className={cn("text-sm", currentValue ? "text-foreground" : "text-muted-foreground")}>
-            {getPickerLabel(options, currentValue, placeholder)}
-          </Text>
-        </PickerTrigger>
-      )}
-    </TaroPicker>
+      <Pressable
+        disabled={disabled}
+        onClick={() => {
+          if (!disabled) setOpen(true)
+        }}
+      >
+        {children ?? (
+          <PickerTrigger>
+            <Text className={cn("text-sm", currentValue ? "text-foreground" : "text-muted-foreground")}>
+              {getPickerLabel(options, currentValue, placeholder)}
+            </Text>
+            <Icon name="chevron-down" size="xs" tone="muted" />
+          </PickerTrigger>
+        )}
+      </Pressable>
+
+      <Layer.Root open={currentOpen} side="bottom" zIndex={zIndex}>
+        <Layer.Backdrop onDismiss={() => setOpen(false)} />
+        <Layer.Content className="overflow-hidden bg-popover" safeArea side="bottom" zIndex={zIndex + 10}>
+          <Box className="flex flex-row items-center justify-between border-b border-border px-4 py-3">
+            <Pressable className="px-1 py-0.5" data-role="picker-cancel" onClick={() => setOpen(false)}>
+              <Text className="text-sm text-muted-foreground">取消</Text>
+            </Pressable>
+            <Text className="text-sm font-semibold text-foreground">{title ?? placeholder}</Text>
+            <Pressable className="px-1 py-0.5" data-role="picker-confirm" onClick={handleConfirm}>
+              <Text className="text-sm font-medium text-primary">确定</Text>
+            </Pressable>
+          </Box>
+          <ScrollView className="max-h-[56vh] px-3 py-2" scrollY>
+            <Box className="flex flex-col gap-1">
+              {options.map((option) => {
+                const selected = draftValue === option.value
+                return (
+                  <Pressable
+                    className={cn(
+                      "flex min-h-[88rpx] flex-row items-center justify-between rounded-lg px-3 py-2.5",
+                      selected ? "bg-secondary" : "bg-transparent"
+                    )}
+                    data-state={selected ? "selected" : "default"}
+                    key={option.value}
+                    onClick={() => setDraftValue(option.value)}
+                  >
+                    <Text className={cn("text-sm", selected ? "font-medium text-primary" : "text-foreground")}>
+                      {option.label}
+                    </Text>
+                    {selected ? <Icon name="check" size="sm" tone="primary" /> : null}
+                  </Pressable>
+                )
+              })}
+            </Box>
+          </ScrollView>
+        </Layer.Content>
+      </Layer.Root>
+    </Box>
   )
 }
 

@@ -18,7 +18,7 @@ export function Progress({ className, value = 0, ...props }: ProgressProps) {
       data-value={currentValue}
       {...props}
     >
-      <Box className="h-full rounded-full bg-primary" style={{ width: `${currentValue}%` }} />
+      <Box className="vekui-transition h-full rounded-full bg-primary" style={{ width: `${currentValue}%` }} />
     </Box>
   )
 }
