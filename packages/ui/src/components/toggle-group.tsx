@@ -1,8 +1,8 @@
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
-import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
+import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 
 export type ToggleGroupState = "on" | "off"
 
@@ -61,17 +61,18 @@ export type ToggleGroupItemProps = PressableProps & {
   value: string
 }
 
-function ToggleGroupItem({ className, value, onClick, ...props }: ToggleGroupItemProps) {
+function ToggleGroupItem({ children, className, value, onClick, ...props }: ToggleGroupItemProps) {
   const context = useToggleGroupContext()
   const state = getToggleGroupState(value, context.value)
   const normalizedSize = normalizeSize(context.size)
+  const active = state === "on"
 
   return (
     <Pressable
       className={cn(
         "flex items-center justify-center text-foreground",
         CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],
-        state === "on" && "bg-primary text-primary-foreground",
+        active && "bg-primary text-primary-foreground",
         className
       )}
       data-size={normalizedSize}
@@ -81,7 +82,20 @@ function ToggleGroupItem({ className, value, onClick, ...props }: ToggleGroupIte
         context.setValue(value)
       }}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text
+          className={cn(
+            TEXT_SIZE_CLASSES[normalizedSize],
+            active ? "text-primary-foreground" : "text-foreground"
+          )}
+        >
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   )
 }
 

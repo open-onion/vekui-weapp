@@ -1,7 +1,7 @@
 import { cn } from "../lib/cn"
-import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Pressable, type PressableProps } from "../primitives"
+import { Pressable, Text, type PressableProps } from "../primitives"
 
 export type ToggleState = "on" | "off"
 
@@ -17,6 +17,7 @@ export type ToggleProps = PressableProps & {
 }
 
 export function Toggle({
+  children,
   className,
   pressed,
   defaultPressed = false,
@@ -50,6 +51,19 @@ export function Toggle({
         setPressed(!currentPressed)
       }}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text
+          className={cn(
+            TEXT_SIZE_CLASSES[normalizedSize],
+            currentPressed ? "text-primary-foreground" : "text-foreground"
+          )}
+        >
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   )
 }
