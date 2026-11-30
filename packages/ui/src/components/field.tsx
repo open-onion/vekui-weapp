@@ -27,14 +27,14 @@ export function FieldLabel({ className, ...props }: TextProps) {
 export function FieldDescription({ className, ...props }: FieldDescriptionProps) {
   return (
     <Text
-      className={cn("block text-xs leading-[36rpx] text-muted-foreground", className)}
+      className={cn("block text-[22rpx] leading-snug text-muted-foreground", className)}
       {...props}
     />
   )
 }
 
 export function FieldError({ className, ...props }: FieldErrorProps) {
-  return <Text className={cn("block text-xs leading-[36rpx] text-destructive", className)} {...props} />
+  return <Text className={cn("block text-[22rpx] leading-snug text-destructive", className)} {...props} />
 }
 
 export const Field = Object.assign(FieldRoot, {

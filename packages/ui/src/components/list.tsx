@@ -1,4 +1,5 @@
 import { cn } from "../lib/cn"
+import { CONTROL_MIN_HEIGHT_CLASSES, normalizeSize, type VekuiSize } from "../lib/size"
 import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
 
 export type ListItemState = "default" | "selected" | "disabled"
@@ -31,19 +32,23 @@ export function List({ className, ...props }: ListProps) {
 
 export type ListItemProps = PressableProps & {
   selected?: boolean
+  size?: VekuiSize
 }
 
-export function ListItem({ className, selected, disabled, ...props }: ListItemProps) {
+export function ListItem({ className, selected, size = "default", disabled, ...props }: ListItemProps) {
   const state = getListItemState({ selected, disabled })
+  const normalizedSize = normalizeSize(size)
 
   return (
     <Pressable
       className={cn(
-        "flex min-h-[64rpx] flex-row items-center justify-between gap-2 border-b border-border px-2.5 py-1.5 text-xs text-foreground last:border-b-0",
+        "flex flex-row items-center justify-between gap-2 border-b border-border text-foreground last:border-b-0",
+        CONTROL_MIN_HEIGHT_CLASSES[normalizedSize],
         state === "selected" && "bg-secondary",
         className
       )}
       data-disabled={disabled ? "true" : undefined}
+      data-size={normalizedSize}
       data-state={state}
       disabled={disabled}
       {...props}

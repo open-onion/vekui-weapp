@@ -1,5 +1,6 @@
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
+import { normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 
@@ -10,6 +11,7 @@ export function getRadioState(value: string, currentValue: string | undefined): 
 }
 
 type RadioGroupContextValue = {
+  size: VekuiSize
   value?: string
   setValue: (value: string) => void
 }
@@ -23,6 +25,7 @@ export type RadioGroupRootProps = BoxProps & {
   disabled?: boolean
   invalid?: boolean
   onValueChange?: (value: string) => void
+  size?: VekuiSize
 }
 
 function RadioGroupRoot({
@@ -31,6 +34,7 @@ function RadioGroupRoot({
   disabled,
   invalid,
   onValueChange,
+  size = "default",
   className,
   ...props
 }: RadioGroupRootProps) {
@@ -41,11 +45,12 @@ function RadioGroupRoot({
   })
 
   return (
-    <RadioGroupProvider value={{ value: currentValue, setValue }}>
+    <RadioGroupProvider value={{ size, value: currentValue, setValue }}>
       <Box
         className={cn("flex flex-col gap-2", className)}
         data-disabled={disabled ? "true" : undefined}
         data-invalid={invalid ? "true" : undefined}
+        data-size={normalizeSize(size)}
         {...props}
       />
     </RadioGroupProvider>
@@ -60,11 +65,16 @@ export type RadioGroupItemProps = PressableProps & {
 function RadioGroupItem({ children, className, disabled, value, onClick, ...props }: RadioGroupItemProps) {
   const context = useRadioGroupContext()
   const state = getRadioState(value, context.value)
+  const normalizedSize = normalizeSize(context.size)
+  const itemHeight =
+    normalizedSize === "sm" ? "min-h-[52rpx] px-2 py-1" : normalizedSize === "lg" ? "min-h-[68rpx] px-3 py-2" : "min-h-[60rpx] px-2.5 py-1.5"
 
   return (
     <Pressable
       className={cn(
-        "flex min-h-[60rpx] flex-row items-center gap-2 rounded-md border border-border px-2.5 py-1.5 text-xs",
+        "flex flex-row items-center gap-2 rounded-md border border-border",
+        itemHeight,
+        TEXT_SIZE_CLASSES[normalizedSize],
         state === "checked" && "border-primary bg-secondary",
         className
       )}
@@ -85,7 +95,13 @@ function RadioGroupItem({ children, className, disabled, value, onClick, ...prop
       >
         {state === "checked" ? <Box className="size-[16rpx] rounded-full bg-primary" /> : null}
       </Box>
-      <Box className="min-w-0 flex-1 text-xs">{children}</Box>
+      <Box className={cn("min-w-0 flex-1", TEXT_SIZE_CLASSES[normalizedSize])}>
+        {typeof children === "string" ? (
+          <Text className={cn(TEXT_SIZE_CLASSES[normalizedSize], "text-foreground")}>{children}</Text>
+        ) : (
+          children
+        )}
+      </Box>
     </Pressable>
   )
 }

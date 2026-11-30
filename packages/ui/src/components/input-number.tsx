@@ -1,4 +1,5 @@
 import { cn } from "../lib/cn"
+import { normalizeSize, type NormalizedSize, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, InputBase, Pressable, type BoxProps, type InputBaseProps } from "../primitives"
 import { Icon } from "./icon"
@@ -30,15 +31,15 @@ export type InputNumberProps = BoxProps & {
   min?: number
   onValueChange?: (value: number) => void
   precision?: number
-  size?: "sm" | "default" | "lg"
+  size?: VekuiSize
   step?: number
   value?: number
 }
 
-const sizeHeights: Record<NonNullable<InputNumberProps["size"]>, string> = {
-  sm: "h-[48rpx]",
-  default: "h-[56rpx]",
-  lg: "h-[64rpx]"
+const sizeHeights: Record<NormalizedSize, string> = {
+  sm: "h-[56rpx]",
+  md: "h-[64rpx]",
+  lg: "h-[76rpx]"
 }
 
 export function InputNumber({
@@ -59,6 +60,7 @@ export function InputNumber({
     defaultValue,
     onChange: onValueChange
   })
+  const normalizedSize = normalizeSize(size)
   const currentValue = clampInputNumber(rawValue, { min, max, precision })
   const atMin = disabled || (min !== undefined && currentValue <= min)
   const atMax = disabled || (max !== undefined && currentValue >= max)
@@ -78,19 +80,19 @@ export function InputNumber({
     <Box
       className={cn(
         "inline-flex flex-row items-center self-start overflow-hidden rounded-lg border border-input bg-background",
-        sizeHeights[size],
+        sizeHeights[normalizedSize],
         disabled && "opacity-60",
         className
       )}
       data-disabled={disabled ? "true" : undefined}
-      data-size={size}
+      data-size={normalizedSize}
       data-value={currentValue}
       {...props}
     >
       <Pressable
         className={cn(
           "flex w-[56rpx] items-center justify-center bg-secondary active:opacity-80",
-          sizeHeights[size],
+          sizeHeights[normalizedSize],
           atMin && "opacity-40"
         )}
         disabled={atMin}
@@ -99,7 +101,7 @@ export function InputNumber({
         <Icon name="minus" size="xs" />
       </Pressable>
       <InputBase
-        className={cn("w-[72rpx] text-center text-xs font-medium text-foreground", sizeHeights[size])}
+        className={cn("w-[72rpx] text-center text-xs font-medium text-foreground", sizeHeights[normalizedSize])}
         disabled={disabled}
         onInput={handleInput}
         type="number"
@@ -108,7 +110,7 @@ export function InputNumber({
       <Pressable
         className={cn(
           "flex w-[56rpx] items-center justify-center bg-secondary active:opacity-80",
-          sizeHeights[size],
+          sizeHeights[normalizedSize],
           atMax && "opacity-40"
         )}
         disabled={atMax}

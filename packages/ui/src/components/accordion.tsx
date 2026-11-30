@@ -95,7 +95,7 @@ function AccordionTrigger({ className, onClick, ...props }: AccordionTriggerProp
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center justify-between px-3 text-sm font-medium text-foreground",
+        "flex min-h-[68rpx] flex-row items-center justify-between px-3 py-1.5 text-xs font-medium text-foreground",
         className
       )}
       data-state={state}

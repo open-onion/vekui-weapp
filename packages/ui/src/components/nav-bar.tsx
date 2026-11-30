@@ -47,16 +47,18 @@ export function NavBar({
       {...props}
     >
       <Box
-        className="flex min-h-[72rpx] flex-row items-center justify-between px-3"
+        className="relative flex min-h-[72rpx] flex-row items-center justify-between px-3"
         style={Object.keys(innerStyle).length > 0 ? innerStyle : undefined}
       >
         {children ?? (
           <>
-            <Box className="flex min-w-[72rpx] flex-row items-center">{left}</Box>
-            <Text className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-foreground">
-              {title}
-            </Text>
-            <Box className="flex min-w-[72rpx] flex-row items-center justify-end">{right}</Box>
+            <Box className="z-10 flex min-w-[72rpx] flex-row items-center">{left}</Box>
+            <Box className="pointer-events-none absolute inset-0 flex items-center justify-center px-[140rpx]">
+              <Text className="w-full truncate text-center text-sm font-semibold text-foreground">
+                {title}
+              </Text>
+            </Box>
+            <Box className="z-10 flex min-w-[72rpx] flex-row items-center justify-end">{right}</Box>
           </>
         )}
       </Box>

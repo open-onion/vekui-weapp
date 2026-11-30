@@ -70,7 +70,7 @@ function AlertRoot({
     >
       {showIcon ? (
         <Icon
-          className="mt-0.5 shrink-0"
+          className="mt-[4rpx] shrink-0"
           color={alertIconColors[resolvedVariant]}
           name={alertIcons[resolvedVariant]}
           size={COMPONENT_ICON_SIZE[normalizedSize]}
@@ -84,9 +84,17 @@ function AlertRoot({
 
 function AlertTitle({ children, className, size = "default", ...props }: AlertTitleProps) {
   const normalizedSize = normalizeSize(size)
+  const titleSize = TEXT_SIZE_CLASSES[normalizedSize]
+
   return (
-    <Box className={cn("font-semibold text-foreground", TEXT_SIZE_CLASSES[normalizedSize], className)} {...props}>
-      {typeof children === "string" ? <Text className="font-semibold">{children}</Text> : children}
+    <Box className={cn(titleSize, "font-semibold text-foreground", className)} {...props}>
+      {typeof children === "string" ? (
+        <Text className={cn(titleSize, "font-semibold leading-snug text-foreground")}>
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
     </Box>
   )
 }
@@ -94,9 +102,14 @@ function AlertTitle({ children, className, size = "default", ...props }: AlertTi
 function AlertDescription({ children, className, size = "default", ...props }: AlertDescriptionProps) {
   const normalizedSize = normalizeSize(size)
   const descSize = normalizedSize === "lg" ? "text-xs" : normalizedSize === "sm" ? "text-[20rpx]" : "text-[22rpx]"
+
   return (
-    <Box className={cn(descSize, "leading-relaxed text-muted-foreground opacity-90", className)} {...props}>
-      {typeof children === "string" ? <Text>{children}</Text> : children}
+    <Box className={cn(descSize, "leading-snug text-muted-foreground opacity-90", className)} {...props}>
+      {typeof children === "string" ? (
+        <Text className={cn(descSize, "leading-snug text-muted-foreground opacity-90")}>{children}</Text>
+      ) : (
+        children
+      )}
     </Box>
   )
 }

@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "../lib/cn"
+import { normalizeSize, TEXT_SIZE_CLASSES, type NormalizedSize, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
 import { Box, InputBase, Pressable, Text, type BoxProps } from "../primitives"
 
@@ -18,7 +19,14 @@ export type InputOTPProps = BoxProps & {
   mask?: boolean
   onComplete?: (code: string) => void
   onValueChange?: (value: string) => void
+  size?: VekuiSize
   value?: string
+}
+
+const otpSlotSizeClasses: Record<NormalizedSize, string> = {
+  sm: "h-[56rpx] w-[48rpx]",
+  md: "h-[64rpx] w-[56rpx]",
+  lg: "h-[76rpx] w-[64rpx]"
 }
 
 export function InputOTP({
@@ -30,9 +38,11 @@ export function InputOTP({
   mask = false,
   onComplete,
   onValueChange,
+  size = "default",
   value,
   ...props
 }: InputOTPProps) {
+  const normalizedSize = normalizeSize(size)
   const [currentValue, setCurrentValue] = useControllableState({
     value,
     defaultValue,
@@ -90,7 +100,9 @@ export function InputOTP({
           return (
             <Box
               className={cn(
-                "vekui-transition flex h-9 w-8 items-center justify-center rounded-md border border-input bg-background",
+                "vekui-transition flex items-center justify-center rounded-md border border-input bg-background",
+                otpSlotSizeClasses[normalizedSize],
+                TEXT_SIZE_CLASSES[normalizedSize],
                 state === "filled" && "border-primary",
                 isActive && (focused ? "border-primary ring-2 ring-ring/30" : "ring-2 ring-ring/30"),
                 invalid && "border-destructive"

@@ -23,7 +23,7 @@ type TabBarContextValue = {
 
 const [TabBarProvider, useTabBarContext] = createStrictContext<TabBarContextValue>("TabBar")
 
-export function TabBar({ className, defaultValue, onValueChange, value, ...props }: TabBarProps) {
+export function TabBar({ children, className, defaultValue, onValueChange, value, ...props }: TabBarProps) {
   const [currentValue, setValue] = useControllableState({
     value,
     defaultValue: defaultValue ?? "",
@@ -34,12 +34,14 @@ export function TabBar({ className, defaultValue, onValueChange, value, ...props
     <TabBarProvider value={{ value: currentValue, setValue }}>
       <Box
         className={cn(
-          "flex min-h-[96rpx] flex-row items-center border-t border-border bg-card pb-[env(safe-area-inset-bottom)]",
+          "border-t border-border bg-card pb-[env(safe-area-inset-bottom)]",
           className
         )}
         data-value={currentValue}
         {...props}
-      />
+      >
+        <Box className="flex h-[88rpx] w-full flex-row items-center">{children}</Box>
+      </Box>
     </TabBarProvider>
   )
 }
@@ -65,7 +67,7 @@ export function TabBarItem({
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-1 flex-col items-center justify-center gap-1 text-muted-foreground",
+        "flex h-full flex-1 flex-col items-center justify-center gap-0.5 text-muted-foreground",
         active && "text-primary",
         className
       )}
@@ -76,8 +78,8 @@ export function TabBarItem({
       }}
       {...props}
     >
-      {icon ? <Icon name={icon} size="sm" tone={active ? "primary" : "muted"} /> : null}
-      <Text className={cn("text-xs", active ? "text-primary" : "text-muted-foreground")}>
+      {icon ? <Icon name={icon} size="xs" tone={active ? "primary" : "muted"} /> : null}
+      <Text className={cn("text-[20rpx] leading-none", active ? "font-medium text-primary" : "text-muted-foreground")}>
         {label ?? value}
       </Text>
     </Pressable>

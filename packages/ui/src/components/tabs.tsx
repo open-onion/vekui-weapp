@@ -2,11 +2,13 @@ import * as React from "react"
 
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
+import { normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
+import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 import { getTabsState } from "./tabs-state"
 
 type TabsContextValue = {
+  size: VekuiSize
   value: string
   setValue: (value: string) => void
 }
@@ -17,12 +19,14 @@ export type TabsRootProps = BoxProps & {
   value?: string
   defaultValue: string
   onValueChange?: (value: string) => void
+  size?: VekuiSize
 }
 
 function TabsRoot({
   value,
   defaultValue,
   onValueChange,
+  size = "default",
   className,
   ...props
 }: TabsRootProps) {
@@ -33,17 +37,21 @@ function TabsRoot({
   })
 
   return (
-    <TabsProvider value={{ value: currentValue, setValue }}>
-      <Box className={cn("flex flex-col gap-3", className)} {...props} />
+    <TabsProvider value={{ size, value: currentValue, setValue }}>
+      <Box className={cn("flex flex-col gap-2.5", className)} data-size={normalizeSize(size)} {...props} />
     </TabsProvider>
   )
 }
 
-function TabsList({ className, ...props }: BoxProps) {
+function TabsList({ className, size = "default", ...props }: BoxProps & { size?: VekuiSize }) {
+  const normalizedSize = normalizeSize(size)
+  const listHeight = normalizedSize === "sm" ? "min-h-[56rpx]" : normalizedSize === "lg" ? "min-h-[72rpx]" : "min-h-[64rpx]"
+
   return (
     <Box
       className={cn(
-        "flex min-h-[64rpx] flex-row items-center gap-1 overflow-hidden rounded-[var(--radius)] bg-muted p-[4rpx]",
+        "flex flex-row items-center gap-1 overflow-hidden rounded-[var(--radius)] bg-muted p-[4rpx]",
+        listHeight,
         className
       )}
       {...props}
@@ -55,14 +63,18 @@ type TabsTriggerProps = PressableProps & {
   value: string
 }
 
-function TabsTrigger({ className, value, onClick, ...props }: TabsTriggerProps) {
+function TabsTrigger({ children, className, value, onClick, ...props }: TabsTriggerProps) {
   const context = useTabsContext()
   const state = getTabsState(value, context.value)
+  const normalizedSize = normalizeSize(context.size)
+  const triggerHeight = normalizedSize === "sm" ? "min-h-[48rpx]" : normalizedSize === "lg" ? "min-h-[64rpx]" : "min-h-[56rpx]"
 
   return (
     <Pressable
       className={cn(
-        "flex min-h-[56rpx] flex-1 items-center justify-center rounded-[calc(var(--radius)-4rpx)] px-2.5 text-center text-xs leading-[32rpx]",
+        "flex flex-1 items-center justify-center rounded-[calc(var(--radius)-4rpx)] px-2.5 text-center leading-[32rpx]",
+        triggerHeight,
+        TEXT_SIZE_CLASSES[normalizedSize],
         state === "active" ? "bg-background text-foreground" : "text-muted-foreground",
         className
       )}
@@ -72,7 +84,20 @@ function TabsTrigger({ className, value, onClick, ...props }: TabsTriggerProps) 
         context.setValue(value)
       }}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text
+          className={cn(
+            TEXT_SIZE_CLASSES[normalizedSize],
+            state === "active" ? "font-medium text-foreground" : "text-muted-foreground"
+          )}
+        >
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   )
 }
 

@@ -1,7 +1,8 @@
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
+import { normalizeSize, TEXT_SIZE_CLASSES, type VekuiSize } from "../lib/size"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
+import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 
 export type SegmentedControlState = "active" | "inactive"
 
@@ -12,11 +13,13 @@ export function getSegmentedControlState(value: string, currentValue: string | u
 export type SegmentedControlRootProps = BoxProps & {
   defaultValue?: string
   onValueChange?: (value: string) => void
+  size?: VekuiSize
   value?: string
 }
 
 type SegmentedControlContextValue = {
   setValue: (value: string) => void
+  size: VekuiSize
   value?: string
 }
 
@@ -27,6 +30,7 @@ function SegmentedControlRoot({
   className,
   defaultValue,
   onValueChange,
+  size = "default",
   value,
   ...props
 }: SegmentedControlRootProps) {
@@ -35,14 +39,18 @@ function SegmentedControlRoot({
     defaultValue: defaultValue ?? "",
     onChange: onValueChange
   })
+  const normalizedSize = normalizeSize(size)
+  const rootHeight = normalizedSize === "sm" ? "min-h-[56rpx]" : normalizedSize === "lg" ? "min-h-[72rpx]" : "min-h-[64rpx]"
 
   return (
-    <SegmentedControlProvider value={{ value: currentValue, setValue }}>
+    <SegmentedControlProvider value={{ setValue, size, value: currentValue }}>
       <Box
         className={cn(
-          "flex min-h-[64rpx] self-start flex-row overflow-hidden rounded-[var(--radius)] border border-border bg-muted p-[4rpx]",
+          "flex self-start flex-row overflow-hidden rounded-[var(--radius)] border border-border bg-muted p-[4rpx]",
+          rootHeight,
           className
         )}
+        data-size={normalizedSize}
         data-value={currentValue}
         {...props}
       />
@@ -55,6 +63,7 @@ export type SegmentedControlItemProps = PressableProps & {
 }
 
 function SegmentedControlItem({
+  children,
   className,
   onClick,
   value,
@@ -62,10 +71,15 @@ function SegmentedControlItem({
 }: SegmentedControlItemProps) {
   const context = useSegmentedControlContext()
   const state = getSegmentedControlState(value, context.value)
+  const normalizedSize = normalizeSize(context.size)
+  const itemHeight = normalizedSize === "sm" ? "min-h-[48rpx]" : normalizedSize === "lg" ? "min-h-[64rpx]" : "min-h-[56rpx]"
+
   return (
     <Pressable
       className={cn(
-        "flex min-h-[56rpx] min-w-[96rpx] items-center justify-center rounded-[calc(var(--radius)-4rpx)] px-2.5 text-center text-xs text-muted-foreground",
+        "flex min-w-[96rpx] items-center justify-center rounded-[calc(var(--radius)-4rpx)] px-2.5 text-center text-muted-foreground",
+        itemHeight,
+        TEXT_SIZE_CLASSES[normalizedSize],
         state === "active" && "bg-background text-foreground",
         className
       )}
@@ -75,7 +89,20 @@ function SegmentedControlItem({
         context.setValue(value)
       }}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text
+          className={cn(
+            TEXT_SIZE_CLASSES[normalizedSize],
+            state === "active" ? "font-medium text-foreground" : "text-muted-foreground"
+          )}
+        >
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   )
 }
 
