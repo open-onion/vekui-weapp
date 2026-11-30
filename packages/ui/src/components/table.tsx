@@ -19,7 +19,7 @@ export type TableRowProps = BoxProps & {
 function TableRow({ className, selected, ...props }: TableRowProps) {
   return (
     <Box
-      className={cn("flex min-h-[72rpx] flex-row border-b border-border last:border-b-0", selected && "bg-accent", className)}
+      className={cn("flex min-h-[60rpx] flex-row border-b border-border last:border-b-0", selected && "bg-accent", className)}
       data-state={selected ? "selected" : "default"}
       {...props}
     />
@@ -35,7 +35,7 @@ function TableHeader({ className, ...props }: TableHeaderProps) {
 export type TableCellProps = TextProps
 
 function TableCell({ className, ...props }: TableCellProps) {
-  return <Text className={cn("flex-1 px-3 py-2 text-sm text-foreground", className)} {...props} />
+  return <Text className={cn("flex-1 px-2.5 py-1.5 text-xs text-foreground", className)} {...props} />
 }
 
 export const Table = {

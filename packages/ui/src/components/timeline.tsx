@@ -53,10 +53,10 @@ function TimelineItem({
           data-slot="timeline-line"
         />
       </Box>
-      <Box className="flex flex-1 flex-col gap-1 pb-3">
-        {title ? <Text className="text-sm font-medium text-foreground">{title}</Text> : null}
+      <Box className="flex flex-1 flex-col gap-0.5 pb-2.5">
+        {title ? <Text className="text-xs font-medium text-foreground">{title}</Text> : null}
         {description ? (
-          <Text className="text-xs leading-[36rpx] text-muted-foreground">{description}</Text>
+          <Text className="text-[22rpx] leading-snug text-muted-foreground">{description}</Text>
         ) : null}
         {children}
       </Box>

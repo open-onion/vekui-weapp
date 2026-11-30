@@ -53,7 +53,9 @@ describe("Menubar", () => {
     )
 
     const root = findAllByHostType(tree.root, "View")[0]
-    const trigger = findAllByHostType(tree.root, "View").find((node) => node.props.children === "File")
+    const trigger = findAllByHostType(tree.root, "View").find(
+      (node) => node.props["data-state"] === "closed" && typeof node.props.onClick === "function"
+    )
 
     expect(root?.props["data-value"]).toBe("")
     act(() => trigger?.props.onClick({ type: "tap" }))
@@ -74,7 +76,7 @@ describe("Menubar", () => {
     expect(String(disabledText?.props.className)).toContain("text-muted-foreground")
     expect(classNames).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("min-h-[88rpx]"),
+        expect.stringContaining("min-h-[64rpx]"),
         expect.stringContaining("bg-background"),
         expect.stringContaining("border-border"),
         expect.stringContaining("text-foreground")

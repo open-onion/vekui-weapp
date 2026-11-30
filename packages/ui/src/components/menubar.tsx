@@ -69,7 +69,7 @@ function MenubarMenu({ className, value, ...props }: MenubarMenuProps) {
 
 export type MenubarTriggerProps = PressableProps
 
-function MenubarTrigger({ className, onClick, ...props }: MenubarTriggerProps) {
+function MenubarTrigger({ children, className, onClick, ...props }: MenubarTriggerProps) {
   const context = useMenubarContext()
   const menu = useMenubarMenuContext()
   const state = getMenubarState(menu.value, context.value)
@@ -77,7 +77,7 @@ function MenubarTrigger({ className, onClick, ...props }: MenubarTriggerProps) {
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center rounded-md px-3",
+        "flex min-h-[64rpx] flex-row items-center rounded-md px-2.5 text-xs",
         state === "open" ? "bg-background text-foreground" : "text-muted-foreground",
         className
       )}
@@ -87,7 +87,15 @@ function MenubarTrigger({ className, onClick, ...props }: MenubarTriggerProps) {
         context.setValue(state === "open" ? "" : menu.value)
       }}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text className={cn("text-xs font-medium", state === "open" ? "text-foreground" : "text-muted-foreground")}>
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   )
 }
 
@@ -119,7 +127,7 @@ function MenubarItem({ children, className, disabled, value, ...props }: Menubar
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center px-3",
+        "flex min-h-[64rpx] flex-row items-center px-3",
         disabled ? "text-muted-foreground" : "text-foreground",
         className
       )}
@@ -129,7 +137,7 @@ function MenubarItem({ children, className, disabled, value, ...props }: Menubar
       {...props}
     >
       {typeof children === "string" ? (
-        <Text className={cn("text-sm", disabled ? "text-muted-foreground" : "text-foreground")}>
+        <Text className={cn("text-xs", disabled ? "text-muted-foreground" : "text-foreground")}>
           {children}
         </Text>
       ) : (

@@ -1,7 +1,7 @@
 import { cn } from "../lib/cn"
 import { createStrictContext } from "../lib/create-strict-context"
 import { useControllableState } from "../lib/use-controllable-state"
-import { Box, Pressable, type BoxProps, type PressableProps } from "../primitives"
+import { Box, Pressable, Text, type BoxProps, type PressableProps } from "../primitives"
 
 export type AccordionItemState = "open" | "closed"
 
@@ -87,7 +87,7 @@ function AccordionItem({ className, value, disabled, ...props }: AccordionItemPr
 
 export type AccordionTriggerProps = PressableProps
 
-function AccordionTrigger({ className, onClick, ...props }: AccordionTriggerProps) {
+function AccordionTrigger({ children, className, onClick, ...props }: AccordionTriggerProps) {
   const accordion = useAccordionContext()
   const item = useAccordionItemContext()
   const state = getAccordionItemState(item.value, accordion.value)
@@ -105,13 +105,19 @@ function AccordionTrigger({ className, onClick, ...props }: AccordionTriggerProp
         accordion.setValue(item.value)
       }}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text className="text-xs font-medium text-foreground">{children}</Text>
+      ) : (
+        children
+      )}
+    </Pressable>
   )
 }
 
 export type AccordionContentProps = BoxProps
 
-function AccordionContent({ className, ...props }: AccordionContentProps) {
+function AccordionContent({ children, className, ...props }: AccordionContentProps) {
   const accordion = useAccordionContext()
   const item = useAccordionItemContext()
   const state = getAccordionItemState(item.value, accordion.value)
@@ -120,10 +126,16 @@ function AccordionContent({ className, ...props }: AccordionContentProps) {
 
   return (
     <Box
-      className={cn("px-3 pb-3 text-sm leading-[40rpx] text-muted-foreground", className)}
+      className={cn("px-3 pb-2.5 text-xs leading-snug text-muted-foreground", className)}
       data-state={state}
       {...props}
-    />
+    >
+      {typeof children === "string" ? (
+        <Text className="text-xs leading-snug text-muted-foreground">{children}</Text>
+      ) : (
+        children
+      )}
+    </Box>
   )
 }
 

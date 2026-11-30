@@ -30,13 +30,13 @@ export function Slider({
 
   return (
     <Box
-      className={cn("flex min-h-[88rpx] flex-col justify-center gap-2 text-foreground", className)}
+      className={cn("flex min-h-[64rpx] flex-col justify-center gap-1 text-foreground", className)}
       data-value={currentValue}
     >
       {label || showValue ? (
-        <Box className="flex flex-row items-center justify-between text-sm text-muted-foreground">
-          {label ? <Text>{label}</Text> : <Box />}
-          {showValue ? <Text>{currentValue}</Text> : null}
+        <Box className="flex flex-row items-center justify-between">
+          {label ? <Text className="text-xs text-muted-foreground">{label}</Text> : <Box />}
+          {showValue ? <Text className="text-xs text-muted-foreground">{currentValue}</Text> : null}
         </Box>
       ) : null}
       <TaroSlider

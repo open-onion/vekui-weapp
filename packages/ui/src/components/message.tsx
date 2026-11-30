@@ -135,23 +135,23 @@ export function Message({
 
   return (
     <Box
-      className={cn("rounded-lg border px-3 py-2.5", messageClasses[variant], className)}
+      className={cn("rounded-lg border px-3 py-2", messageClasses[variant], className)}
       data-state={variant}
       {...props}
     >
       {children ?? (
-        <Box className="flex flex-row items-start gap-2.5">
+        <Box className="flex flex-row items-start gap-2">
           {showIcon ? (
             <Icon
               className="mt-0.5"
               name={messageIcons[variant]}
-              size="sm"
+              size="xs"
               tone={variant === "error" ? "destructive" : variant === "success" ? "primary" : "foreground"}
             />
           ) : null}
           <Box className="flex min-w-0 flex-1 flex-col gap-0.5">
-            {title ? <Text className="text-sm font-medium text-foreground">{title}</Text> : null}
-            {description ? <Text className="text-xs text-muted-foreground">{description}</Text> : null}
+            {title ? <Text className="text-xs font-semibold text-foreground">{title}</Text> : null}
+            {description ? <Text className="text-[22rpx] text-muted-foreground">{description}</Text> : null}
           </Box>
           {closable ? (
             <Pressable

@@ -83,7 +83,7 @@ export function Combobox({
     <Box className={cn("relative", className)} data-state={state} {...props}>
       <Pressable
         className={cn(
-          "flex min-h-[88rpx] flex-row items-center justify-between rounded-lg border border-input bg-background px-3",
+          "flex min-h-[64rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-2.5",
           invalid && "border-destructive",
           disabled && "bg-muted text-muted-foreground opacity-60"
         )}
@@ -97,7 +97,7 @@ export function Combobox({
           setOpen(!currentOpen)
         }}
       >
-        <Text className={cn("text-sm", currentValue ? "text-foreground" : "text-muted-foreground")}>
+        <Text className={cn("text-xs", currentValue ? "text-foreground" : "text-muted-foreground")}>
           {getComboboxLabel(options, currentValue, placeholder)}
         </Text>
         <Box className="flex flex-row items-center gap-1">
@@ -126,7 +126,7 @@ export function Combobox({
             <Box className="flex flex-row items-center gap-2 border-b border-border px-3 py-2">
               <Icon name="search" size="xs" tone="muted" />
               <InputBase
-                className="flex-1 text-sm text-foreground"
+                className="flex-1 text-xs text-foreground"
                 data-role="combobox-search"
                 onInput={(event) => setQuery(event.detail.value)}
                 placeholder={searchPlaceholder}
@@ -145,7 +145,7 @@ export function Combobox({
               return (
                 <Pressable
                   className={cn(
-                    "flex min-h-[88rpx] flex-row items-center justify-between px-3 active:bg-muted",
+                    "flex min-h-[64rpx] flex-row items-center justify-between px-2.5 active:bg-muted",
                     option.disabled && "text-muted-foreground opacity-70"
                   )}
                   data-disabled={option.disabled ? "true" : undefined}
@@ -162,7 +162,7 @@ export function Combobox({
                 >
                   <Text
                     className={cn(
-                      "text-sm",
+                      "text-xs",
                       option.disabled ? "text-muted-foreground" : selected ? "font-medium text-primary" : "text-foreground"
                     )}
                   >

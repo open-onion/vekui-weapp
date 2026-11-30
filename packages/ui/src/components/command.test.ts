@@ -62,7 +62,7 @@ describe("Command", () => {
         expect.stringContaining("bg-background"),
         expect.stringContaining("border-border"),
         expect.stringContaining("text-foreground"),
-        expect.stringContaining("min-h-[88rpx]")
+        expect.stringContaining("min-h-[64rpx]")
       ])
     )
 

@@ -8,9 +8,9 @@ export type EmptyProps = BoxProps & {
 
 export function Empty({ className, title = "暂无内容", description, ...props }: EmptyProps) {
   return (
-    <Box className={cn("flex flex-col items-center justify-center gap-2 p-8", className)} {...props}>
-      <Text className="text-base font-medium text-foreground">{title}</Text>
-      {description ? <Text className="text-sm text-muted-foreground">{description}</Text> : null}
+    <Box className={cn("flex flex-col items-center justify-center gap-1.5 p-6", className)} {...props}>
+      <Text className="text-xs font-semibold text-foreground">{title}</Text>
+      {description ? <Text className="text-[22rpx] text-muted-foreground">{description}</Text> : null}
     </Box>
   )
 }

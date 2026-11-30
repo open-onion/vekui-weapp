@@ -67,7 +67,7 @@ export function NativeSelect({
     >
       {children ?? (
         <NativeSelectTrigger disabled={disabled} invalid={invalid} state={state}>
-          <Text className={cn("text-sm", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
+          <Text className={cn("text-xs", currentValue && !disabled ? "text-foreground" : "text-muted-foreground")}>
             {getNativeSelectLabel(options, currentValue, placeholder)}
           </Text>
         </NativeSelectTrigger>
@@ -86,7 +86,7 @@ export function NativeSelectTrigger({ className, disabled, invalid, state = "pla
   return (
     <Box
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-3",
+        "flex min-h-[64rpx] flex-row items-center justify-between rounded-md border border-input bg-background px-2.5",
         disabled && "bg-muted text-muted-foreground",
         invalid && "border-destructive",
         className

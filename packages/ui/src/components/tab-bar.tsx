@@ -13,6 +13,7 @@ export function getTabBarItemState(value: string, selectedValue: string | undefi
 export type TabBarProps = BoxProps & {
   defaultValue?: string
   onValueChange?: (value: string) => void
+  safeArea?: boolean
   value?: string
 }
 
@@ -23,7 +24,15 @@ type TabBarContextValue = {
 
 const [TabBarProvider, useTabBarContext] = createStrictContext<TabBarContextValue>("TabBar")
 
-export function TabBar({ children, className, defaultValue, onValueChange, value, ...props }: TabBarProps) {
+export function TabBar({
+  children,
+  className,
+  defaultValue,
+  onValueChange,
+  safeArea = true,
+  value,
+  ...props
+}: TabBarProps) {
   const [currentValue, setValue] = useControllableState({
     value,
     defaultValue: defaultValue ?? "",
@@ -34,13 +43,14 @@ export function TabBar({ children, className, defaultValue, onValueChange, value
     <TabBarProvider value={{ value: currentValue, setValue }}>
       <Box
         className={cn(
-          "border-t border-border bg-card pb-[env(safe-area-inset-bottom)]",
+          "border-t border-border bg-card",
+          safeArea && "pb-[env(safe-area-inset-bottom)]",
           className
         )}
         data-value={currentValue}
         {...props}
       >
-        <Box className="flex h-[88rpx] w-full flex-row items-center">{children}</Box>
+        <Box className="flex h-[84rpx] w-full flex-row items-center">{children}</Box>
       </Box>
     </TabBarProvider>
   )

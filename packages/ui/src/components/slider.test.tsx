@@ -12,7 +12,7 @@ describe("Slider", () => {
     const root = findAllByHostType(tree.root, "View")[0]
 
     expect(root?.props["data-value"]).toBe(50)
-    expect(String(root?.props.className)).toContain("min-h-[88rpx]")
+    expect(String(root?.props.className)).toContain("min-h-[64rpx]")
     expect(String(root?.props.className)).toContain("text-foreground")
     expect(findByHostType(tree.root, "Slider").props.value).toBe(50)
   })

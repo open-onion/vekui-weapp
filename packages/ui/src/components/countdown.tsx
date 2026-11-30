@@ -61,7 +61,7 @@ export function Countdown({
 
   return (
     <Text
-      className={cn("text-sm font-medium tabular-nums text-foreground", className)}
+      className={cn("text-xs font-medium tabular-nums text-foreground", className)}
       data-seconds={remaining}
       {...props}
     >

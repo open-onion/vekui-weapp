@@ -27,7 +27,7 @@ function CommandInput({ className, ...props }: CommandInputProps) {
     <Box className="flex flex-row items-center gap-2 border-b border-border bg-background px-3">
       <Icon name="search" size="xs" tone="muted" />
       <InputBase
-        className={cn("h-[72rpx] min-w-0 flex-1 bg-transparent text-left text-xs text-foreground", className)}
+        className={cn("h-[64rpx] min-w-0 flex-1 bg-transparent text-left text-xs text-foreground", className)}
         {...props}
       />
     </Box>
@@ -61,7 +61,7 @@ function CommandItem({
   return (
     <Pressable
       className={cn(
-        "flex min-h-[88rpx] flex-row items-center px-3 text-foreground",
+        "flex min-h-[64rpx] flex-row items-center px-3 text-foreground",
         state === "selected" && "bg-muted",
         disabled && "text-muted-foreground",
         className
@@ -78,7 +78,7 @@ function CommandItem({
       {...props}
     >
       {typeof children === "string" ? (
-        <Text className={cn("text-sm", disabled ? "text-muted-foreground" : "text-foreground")}>
+        <Text className={cn("text-xs", disabled ? "text-muted-foreground" : "text-foreground")}>
           {children}
         </Text>
       ) : (
@@ -90,8 +90,12 @@ function CommandItem({
 
 export type CommandEmptyProps = BoxProps
 
-function CommandEmpty({ className, ...props }: CommandEmptyProps) {
-  return <Box className={cn("px-3 py-4 text-sm text-muted-foreground", className)} {...props} />
+function CommandEmpty({ children, className, ...props }: CommandEmptyProps) {
+  return (
+    <Box className={cn("px-3 py-3 text-xs text-muted-foreground", className)} {...props}>
+      {typeof children === "string" ? <Text className="text-xs text-muted-foreground">{children}</Text> : children}
+    </Box>
+  )
 }
 
 export const Command = {

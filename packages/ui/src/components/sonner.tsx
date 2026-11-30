@@ -223,13 +223,13 @@ function SonnerToast({
 export type SonnerTitleProps = TextProps
 
 function SonnerTitle({ className, ...props }: SonnerTitleProps) {
-  return <Text className={cn("block text-sm font-medium text-foreground", className)} {...props} />
+  return <Text className={cn("block text-xs font-semibold text-foreground", className)} {...props} />
 }
 
 export type SonnerDescriptionProps = TextProps
 
 function SonnerDescription({ className, ...props }: SonnerDescriptionProps) {
-  return <Text className={cn("mt-1 block text-xs text-muted-foreground", className)} {...props} />
+  return <Text className={cn("mt-0.5 block text-[22rpx] text-muted-foreground", className)} {...props} />
 }
 
 export const Sonner = {
